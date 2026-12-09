@@ -1,0 +1,26 @@
+# Shirt to Short: the log
+
+Every ruling, measurement and run, oldest first. Who said what, what was built, what was measured, what was not seen.
+
+## Dec 9, 2026
+
+**The design, in one day of interview.** Lowell opened the day with the idea of a second engine that takes News Shirt's output and makes watchable shorts, as a sequence of stages each with a creative goal. By evening the following was ruled on (the full account is in the research doc's section "Decisions and flow, as of Dec 9, 2026 (evening)"):
+
+- The work is approach, not rules, modeled on News Shirt's Creative director text. "We want to build process and talent and skill, not a ruleset. This is non deterministic, not checkable with math or code."
+- The short carries the idea and is not tied to the shirt. Writers get the full record and may work forward from the line, backward to it, veer, or connect two shirts. Only shirts that came through News Shirt's whole process, human triage included, are eligible.
+- The page: News Shirt record, pitch, treatment, script with the room's feedback. A head writer rules the page; the director rules the screen. Lowell: "I like your clarification and recommendations. Let's go with head writer too."
+- Four writers kept (the insister, the witness, the format thief, the connector); "the next day" and "the silent one" cut by him.
+- A fixed troupe of eight photoreal stock types who play roles. His concern, in his words: "I am an older man. Putting my name on something where the target is an 'oppressed class' is a problem." So a lane is a way of being wrong, never an identity, and everyone takes turns coping. Real figures are played by a company member.
+- The mad one never addresses the camera (the audience would be the one abused). To camera, it is the sane one who confides.
+- Separate roles for cinematographer (several, matched to the scene), costume designer, set designer, sound, and music. The picture is straight to its world.
+- His triage sits at the animatic, before any video is shot.
+- Test 1 is quiet about how the shorts are made, and is a side by side of a scene and the sane one to camera from one input.
+- Name and place: "Shirt to Short", to run at shorts.smalltalk.pics.
+
+**Setup, by Lowell.** A Railway service "shorts", a repo `lowellgoss/shorts`, a bucket "tidy-shorts", DNS for the subdomain, and four variables (`ANTHROPIC_API_KEY`, `ELEVENLABS_API_KEY`, `RUNWAY_API_KEY`, `X_API_KEY`). His screenshots showed: the service deploys `main` on every push and reported "Connected branch does not exist"; the domain shorts.smalltalk.pics points to port 8080 and was waiting for DNS; Railpack is the builder; a volume is attached; the bucket was empty and not connected to the service.
+
+**Built: the first commit.** `web/server.js`, a Node server with no dependencies: a holding page at `/` marked noindex, `/api/status` with counts and the names of expected variables that are missing (never a value), `/robots.txt` keeping search engines out, 404 elsewhere. It listens on `PORT`, or 8080. `CLAUDE.md` (the current state) and this log. Two tests, both pass (`npm test`).
+
+**Measured.** Nothing beyond the two tests. No model was called and no credit was spent.
+
+**Not seen.** The deploy itself: the build session cannot see Railway and its network does not allow smalltalk.pics or shorts.smalltalk.pics, so whether the service came up and what `/api/status` answers in production is unseen. News Shirt's 146 story records were not read for the same reason; a request with the key from the workspace and from the shell on his computer was refused by the session's network before reaching the server, so the key is untested. No video, sound or character tool has been run.
