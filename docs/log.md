@@ -161,3 +161,9 @@ Built. The sheet of facts (`web/format.json`), handed to every role but the cold
 Moved up: the 33 page texts, from `prompts/drafts/` to `prompts/`, taking "Done" and "Go" together as his OK, since no stage runs without them. The 14 screen texts stay in drafts. The note above each text's dashes now says so.
 
 Measured in the workspace: the code reads 33 of 33; a writer's joined text is about 900 words and carries none of the notes for people; 10 tests pass, with the full-run test now also checking the sheet on every call but the cold reader's and the history after a shoot.
+
+**The first real run began, and a call was cut off (Dec 10, 6:40 pm his time).** Story: "What medicine costs at the pharmacy counter" (run 48, a theme; its published shirt reads "Childproof cap. Adultproof price."), the pharmacy theme proposed for test 1. Steps taken through Admin in the browser pane, on his "Go".
+
+Measured: Pitch, 4 calls, 26 seconds, $0.62. The writers' wishes, 4 calls, 4 seconds, $0.06. The head writer's pick: cut off ("the answer was cut off; this call needs more room"), $0.34 spent and nothing kept. The record is about 57,000 characters and is sent whole to every call that gets it, which is most of the cost.
+
+Fixed: the room for every answer raised (the pick from 1,500 to 6,000, the others in proportion). The cause of the judge needing so much room was not looked into.
