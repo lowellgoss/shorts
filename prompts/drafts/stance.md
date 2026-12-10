@@ -1,6 +1,6 @@
 # stance
 
-Adapted from News Shirt's stance (his text of Nov 19), which is three questions and not a list of rules. Two things had to change for a piece that is watched and has people in it, and both are flagged for him: the first line, and the question about fact, because a piece has a player speaking invented words as a real public figure. A lawyer has not read News Shirt's stance and has not read this. First draft, Dec 10, 2026. Not read by any code while it sits in drafts. His to cut and correct; it moves up to `prompts/` only on his OK. Everything above the line of dashes is a note for people and is not sent to a model.
+Adapted from News Shirt's stance (his text of Nov 19), which is three questions and not a list of rules. Two things had to change for a piece that is watched and has people in it, and both are flagged for him: the first line, and the question about fact, because a piece has a player speaking invented words as a real public figure. A lawyer has not read News Shirt's stance and has not read this. He read the changed wording on Dec 10 and likes it: "This is truthy, not truth. We're not a news org. So some stretch or exaggeration is ok." Still a draft until he moves it up. First draft, Dec 10, 2026. Not read by any code while it sits in drafts. His to cut and correct; it moves up to `prompts/` only on his OK. Everything above the line of dashes is a note for people and is not sent to a model.
 
 ---
 

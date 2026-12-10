@@ -90,7 +90,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 - The forms of the answers and the counts, in `web/page.js`.
 
 - `RECORDS_KEY` holds the same value as News Shirt's, which was pasted into a chat on Dec 9. To be replaced on both services at some point.
-- His hand review of the 47 drafts. In the stance draft, the question about fact was changed for a piece in which a player speaks invented words as a real public figure; that wording is his to rule on and a lawyer's to read.
+- His hand review of the 47 drafts. The stance draft's question about fact was changed for a piece in which a player speaks invented words as a real public figure. He has read that wording and likes it ("truthy, not truth"; stretch and exaggeration are fine) [Dec 10]. A lawyer has not read it. Whether a piece carries a label, and the platforms' rules on generated video of real people, are not settled.
 - The age, gender and look of each of the eight players.
 - The four cinematographer formations (advertising, documentary, studio drama, live and broadcast) are a first proposal.
 - Not built, though the drafts speak of them: the sheet of facts handed to every role, and each player's recent roles handed to casting.
