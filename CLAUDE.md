@@ -10,7 +10,7 @@ It is a test: can a chain of specialized stages, like News Shirt's, make a good 
 
 ## What is built
 
-The framework [Dec 10]. It can read News Shirt, keep state, count spending against a cap, and take a story through the page one stage at a time. No text is in place and no cap is set, so today nothing can be spent and no short can be made. Tested only against stand-ins: no real record, model or bucket has been touched by it.
+The framework [Dec 10]. It can read News Shirt, keep state, count spending against a cap, and take a story through the page one stage at a time. No text is in place, so today no short can be made. In production it has read News Shirt once [Dec 10]: 146 listed, 146 read, none failed, 136 stories opened, all waiting at Pitch. No real model or bucket has been touched by it.
 
 | Part | What it does | File |
 |---|---|---|
@@ -20,7 +20,7 @@ The framework [Dec 10]. It can read News Shirt, keep state, count spending again
 | The texts | A text is used only if its file is in `prompts/`. Drafts wait in `prompts/drafts/`, never read. Above the first line of three dashes is a note for people | `web/prompts.js` |
 | The model call | One way in. Every answer is typed | `web/model.js` |
 | The page | Eleven stages: pitch, the writers' wishes, the head writer's pick, treatment, casting, notes on the treatment, treatment revised, script, the read, script revised, the ruling. A stage whose texts are not all there does not run and says which are missing | `web/page.js` |
-| Admin | By stage, at `/admin`, opened with `ADMIN_KEY`. Read News Shirt, take one step on a story, see everything a story has made, see which texts exist. Triage is a page that says nothing can reach it yet | `web/admin.js` |
+| Admin | By stage, at `/admin`, opened with `ADMIN_KEY`. Read News Shirt, take one step on a story, see everything a story has made, see which texts exist, and take every kept record as one file (`/admin/records.json`). Triage is a page that says nothing can reach it yet | `web/admin.js` |
 | The feed | `/`: finished shorts, one to a screen. Empty | `web/feed.js` |
 | The bucket | The way in and a check that it answers. Nothing is written to it | `web/bucket.js` |
 
@@ -28,7 +28,7 @@ Nothing runs by itself: News Shirt is read when he asks in Admin, and a story mo
 
 Not built: the screen (the director's plan, the look, the animatic, his triage, the shoot, the picture check, the edits, sound and music, the finish, the last look), publishing, and any craft test.
 
-The first deploy was seen by Lowell in Railway as successful and online [Dec 9]. In production the status address answered all nine variables set and the volume mounted [his screenshot, Dec 10]. The framework's deploy has not been seen.
+The first deploy was seen by Lowell in Railway as successful and online [Dec 9]. In production the status address answered all nine variables set and the volume mounted [his screenshot, Dec 10]. The framework's deploy was read by the build session at the status address [Dec 10]: 11 of 11 variables set, the volume mounted, a cap of $20, nothing spent. The crash notice on that deploy was the old deployment being stopped.
 
 ## The texts the page asks for
 
@@ -76,21 +76,20 @@ The agreed flow, roles, company and the director's approach are recorded in the 
 
 ## How to work on it
 
-- One Node server. One dependency, the S3 client for the bucket. `npm test` runs the tests (9, about a second); they use stand-ins for News Shirt and the model, in `testkit/`.
+- One Node server. One dependency, the S3 client for the bucket. `npm test` runs the tests (10, about a second); they use stand-ins for News Shirt and the model, in `testkit/`.
 - Every push to `main` redeploys the service. So does changing a variable.
 - A "Deploy Crashed" notice on a deploy is most likely the old deployment being stopped, not the new one failing (News Shirt, Nov 22). Three things stop it: the server leaves with code 0 when told to stop (in `web/server.js`, Dec 10); a Custom Start Command of `node web/server.js` in Railway; `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` set to 10. To tell which deployment is serving, read `built` in `/api/status`.
 - Status, no sign-in, counts only: `/api/status`.
-- The build session cannot see Railway, server logs or Admin, and has not been able to reach smalltalk.pics or shorts.smalltalk.pics from its own network.
+- The build session cannot see Railway or server logs. It can reach smalltalk.pics and shorts.smalltalk.pics from its own network [allowed by him, Dec 10], so it reads the status addresses itself. It holds no key. It can work Admin through the browser pane of the Claude app when he is signed in there; it presses what reads or checks, and asks before any step that spends.
 
 ## Open, his to rule on
 
-- `SPEND_CAP_USD` is not set, so nothing can be spent. `ADMIN_KEY` he has set [Dec 10].
+- `SPEND_CAP_USD` is 20 and `ADMIN_KEY` is set, both by him [Dec 10].
 - A Custom Start Command of `node web/server.js` in Railway's settings, if it is not there already.
 - Craft tests wait until every step has a text and he has reviewed the texts by hand [Dec 10].
 - The forms of the answers and the counts, in `web/page.js`.
 
 - `RECORDS_KEY` holds the same value as News Shirt's, which was pasted into a chat on Dec 9. To be replaced on both services at some point.
-- smalltalk.pics and shorts.smalltalk.pics are not on the build session's allowed sites, so it cannot read the records or check its own deploys.
 - The remaining role interviews and every role's text; the eight player sheets.
 - Where voices come from (needs tests).
 

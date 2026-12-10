@@ -58,6 +58,7 @@ ${msg ? `<p class="card">${esc(msg)}</p>` : ""}
 <tr><th>News Shirt</th><td>${c.records} records kept, ${c.jobs} stories opened, ${c.held} held. ${ls ? `Last read ${esc(ls.at)}: ${ls.listed} listed, ${ls.read} read, ${ls.opened} opened${ls.failed && ls.failed.length ? `, <span class="warn">${ls.failed.length} could not be read</span>` : ""}.` : "Not read yet."}
   <form method="post" action="/admin/sync" style="display:inline"><button>Read News Shirt now</button></form></td></tr>
 <tr><th>State is kept</th><td>${cfg.onVolume ? "on the volume" : `<span class="warn">on a disk that a deploy wipes (no volume)</span>`}. Bucket variables ${bucket.set() ? "set" : `<span class="warn">not all set</span>`}. <a href="/admin/bucket">Check the bucket</a></td></tr>
+<tr><th>The records</th><td><a href="/admin/records.json">All ${c.records} kept records as one file</a></td></tr>
 <tr><th>The feed</th><td>${feed.all().length} shorts published</td></tr>
 </table>
 <h2>The page, by stage</h2>
@@ -120,6 +121,8 @@ ${all.map((n) => { const t = prompts.get(n); return `<tr><td><code>${esc(n)}.md<
     if (path === "/admin/texts") return send(res, 200, texts());
     if (path === "/admin/triage") return send(res, 200, triage());
     if (path === "/admin/bucket") { const c = await bucket.check(); res.writeHead(200, { "content-type": "application/json; charset=utf-8" }); return res.end(JSON.stringify(c, null, 2)); }
+    // The kept records, whole, as one file. Signed in only, like everything here.
+    if (path === "/admin/records.json" && req.method === "GET") { res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); return res.end(JSON.stringify({ records: records.all() })); }
     if (path === "/admin/sync" && req.method === "POST") {
       let msg; try { const o = await records.sync(); msg = `Read News Shirt: ${o.listed} listed, ${o.read} read, ${o.opened} opened, ${o.held} held, ${o.failed.length} could not be read.`; } catch (e) { msg = `News Shirt could not be read: ${String(e.message || e)}`; }
       return send(res, 200, overview(msg));

@@ -186,3 +186,18 @@ test("the service: status shows counts and no values; Admin opens only with the 
   const closed = app({ ADMIN_KEY: "" }, async () => { throw new Error("x"); });
   await serve(closed, async (call) => { assert.match((await call("/admin/login")).body, /nobody is let in/); assert.strictEqual((await call("/admin/login", { method: "POST", body: "key=" })).code, 401); });
 });
+
+test("Admin hands over the kept records as one file, and only to someone signed in", async () => {
+  const rows = [{ run: 3, story: "b", state: "published", updated: "2026-12-02T00:00:00Z" }, { run: 2, story: "a", state: "archived", updated: "2026-12-01T00:00:00Z" }];
+  const a = app({ ADMIN_KEY: "open-sesame" }, fakeNewsShirt({ rows }));
+  await serve(a, async (call) => {
+    assert.strictEqual((await call("/admin/records.json")).headers.location, "/admin/login");
+    const inn = await call("/admin/login", { method: "POST", body: "key=open-sesame" });
+    const cookie = inn.headers["set-cookie"][0].split(";")[0];
+    assert.deepStrictEqual(JSON.parse((await call("/admin/records.json", { headers: { cookie } })).body).records, []);
+    await call("/admin/sync", { method: "POST", headers: { cookie } });
+    const got = JSON.parse((await call("/admin/records.json", { headers: { cookie } })).body).records;
+    assert.deepStrictEqual(got.map((r) => [r.identity.run, r.identity.story_id]), [[2, "a"], [3, "b"]]);
+    assert.strictEqual(got[0].kept_shirts[0].standing.state, "archived");
+  });
+});

@@ -56,7 +56,10 @@ function makeRecords({ cfg, store, fetchImpl = fetch }) {
   }
 
   const counts = () => { const j = jobs(); return { records: store.list("records").filter((x) => /^\d+$/.test(x)).reduce((a, run) => a + store.list(`records/${run}`).length, 0), jobs: j.length, held: j.filter((x) => x.held).length, last_sync: store.readJson("records/last_sync.json") }; };
-  return { list, fetchOne, published, eligible, sync, getRecord, getJob, saveJob, jobs, counts, idOf };
+  // Every record kept on the disk, whole, oldest run first. For reading them all at once from Admin.
+  const all = () => store.list("records").filter((x) => /^\d+$/.test(x)).sort((a, b) => Number(a) - Number(b))
+    .flatMap((run) => store.list(`records/${run}`).filter((f) => f.endsWith(".json")).sort().map((f) => store.readJson(`records/${run}/${f}`)).filter(Boolean));
+  return { list, fetchOne, published, eligible, sync, getRecord, getJob, saveJob, jobs, counts, idOf, all };
 }
 
 module.exports = { makeRecords };

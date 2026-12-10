@@ -79,3 +79,11 @@ What the build session could establish without seeing Railway:
 **Built.** The server now closes and leaves with code 0 on SIGTERM, as News Shirt's does. Measured in the workspace: started under Node 20.20.2, sent SIGTERM, left with code 0.
 
 **Not seen.** Railway's deploy log, so whether the notice was the old deployment being stopped (the likely reading) or the new one failing for a reason that does not show in the workspace. The `built` line of `/api/status` in production will say which deployment is serving.
+
+**The deploy seen, and the first real read (Dec 10, late morning).** Lowell allowed shorts.smalltalk.pics, smalltalk.pics and www.smalltalk.pics for the build session. Read by the session at `/api/status`: `built` is the framework, started 16:02 UTC, 11 of 11 variables set, volume mounted, a cap of $20, nothing spent, 0 of 33 texts, no stories. `/admin/login` showed the sign-in page; `/admin` without the key sent to sign in; `/` answered. So the crash notice was the old deployment being stopped. News Shirt's `/api/records/status`: 146 records, runs 28 to 48 (14 of them), key set, none waiting or failed.
+
+Lowell signed in to Admin in the Claude app's browser pane and asked why the session could not press the button. It could, through that pane, and did: "Read News Shirt now" answered 146 listed, 146 read, 136 opened, 0 held, 0 could not be read, $0.00 in 0 calls. All 136 wait at Pitch. The 10 not opened were not looked at one by one.
+
+**Built, on his yes.** `/admin/records.json`: every kept record, whole, oldest run first, to someone signed in only, with a link on the overview. So the session can study the records through the pane with no key in its workspace. One test added (10 pass).
+
+**Not seen.** A real model answer. The bucket check. The deploy of this commit.
