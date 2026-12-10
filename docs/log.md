@@ -32,3 +32,23 @@ Every ruling, measurement and run, oldest first. Who said what, what was built, 
 **Built: housekeeping, on his word ("Push housekeeping").** `/api/status` now expects nine variables (the four keys and the five bucket names) and says whether the volume is mounted, read from `RAILWAY_VOLUME_MOUNT_PATH`. It shows no value and no path. `CLAUDE.md` corrected to match. Tests: 2, both pass.
 
 **Not seen.** What `/api/status` answers in production, so whether Railway does name the mount path `RAILWAY_VOLUME_MOUNT_PATH` on this service is an assumption until he reads the address. Nothing has been written to the bucket or the volume. The Runway balance behind the key.
+
+## Dec 10, 2026
+
+**Keys, by Lowell.** "I just created a new Runway account and key just for this project." He set the new Runway key and a new ElevenLabs key on the service and deployed. The earlier line that the Runway key sat on News Shirt's account no longer holds, and with it the concern that the shorts line would draw down the 900 credits News Shirt's daily run waits for.
+
+**The status address, seen in production.** His screenshot of shorts.smalltalk.pics/api/status: service "shorts", started 2026-12-10T15:16:12Z, 9 variables expected, 9 set, none missing, volume mounted, named by `RAILWAY_VOLUME_MOUNT_PATH`. That confirms yesterday's assumption about how Railway names the mount path. It is the first time the service's own answer has been seen. The build session still has not reached the site itself.
+
+**The ElevenLabs onboarding tool.** On his word the build session ran `npx -y @elevenlabs/cli@latest onboard init` in its working copy. The tool created an empty `.env` (kept out of git) and stopped to ask for a key to be placed in the workspace, which Lowell cannot reach. No key was put there and the tool's later steps were not run. The service has its key.
+
+**The chat's Runway connector.** It is pinned to one workspace, a personal one named "Lowell", the only workspace that login belongs to. Whether that is the new account was not established. It does not matter for the build after the ruling below.
+
+**Rulings.**
+- Craft tests run "on the shorts service with key", not through a chat connector.
+- One short a story.
+- He asked for a recommended cap for the craft tests and for the head writer's two questions to be shown again.
+- He asked whether to build the framework of what is settled now and continue the interviews after, or work through each stage first.
+
+**Built.** Nothing new in code. `CLAUDE.md` corrected to the above.
+
+**Not seen.** The new Runway account's balance. Any tool run.
