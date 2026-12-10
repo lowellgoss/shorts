@@ -90,7 +90,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 - The forms of the answers and the counts, in `web/page.js`.
 
 - `RECORDS_KEY` holds the same value as News Shirt's, which was pasted into a chat on Dec 9. To be replaced on both services at some point.
-- His hand review of the 47 drafts. The stance draft's question about fact was changed for a piece in which a player speaks invented words as a real public figure. He has read that wording and likes it ("truthy, not truth"; stretch and exaggeration are fine) [Dec 10]. A lawyer has not read it. Whether a piece carries a label, and the platforms' rules on generated video of real people, are not settled.
+- His hand review of the 47 drafts. The stance draft's question about fact was changed for a piece in which a player speaks invented words as a real public figure. He has read that wording and likes it ("truthy, not truth"; stretch and exaggeration are fine) [Dec 10]. A lawyer has not read it. The platforms' own rules on generated video of real people have not been checked, and are to be before anything is posted.
 - The age, gender and look of each of the eight players.
 - The four cinematographer formations (advertising, documentary, studio drama, live and broadcast) are a first proposal.
 - Not built, though the drafts speak of them: the sheet of facts handed to every role, and each player's recent roles handed to casting.
@@ -98,6 +98,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 ## Decided
 
+- A piece carries no label saying it is made up, and real public figures are not held out of the first tests [Dec 10].
 - The eye: a shared text for the screen roles, in his words (the place is part of the person; know what the colors are saying; any frame should stand as a photograph). Each cinematographer proposes the colors and works them out with the set designer, so each offer is a way of shooting and a place; the director picks; costume works to the chosen look [Dec 10].
 - The house idea: a world, ordinary or impossible, made exactly and believed; what the audience expects is the instrument; a break is rare and chosen. He accepted it with a question about pieces from left field, which the draft answers by allowing an impossible world [Dec 10].
 - Formations (a few lines on where someone came up, no titles, no names) for the roles that come in several: writers, cinematographers, editors. None for the single judges [Dec 10].
