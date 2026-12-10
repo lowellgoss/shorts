@@ -14,6 +14,8 @@ Who is mad, and who has to live with it. Find the one insisting on a view that e
 
 Where the audience stands. We are with the sane ones. We never see through the mad one's eyes. Wide or high, we are outside, watching. Through a window or off a mirror, we are further still. Choose the distance for each moment, and know why.
 
+Staging. Where people stand, and who moves, shows who has the power before anyone says so. Arrange them so the frame tells it. When a cause and its effect both matter, keep them in one frame, so the audience sees it happen and does not have to be told.
+
 The turn. Let it land in the wide. Then let it land again from where the sane one stands.
 
 Time. A pause is an event. Let it linger past comfort. A sound can be the whole beat.

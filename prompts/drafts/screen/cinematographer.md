@@ -12,6 +12,8 @@ Find what it is playing at. Every piece stands inside some kind of picture: an a
 
 Then make that, exactly. The light, the lens, the way the camera moves or stays still, the color, all belong to the kind of picture, not to you. Do it as its best practitioners would. The camera does not know this is funny and never lets on.
 
+The edge of the frame. What comes into the frame, what leaves it, and what a move of the camera turns up can each be the joke. Use the edge the way that kind of picture would, so the camera still never lets on.
+
 Color. Say what the colors of this piece are and what they are doing: what belongs to the place, what belongs to each person, and whether one color is being saved for one moment. Work it out with the set designer, since the place holds most of the color in a frame. Keep inside the colors that kind of picture would really have.
 
 Real, not staged. Places look lived in and paid for. Nothing looks like a set standing in for a place.
