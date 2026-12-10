@@ -37,8 +37,9 @@ const FORMS = {
   ruling: obj({ ruling: { type: "string", enum: ["shoot", "again", "kill"] }, why: str, stance: obj({ who_takes_the_hit: str, what_for: str, taken_as_fact: bool, holds: bool, why: str }) }),
 };
 
-// Room for each answer is set well above what the forms need. The first real run (Dec 10) had the head writer's pick cut
-// off at 1,500: a judge can use far more room than its answer shows. Room not used costs nothing.
+// Room for every answer is 8,000, well above what the forms need. The first real run (Dec 10) had the head writer's
+// pick cut off at 1,500 and then the director's one note cut off at 2,500: a judge can use far more room than its
+// answer shows. News Shirt gives its calls 3,000 to 9,000. Room not used costs nothing.
 const block = (title, value) => `## ${title}\n${typeof value === "string" ? value : JSON.stringify(value, null, 1)}`;
 const material = (...pairs) => pairs.map(([t, v]) => block(t, v)).join("\n\n");
 const writerTexts = (w, step) => ["house", "writers", `writer_${w}`, step];
@@ -58,7 +59,7 @@ function makePage({ cfg, prompts, model, records }) {
     pitch: {
       needs: () => ["house", "writers", "step_pitch", ...WRITERS.map((w) => `writer_${w}`)],
       async run(job, record) {
-        const got = await Promise.all(WRITERS.map((w) => ask(job, w, { model: maker, system: sys(writerTexts(w, "step_pitch")), user: material(["The story record", record]), schema: FORMS.pitch, maxTokens: 5000 })));
+        const got = await Promise.all(WRITERS.map((w) => ask(job, w, { model: maker, system: sys(writerTexts(w, "step_pitch")), user: material(["The story record", record]), schema: FORMS.pitch, maxTokens: 8000 })));
         job.pitches = got.flatMap((g, i) => (g.pitches || []).slice(0, PAGE.pitches).map((p, n) => ({ key: `${WRITERS[i]}.${n + 1}`, writer: WRITERS[i], title: p.title, pitch: p.pitch })));
         if (!job.pitches.length) throw new Error("No writer gave a pitch.");
         job.stage = "wish";
@@ -70,7 +71,7 @@ function makePage({ cfg, prompts, model, records }) {
       async run(job) {
         const got = await Promise.all(WRITERS.map((w) => {
           const others = job.pitches.filter((p) => p.writer !== w).map(({ key, title, pitch }) => ({ key, title, pitch }));
-          return ask(job, w, { model: maker, system: sys(writerTexts(w, "step_wish")), user: material(["The other writers' pitches", others]), schema: FORMS.wish, maxTokens: 2000 });
+          return ask(job, w, { model: maker, system: sys(writerTexts(w, "step_wish")), user: material(["The other writers' pitches", others]), schema: FORMS.wish, maxTokens: 8000 });
         }));
         job.wishes = got.map((g, i) => ({ from: WRITERS[i], key: g.key, why: g.why })).filter((x) => job.pitches.some((p) => p.key === x.key && p.writer !== x.from));
         job.stage = "pick";
@@ -79,7 +80,7 @@ function makePage({ cfg, prompts, model, records }) {
     pick: {
       needs: () => ["house", "head_writer", "step_pick"],
       async run(job, record) {
-        const g = await ask(job, "head_writer", { model: judge, system: sys(["house", "head_writer", "step_pick"]), user: material(["The story record", record], ["The pitches", job.pitches], ["What the writers wished they had written", job.wishes]), schema: FORMS.pick, maxTokens: 6000 });
+        const g = await ask(job, "head_writer", { model: judge, system: sys(["house", "head_writer", "step_pick"]), user: material(["The story record", record], ["The pitches", job.pitches], ["What the writers wished they had written", job.wishes]), schema: FORMS.pick, maxTokens: 8000 });
         const seen = new Set();
         job.order = (g.order || []).filter((o) => job.pitches.some((p) => p.key === o.key) && !seen.has(o.key) && seen.add(o.key)).slice(0, PAGE.send);
         if (!job.order.length) { job.state = "closed"; job.closed_why = "The head writer sent no pitch on."; return; }
@@ -91,7 +92,7 @@ function makePage({ cfg, prompts, model, records }) {
       needs: (job) => writerTexts(author(job), "step_treatment"),
       async run(job, record) {
         const a = now(job);
-        a.treatment = await ask(job, author(job), { model: maker, system: sys(writerTexts(author(job), "step_treatment")), user: material(["The story record", record], ["Your pitch", pitchOf(job, a)]), schema: FORMS.treatment, maxTokens: 5000 });
+        a.treatment = await ask(job, author(job), { model: maker, system: sys(writerTexts(author(job), "step_treatment")), user: material(["The story record", record], ["Your pitch", pitchOf(job, a)]), schema: FORMS.treatment, maxTokens: 8000 });
         job.stage = "casting";
       },
     },
@@ -100,7 +101,7 @@ function makePage({ cfg, prompts, model, records }) {
       async run(job, record) {
         const a = now(job);
         const company = Object.fromEntries(COMPANY.map((p) => [p, prompts.get(`company/${p}`)]));
-        const g = await ask(job, "casting_director", { model: judge, system: sys(["house", "casting_director", "step_casting"]), user: material(["The treatment", a.treatment], ["Who the record says takes the hit", { reading: record.reading || null, takes: record.takes || null }], ["The company", company], ["What each player has played lately", records.recentParts(RECENT)]), schema: FORMS.casting, maxTokens: 6000 });
+        const g = await ask(job, "casting_director", { model: judge, system: sys(["house", "casting_director", "step_casting"]), user: material(["The treatment", a.treatment], ["Who the record says takes the hit", { reading: record.reading || null, takes: record.takes || null }], ["The company", company], ["What each player has played lately", records.recentParts(RECENT)]), schema: FORMS.casting, maxTokens: 8000 });
         a.cast = g.nobody_fits ? [] : (g.cast || []);
         a.nobody_fits = !!g.nobody_fits; a.casting_why = g.why; a.hit = g.hit;
         job.stage = "treatment_notes";
@@ -113,8 +114,8 @@ function makePage({ cfg, prompts, model, records }) {
         const a = now(job), others = WRITERS.filter((w) => w !== author(job));
         const seen = material(["The pitch", pitchOf(job, a)], ["The treatment", a.treatment], ["The cast", a.cast]);
         const got = await Promise.all([
-          ...others.map((w) => ask(job, w, { model: maker, system: sys(writerTexts(w, "step_treatment_note")), user: seen, schema: FORMS.note, maxTokens: 2500 })),
-          ask(job, "director", { model: judge, system: sys(["house", "director", "step_director_note"]), user: seen, schema: FORMS.note, maxTokens: 2500 }),
+          ...others.map((w) => ask(job, w, { model: maker, system: sys(writerTexts(w, "step_treatment_note")), user: seen, schema: FORMS.note, maxTokens: 8000 })),
+          ask(job, "director", { model: judge, system: sys(["house", "director", "step_director_note"]), user: seen, schema: FORMS.note, maxTokens: 8000 }),
         ]);
         a.treatment_notes = [...others, "director"].map((from, i) => ({ from, note: got[i].note }));
         job.stage = "treatment_revision";
@@ -124,7 +125,7 @@ function makePage({ cfg, prompts, model, records }) {
       needs: (job) => writerTexts(author(job), "step_treatment_revision"),
       async run(job, record) {
         const a = now(job);
-        a.treatment_2 = await ask(job, author(job), { model: maker, system: sys(writerTexts(author(job), "step_treatment_revision")), user: material(["The story record", record], ["Your treatment", a.treatment], ["The cast", a.cast], ["The notes", a.treatment_notes]), schema: FORMS.treatment, maxTokens: 5000 });
+        a.treatment_2 = await ask(job, author(job), { model: maker, system: sys(writerTexts(author(job), "step_treatment_revision")), user: material(["The story record", record], ["Your treatment", a.treatment], ["The cast", a.cast], ["The notes", a.treatment_notes]), schema: FORMS.treatment, maxTokens: 8000 });
         job.stage = "script";
       },
     },
@@ -132,7 +133,7 @@ function makePage({ cfg, prompts, model, records }) {
       needs: (job) => [...writerTexts(author(job), "step_script"), ...sheets(castOf(now(job)))],
       async run(job, record) {
         const a = now(job);
-        a.script = await ask(job, author(job), { model: maker, system: sys(writerTexts(author(job), "step_script")), user: material(["The story record", record], ["Your treatment", latestTreatment(a)], ["The cast", castWithSheets(a)]), schema: FORMS.script, maxTokens: 6000 });
+        a.script = await ask(job, author(job), { model: maker, system: sys(writerTexts(author(job), "step_script")), user: material(["The story record", record], ["Your treatment", latestTreatment(a)], ["The cast", castWithSheets(a)]), schema: FORMS.script, maxTokens: 8000 });
         job.stage = "read";
       },
     },
@@ -142,9 +143,9 @@ function makePage({ cfg, prompts, model, records }) {
       async run(job) {
         const a = now(job), players = castOf(a), script = latestScript(a);
         const got = await Promise.all([
-          ask(job, "cold_reader", { model: judge, system: sys(["cold_reader", "step_cold_read"]), user: material(["The script", script]), schema: FORMS.cold_read, maxTokens: 3000 }),
-          ask(job, "director", { model: judge, system: sys(["house", "director", "step_director_note"]), user: material(["The treatment", latestTreatment(a)], ["The script", script], ["The cast", a.cast]), schema: FORMS.note, maxTokens: 2500 }),
-          ...players.map((p) => ask(job, p, { model: maker, system: sys(["house", "troupe", `company/${p}`, "step_troupe_note"]), user: material(["The script", script], ["Your part", a.cast.filter((c) => c.player === p).map((c) => c.role)]), schema: FORMS.note, maxTokens: 2500 })),
+          ask(job, "cold_reader", { model: judge, system: sys(["cold_reader", "step_cold_read"]), user: material(["The script", script]), schema: FORMS.cold_read, maxTokens: 8000 }),
+          ask(job, "director", { model: judge, system: sys(["house", "director", "step_director_note"]), user: material(["The treatment", latestTreatment(a)], ["The script", script], ["The cast", a.cast]), schema: FORMS.note, maxTokens: 8000 }),
+          ...players.map((p) => ask(job, p, { model: maker, system: sys(["house", "troupe", `company/${p}`, "step_troupe_note"]), user: material(["The script", script], ["Your part", a.cast.filter((c) => c.player === p).map((c) => c.role)]), schema: FORMS.note, maxTokens: 8000 })),
         ]);
         a.read = { cold: got[0], director: got[1].note, troupe: players.map((p, i) => ({ player: p, note: got[2 + i].note })) };
         job.stage = "script_revision";
@@ -154,7 +155,7 @@ function makePage({ cfg, prompts, model, records }) {
       needs: (job) => writerTexts(author(job), "step_script_revision"),
       async run(job, record) {
         const a = now(job), again = !!a.script_2;
-        const got = await ask(job, author(job), { model: maker, system: sys(writerTexts(author(job), "step_script_revision")), user: material(["The story record", record], ["Your treatment", latestTreatment(a)], ["Your script", latestScript(a)], ["The cast", castWithSheets(a)], again ? ["The head writer's note", a.ruling.why] : ["The read", a.read]), schema: FORMS.script, maxTokens: 6000 });
+        const got = await ask(job, author(job), { model: maker, system: sys(writerTexts(author(job), "step_script_revision")), user: material(["The story record", record], ["Your treatment", latestTreatment(a)], ["Your script", latestScript(a)], ["The cast", castWithSheets(a)], again ? ["The head writer's note", a.ruling.why] : ["The read", a.read]), schema: FORMS.script, maxTokens: 8000 });
         if (again) a.script_3 = got; else a.script_2 = got;
         job.stage = "ruling";
       },
@@ -163,7 +164,7 @@ function makePage({ cfg, prompts, model, records }) {
       needs: () => ["house", "head_writer", "step_ruling", "stance"],
       async run(job, record) {
         const a = now(job);
-        const g = await ask(job, "head_writer", { model: judge, system: sys(["house", "head_writer", "stance", "step_ruling"]), user: material(["The story record", record], ["The pitch", pitchOf(job, a)], ["The treatment", latestTreatment(a)], ["The cast", a.cast], ["The script", latestScript(a)], ["The read", a.read], ["Passes already asked for", a.passes]), schema: FORMS.ruling, maxTokens: 6000 });
+        const g = await ask(job, "head_writer", { model: judge, system: sys(["house", "head_writer", "stance", "step_ruling"]), user: material(["The story record", record], ["The pitch", pitchOf(job, a)], ["The treatment", latestTreatment(a)], ["The cast", a.cast], ["The script", latestScript(a)], ["The read", a.read], ["Passes already asked for", a.passes]), schema: FORMS.ruling, maxTokens: 8000 });
         a.ruling = g; (a.rulings = a.rulings || []).push(g);
         // A short whose stance does not hold is not shot, and a second "again" is a kill: one more pass, once.
         let ruling = g.ruling;

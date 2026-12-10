@@ -167,3 +167,5 @@ Measured in the workspace: the code reads 33 of 33; a writer's joined text is ab
 Measured: Pitch, 4 calls, 26 seconds, $0.62. The writers' wishes, 4 calls, 4 seconds, $0.06. The head writer's pick: cut off ("the answer was cut off; this call needs more room"), $0.34 spent and nothing kept. The record is about 57,000 characters and is sent whole to every call that gets it, which is most of the cost.
 
 Fixed: the room for every answer raised (the pick from 1,500 to 6,000, the others in proportion). The cause of the judge needing so much room was not looked into.
+
+After the fix the run went on: the pick ($0.33), treatment, casting, the notes on the treatment, the revision, the script, each without trouble, to $2.09 in 18 calls. Then the read was cut off the same way at the director's one note, at 2,500 ($0.23 spent on that step and nothing kept). News Shirt gives its calls 3,000 to 9,000. Every call here now has 8,000.
