@@ -32,7 +32,7 @@ The first deploy was seen by Lowell in Railway as successful and online [Dec 9].
 
 ## The texts the page asks for
 
-33 files, none written. Roles: `house`, `writers`, `writer_insister`, `writer_witness`, `writer_format_thief`, `writer_connector`, `head_writer`, `casting_director`, `director`, `cold_reader`, `troupe`, `stance`. What is asked at each step: `step_pitch`, `step_wish`, `step_pick`, `step_treatment`, `step_casting`, `step_treatment_note`, `step_director_note`, `step_treatment_revision`, `step_script`, `step_cold_read`, `step_troupe_note`, `step_script_revision`, `step_ruling`. The company, one sheet a player, in `prompts/company/`: `literalist`, `booster`, `proceduralist`, `authority`, `aggrieved`, `convert`, `plain_one`, `professional_voice`.
+33 files. None is in place. First drafts of all 33 are in `prompts/drafts/`, with 13 more for the screen in `prompts/drafts/screen/` (the cinematographers, the editors, costume, set, sound, the composer) [Dec 10]. He has not reviewed them. A draft moves up only on his OK. Roles: `house`, `writers`, `writer_insister`, `writer_witness`, `writer_format_thief`, `writer_connector`, `head_writer`, `casting_director`, `director`, `cold_reader`, `troupe`, `stance`. What is asked at each step: `step_pitch`, `step_wish`, `step_pick`, `step_treatment`, `step_casting`, `step_treatment_note`, `step_director_note`, `step_treatment_revision`, `step_script`, `step_cold_read`, `step_troupe_note`, `step_script_revision`, `step_ruling`. The company, one sheet a player, in `prompts/company/`: `literalist`, `booster`, `proceduralist`, `authority`, `aggrieved`, `convert`, `plain_one`, `professional_voice`.
 
 The forms of the answers (what fields a role fills in) are in `FORMS` in `web/page.js`. They are first drafts and his to change: a form shapes what a role is asked to say. Counts are in `PAGE`: up to 3 pitches a writer, up to 3 sent on, one more pass once.
 
@@ -52,9 +52,9 @@ Carried over from News Shirt and governing everything here.
 
 ## The design
 
-The agreed flow, roles, company and the director's approach are recorded in the doc "Shorts machine: craft research by specialization" (https://claude.ai/artifact/9XU6CBJhhx2P3f4xdAoUkW), in its section "Decisions and flow, as of Dec 9, 2026 (evening)". In brief:
+The agreed flow, roles, company and the director's approach, and every role interview with his words and the draft written from it (section "Role interviews and rulings, Dec 10, 2026"), are recorded in the doc "Shorts machine: craft research by specialization" (https://claude.ai/artifact/9XU6CBJhhx2P3f4xdAoUkW), in its section "Decisions and flow, as of Dec 9, 2026 (evening)". In brief:
 
-- Input: a story whose shirt came through the whole News Shirt process, human triage included. The full record goes to four writers (the insister, the witness, the format thief, the connector).
+- Input: a story whose shirt came through the whole News Shirt process, human triage included. A shirt that is published today counts as approved by him: he went through the feed and looked at every shirt, and what he rejected was taken down [Dec 10]. The full record goes to four writers (the insister, the witness, the format thief, the connector).
 - The page: pitches; the head writer sends few on; treatment; casting; notes and one revision; script; a cold read with notes from the troupe and the director, one revision; the head writer rules (shoot, one more pass, or kill and take the next pitch). The stance is asked there.
 - The screen: the director's plan with coverage; the look as stills (several cinematographers matched to the scene, costume, set); music chosen; voices read; an animatic; his triage at the animatic; the shoot; a picture check; several edits, the director choosing; sound and music made to the cut; finish; a last look with the stance; publish.
 - The company: a fixed troupe of eight photoreal players who play roles. A lane is a way of being wrong, never an identity. Real public figures are played by a company member, never generated as themselves.
@@ -90,11 +90,25 @@ The agreed flow, roles, company and the director's approach are recorded in the 
 - The forms of the answers and the counts, in `web/page.js`.
 
 - `RECORDS_KEY` holds the same value as News Shirt's, which was pasted into a chat on Dec 9. To be replaced on both services at some point.
-- The remaining role interviews and every role's text; the eight player sheets.
+- His hand review of the 46 drafts. In the stance draft, the question about fact was changed for a piece in which a player speaks invented words as a real public figure; that wording is his to rule on and a lawyer's to read.
+- The age, gender and look of each of the eight players.
+- The four cinematographer formations (advertising, documentary, studio drama, live and broadcast) are a first proposal.
+- Not built, though the drafts speak of them: the sheet of facts handed to every role, and each player's recent roles handed to casting.
 - Where voices come from (needs tests).
 
 ## Decided
 
+- The house idea: a world, ordinary or impossible, made exactly and believed; what the audience expects is the instrument; a break is rare and chosen. He accepted it with a question about pieces from left field, which the draft answers by allowing an impossible world [Dec 10].
+- Formations (a few lines on where someone came up, no titles, no names) for the roles that come in several: writers, cinematographers, editors. None for the single judges [Dec 10].
+- A format sheet: no role's text names the frame or the length. Each role is handed a small sheet of facts about the piece being made (frame, length, where it is watched), owned by code. Not built [Dec 10].
+- A sound break comes only where the script or the editor calls for one [Dec 10].
+- The casting step is handed each player's recent roles, kept by code. Not built [Dec 10].
+- Every cinematographer offers a look for every short and the director picks [Dec 10].
+- The frame is a setting, not a fixed fact. The method is meant to be reused for other kinds of piece, not only tall video [Dec 10].
+- Sound follows the believable world, and may break it, sparingly. Music is thought of as cinema: it sets the piece and the scene, with the expected or against it, and may change within a scene. All of it judgment [Dec 10].
+- The editors have methods, as News Shirt's writers do, each a way of looking: one cuts from the one who has to live with it, one for what is withheld until late, one for the detail and the frame. The editor may depart from the script. The shoot covers reactions and details the script does not ask for, so the editors have them. The last look with the stance is where a recut that moved the hit is caught [Dec 10].
+- The picture is exact to the kind of picture a short is playing at, and looks real, not staged. May be revisited [Dec 10].
+- Published means approved, however the record says the shirt got there [Dec 10].
 - One short a story [Dec 10].
 - Craft tests run on the shorts service with its own keys, after the texts exist and he has reviewed them by hand [Dec 10].
 - Build the framework now and continue the interviews alongside [Dec 10].
