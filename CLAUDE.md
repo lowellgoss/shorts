@@ -10,7 +10,7 @@ It is a test: can a chain of specialized stages, like News Shirt's, make a good 
 
 ## What is built
 
-The first commit only [Dec 9]: `web/server.js` answers a holding page at `/`, counts at `/api/status` (which variables are set, by name, never a value), and a robots file that keeps search engines out. No model is called, nothing is generated, nothing is spent. No stage of the line exists yet.
+The service stands up and nothing more [Dec 9]: `web/server.js` answers a holding page at `/`, counts at `/api/status` (which of the nine expected variables are set, by name, never a value, and whether the volume is mounted), and a robots file that keeps search engines out. No model is called, nothing is generated, nothing is spent. No stage of the line exists yet. The first deploy was seen by Lowell in Railway as successful and online [Dec 9].
 
 ## Rules of the build
 
@@ -41,10 +41,12 @@ The agreed flow, roles, company and the director's approach are recorded in the 
 | Thing | State |
 |---|---|
 | Repo `lowellgoss/shorts` | His. Railway deploys `main` on every push |
-| Railway service "shorts" | His. Railpack builder, US West, one replica, a volume attached |
-| Domain | shorts.smalltalk.pics, to port 8080 |
-| Bucket "tidy-shorts" | His, empty. Not yet read by any code |
-| Variables set by him | `ANTHROPIC_API_KEY`, `ELEVENLABS_API_KEY`, `RUNWAY_API_KEY`, `X_API_KEY` |
+| Railway service "shorts" | His. Railpack builder, Node 20, US West, one replica. Online |
+| Domain | shorts.smalltalk.pics, to port 8080, through Cloudflare |
+| Volume "spirited-volume" | Attached. Its mount path is read from Railway's own `RAILWAY_VOLUME_MOUNT_PATH`. Job state will live there. Nothing writes to it yet |
+| Bucket "tidy-shorts" | His, empty, linked to the service. Read as `BUCKET_NAME`, `BUCKET_ENDPOINT`, `BUCKET_REGION`, `BUCKET_ACCESS_KEY_ID`, `BUCKET_SECRET_ACCESS_KEY`. Video will live there. Nothing writes to it yet. A plain `BUCKET` is also set and is not read |
+| Keys set by him | `ANTHROPIC_API_KEY`, `ELEVENLABS_API_KEY`, `RUNWAY_API_KEY`, `RECORDS_KEY` |
+| Runway | The key is on the same account News Shirt uses, he thinks [Dec 9]. Not confirmed by a balance |
 | News Shirt's records | Read with `RECORDS_KEY` in the header `x-records-key` at smalltalk.pics `/api/records/<run>/<story>.json`, `/api/records?since=<time>`, `/api/records/pic/<run>/<story>/<file>` |
 
 ## How to work on it
@@ -55,10 +57,8 @@ The agreed flow, roles, company and the director's approach are recorded in the 
 
 ## Open, his to rule on
 
-- `RECORDS_KEY` is not yet a variable on this service. The value pasted into a chat on Dec 9 should be replaced on News Shirt and the new one set on both.
-- The bucket's credentials are not yet variables on this service.
-- Where the volume is mounted.
-- Which Runway account is behind `RUNWAY_API_KEY`, and a cap for the craft tests.
-- `X_API_KEY` is set and nothing in the agreed design uses it.
+- `RECORDS_KEY` holds the same value as News Shirt's, which was pasted into a chat on Dec 9. To be replaced on both services at some point.
+- A cap for the craft tests. Sharing News Shirt's Runway account means the shorts line draws on the credits its daily run needs (that run waits for 900).
+- smalltalk.pics and shorts.smalltalk.pics are not on the build session's allowed sites, so it cannot read the records or check its own deploys.
 - The remaining role interviews and every role's text; the eight player sheets.
 - How many shorts one story can yield (default proposed: one). Where voices come from (needs tests).

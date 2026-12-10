@@ -24,3 +24,11 @@ Every ruling, measurement and run, oldest first. Who said what, what was built, 
 **Measured.** Nothing beyond the two tests. No model was called and no credit was spent.
 
 **Not seen.** The deploy itself: the build session cannot see Railway and its network does not allow smalltalk.pics or shorts.smalltalk.pics, so whether the service came up and what `/api/status` answers in production is unseen. News Shirt's 146 story records were not read for the same reason; a request with the key from the workspace and from the shell on his computer was refused by the session's network before reaching the server, so the key is untested. No video, sound or character tool has been run.
+
+**The first deploy, seen by Lowell.** His screenshots after the push: the deployment marked successful and active on Node 20.20.2, the service online, shorts.smalltalk.pics resolving with a Cloudflare proxy detected. The build session still has not reached the site itself.
+
+**Setup finished, by Lowell.** He linked the bucket to the service and set `BUCKET_NAME`, `BUCKET_ENDPOINT`, `BUCKET_REGION`, `BUCKET_ACCESS_KEY_ID` and `BUCKET_SECRET_ACCESS_KEY` (a plain `BUCKET` is also set and is not read). He set `RECORDS_KEY` ("Records Key value is the same" as News Shirt's) and removed `X_API_KEY`. The volume "spirited-volume" is attached; Railway's own variables on the service went from 8 to 11 when it was. On Runway: "Runway account is the same one as Small Talk I think."
+
+**Built: housekeeping, on his word ("Push housekeeping").** `/api/status` now expects nine variables (the four keys and the five bucket names) and says whether the volume is mounted, read from `RAILWAY_VOLUME_MOUNT_PATH`. It shows no value and no path. `CLAUDE.md` corrected to match. Tests: 2, both pass.
+
+**Not seen.** What `/api/status` answers in production, so whether Railway does name the mount path `RAILWAY_VOLUME_MOUNT_PATH` on this service is an assumption until he reads the address. Nothing has been written to the bucket or the volume. The Runway balance behind the key.

@@ -40,6 +40,17 @@ test("the service answers and shows no values", async () => {
 test("status names what is missing and never a value", () => {
   const s = status({ ANTHROPIC_API_KEY: "secret-value", RUNWAY_API_KEY: "another" });
   assert.strictEqual(s.variables.set, 2);
-  assert.deepStrictEqual(s.variables.missing, ["ELEVENLABS_API_KEY", "RECORDS_KEY"]);
+  assert.deepStrictEqual(s.variables.missing, [
+    "ELEVENLABS_API_KEY", "RECORDS_KEY",
+    "BUCKET_NAME", "BUCKET_ENDPOINT", "BUCKET_REGION", "BUCKET_ACCESS_KEY_ID", "BUCKET_SECRET_ACCESS_KEY",
+  ]);
   assert.ok(!JSON.stringify(s).includes("secret-value"));
+  assert.strictEqual(s.volume.mounted, false);
+
+  const full = Object.fromEntries(VARIABLES.map((n) => [n, "x"]));
+  const t = status({ ...full, RAILWAY_VOLUME_MOUNT_PATH: "/somewhere" });
+  assert.strictEqual(t.variables.set, VARIABLES.length);
+  assert.deepStrictEqual(t.variables.missing, []);
+  assert.strictEqual(t.volume.mounted, true);
+  assert.ok(!JSON.stringify(t).includes("/somewhere"));
 });
