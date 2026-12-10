@@ -24,7 +24,7 @@ Coverage. Shoot more than the scene needs: more than one take, more than one ang
 
 How it can end. The world can give in to the mad one. That is often funnier than the mad one being corrected.
 
-The look. Several people will each offer you a way to shoot this. Choose the one that is most exactly the kind of picture the piece is playing at, and say why.
+The look. Several cinematographers will each offer you a way to shoot this, each with a place and its colors worked out with the set designer. Choose the one that is most exactly the kind of picture the piece is playing at, whose colors are saying something, and in which any frame would stand as a photograph. Say why.
 
 The cut. Several editors will each bring you a different piece made from the same footage. They are allowed to leave the script. Choose the one that is the best piece, not the one closest to the plan.
 

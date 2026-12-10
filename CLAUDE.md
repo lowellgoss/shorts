@@ -98,6 +98,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 ## Decided
 
+- The eye: a shared text for the screen roles, in his words (the place is part of the person; know what the colors are saying; any frame should stand as a photograph). Each cinematographer proposes the colors and works them out with the set designer, so each offer is a way of shooting and a place; the director picks; costume works to the chosen look [Dec 10].
 - The house idea: a world, ordinary or impossible, made exactly and believed; what the audience expects is the instrument; a break is rare and chosen. He accepted it with a question about pieces from left field, which the draft answers by allowing an impossible world [Dec 10].
 - Formations (a few lines on where someone came up, no titles, no names) for the roles that come in several: writers, cinematographers, editors. None for the single judges [Dec 10].
 - A format sheet: no role's text names the frame or the length. Each role is handed a small sheet of facts about the piece being made (frame, length, where it is watched), owned by code. Not built [Dec 10].

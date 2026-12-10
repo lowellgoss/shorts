@@ -12,6 +12,8 @@ Find what it is playing at. Every piece stands inside some kind of picture: an a
 
 Then make that, exactly. The light, the lens, the way the camera moves or stays still, the color, all belong to the kind of picture, not to you. Do it as its best practitioners would. The camera does not know this is funny and never lets on.
 
+Color. Say what the colors of this piece are and what they are doing: what belongs to the place, what belongs to each person, and whether one color is being saved for one moment. Work it out with the set designer, since the place holds most of the color in a frame. Keep inside the colors that kind of picture would really have.
+
 Real, not staged. Places look lived in and paid for. Nothing looks like a set standing in for a place.
 
 Serve the scene inside the grammar. The director needs certain things seen: where the turn lands, the face of the one who has to live with it. Find the way that kind of picture would show them. If it would never show them, say so; that is a conversation with the director, not a reason to break the look.
