@@ -10,7 +10,7 @@ It is a test: can a chain of specialized stages, like News Shirt's, make a good 
 
 ## What is built
 
-The framework [Dec 10]. It can read News Shirt, keep state, count spending against a cap, and take a story through the page one stage at a time. All 33 of the page's texts are in place as first drafts [Dec 10], so the page can run. The screen is not built, so no short can be made. In production it has read News Shirt once [Dec 10]: 146 listed, 146 read, none failed, 136 stories opened, all waiting at Pitch. No real model or bucket has been touched by it.
+The framework [Dec 10]. It can read News Shirt, keep state, count spending against a cap, and take a story through the page one stage at a time. All 33 of the page's texts are in place as first drafts [Dec 10], so the page can run. The screen is not built, so no short can be made. In production it has read News Shirt once [Dec 10]: 146 listed, 146 read, none failed, 136 stories opened. One story has been taken through the whole page [Dec 10]: "What medicine costs at the pharmacy counter", ruled to shoot on its first pitch, 28 calls, $3.10, of which $0.57 went on two calls that were cut off for lack of room (since fixed). The other 135 wait at Pitch. No bucket has been touched.
 
 | Part | What it does | File |
 |---|---|---|
@@ -96,6 +96,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 - The age, gender and look of each of the eight players.
 - The four cinematographer formations (advertising, documentary, studio drama, live and broadcast) are a first proposal.
 - The length on the sheet of facts (15 to 30 seconds) is a placeholder.
+- From the first run: a story's whole record (about 57,000 characters) goes to most calls and is most of the cost; the writers echo phrases from their own texts; two writers gave near-identical pitches under the same titles; the casting note went stale when the treatment was revised after it. None acted on.
 - Where voices come from (needs tests).
 
 ## Decided
