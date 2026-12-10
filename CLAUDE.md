@@ -77,13 +77,15 @@ The agreed flow, roles, company and the director's approach are recorded in the 
 ## How to work on it
 
 - One Node server. One dependency, the S3 client for the bucket. `npm test` runs the tests (9, about a second); they use stand-ins for News Shirt and the model, in `testkit/`.
-- Every push to `main` redeploys the service.
+- Every push to `main` redeploys the service. So does changing a variable.
+- A "Deploy Crashed" notice on a deploy is most likely the old deployment being stopped, not the new one failing (News Shirt, Nov 22). Three things stop it: the server leaves with code 0 when told to stop (in `web/server.js`, Dec 10); a Custom Start Command of `node web/server.js` in Railway; `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` set to 10. To tell which deployment is serving, read `built` in `/api/status`.
 - Status, no sign-in, counts only: `/api/status`.
 - The build session cannot see Railway, server logs or Admin, and has not been able to reach smalltalk.pics or shorts.smalltalk.pics from its own network.
 
 ## Open, his to rule on
 
-- Two variables to set on Railway before Admin opens or anything can be spent: `ADMIN_KEY` (any long random value, typed by him at `/admin/login`) and `SPEND_CAP_USD` (dollars the line may spend on models in all).
+- `SPEND_CAP_USD` is not set, so nothing can be spent. `ADMIN_KEY` he has set [Dec 10].
+- A Custom Start Command of `node web/server.js` in Railway's settings, if it is not there already.
 - Craft tests wait until every step has a text and he has reviewed the texts by hand [Dec 10].
 - The forms of the answers and the counts, in `web/page.js`.
 

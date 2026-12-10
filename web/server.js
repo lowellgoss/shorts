@@ -74,6 +74,20 @@ function start() {
   const app = makeApp();
   const server = http.createServer(app.handle);
   server.listen(app.cfg.port, "0.0.0.0", () => console.log(`shorts: listening on ${app.cfg.port}`));
+  // A deploy swap sends SIGTERM to the old deployment. Finish what is in flight and leave with code 0, so the host
+  // does not call the swap a crash (News Shirt met this on Nov 22, 2026). Idle connections are dropped at once and
+  // the rest after three seconds: the host waits only its draining time before it kills the process, and a kill
+  // counts as a crash. This needs the service to start as `node web/server.js` (npm does not pass the signal on)
+  // and RAILWAY_DEPLOYMENT_DRAINING_SECONDS set above five.
+  for (const sig of ["SIGTERM", "SIGINT"]) {
+    process.on(sig, () => {
+      console.log(`${sig}: closing`);
+      server.close(() => process.exit(0));
+      if (server.closeIdleConnections) server.closeIdleConnections();
+      setTimeout(() => { if (server.closeAllConnections) server.closeAllConnections(); }, 3000).unref();
+      setTimeout(() => process.exit(0), 5000).unref();
+    });
+  }
   return server;
 }
 

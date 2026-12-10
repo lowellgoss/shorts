@@ -68,3 +68,14 @@ Every ruling, measurement and run, oldest first. Who said what, what was built, 
 **Measured.** 9 tests pass. With stand-in texts, a stand-in News Shirt and a stand-in model, one story went from record to "ready for the screen" in 23 model calls when the head writer said shoot at once; the stand-in's token counts priced that at 17 cents, which says nothing about a real run. A second "again" became a kill and the next pitch was taken; a failed read of one record left the place unmoved so the next reading asked for everything; a pulled shirt held its story; with no cap or a missing text no model was asked.
 
 **Not seen.** Any real record read by this code, so whether format 2 in production matches what the code expects (it was written from News Shirt's `records.js`, not from a record). Any real model answer, so whether the forms work. The bucket check. The deploy of this commit. Admin in a browser.
+
+**A crash notice on the framework's deploy.** Lowell added the Admin key and sent three screenshots: `/admin/login` answering "Not found", Railway's "Deploy Crashed!" email for shorts, and the variable `RAILWAY_DEPLOYMENT_DRAINING_SECONDS`, with "On the other servers we did this."
+
+What the build session could establish without seeing Railway:
+- The framework starts and serves `/admin/login` under Node 20.20.2, the version Railway reported, when run in the workspace.
+- "Not found" at `/admin/login` is what the commit before the framework answers there. So at the moment of his screenshot the old deployment was the one serving.
+- News Shirt's log of Nov 22 records the same notice on every deploy: Railway stops the old deployment and calls it a crash when the old process leaves with an error. Its fix was a start command of `node web/server.js`, the draining variable at 10, and a server that leaves with code 0.
+
+**Built.** The server now closes and leaves with code 0 on SIGTERM, as News Shirt's does. Measured in the workspace: started under Node 20.20.2, sent SIGTERM, left with code 0.
+
+**Not seen.** Railway's deploy log, so whether the notice was the old deployment being stopped (the likely reading) or the new one failing for a reason that does not show in the workspace. The `built` line of `/api/status` in production will say which deployment is serving.
