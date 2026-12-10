@@ -3,9 +3,14 @@
   "version": "0.0.1",
   "private": true,
   "description": "Shirt to Short: takes News Shirt's story records and makes short videos. First commit: the service stands up and does nothing else.",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node web/server.js",
     "test": "node --test"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1188.0"
   }
 }

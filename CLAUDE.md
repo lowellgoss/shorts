@@ -10,7 +10,31 @@ It is a test: can a chain of specialized stages, like News Shirt's, make a good 
 
 ## What is built
 
-The service stands up and nothing more [Dec 9]: `web/server.js` answers a holding page at `/`, counts at `/api/status` (which of the nine expected variables are set, by name, never a value, and whether the volume is mounted), and a robots file that keeps search engines out. No model is called, nothing is generated, nothing is spent. No stage of the line exists yet. The first deploy was seen by Lowell in Railway as successful and online [Dec 9]. In production the status address answered all nine variables set, none missing, and the volume mounted [his screenshot, Dec 10].
+The framework [Dec 10]. It can read News Shirt, keep state, count spending against a cap, and take a story through the page one stage at a time. No text is in place and no cap is set, so today nothing can be spent and no short can be made. Tested only against stand-ins: no real record, model or bucket has been touched by it.
+
+| Part | What it does | File |
+|---|---|---|
+| Reading News Shirt | Reads what changed, keeps a copy of each record, opens a story when a shirt of it is published, holds a story whose shirt is pulled. A record that could not be read is asked for again next time | `web/records.js` |
+| State | JSON files on the volume, each written whole | `web/store.js` |
+| Cost | Every model call goes in a ledger with its tokens and dollars. At or over the cap a call is refused. A model with no price cannot be called | `web/cost.js`, `web/prices.json` |
+| The texts | A text is used only if its file is in `prompts/`. Drafts wait in `prompts/drafts/`, never read. Above the first line of three dashes is a note for people | `web/prompts.js` |
+| The model call | One way in. Every answer is typed | `web/model.js` |
+| The page | Eleven stages: pitch, the writers' wishes, the head writer's pick, treatment, casting, notes on the treatment, treatment revised, script, the read, script revised, the ruling. A stage whose texts are not all there does not run and says which are missing | `web/page.js` |
+| Admin | By stage, at `/admin`, opened with `ADMIN_KEY`. Read News Shirt, take one step on a story, see everything a story has made, see which texts exist. Triage is a page that says nothing can reach it yet | `web/admin.js` |
+| The feed | `/`: finished shorts, one to a screen. Empty | `web/feed.js` |
+| The bucket | The way in and a check that it answers. Nothing is written to it | `web/bucket.js` |
+
+Nothing runs by itself: News Shirt is read when he asks in Admin, and a story moves one stage when he asks. There is no clock.
+
+Not built: the screen (the director's plan, the look, the animatic, his triage, the shoot, the picture check, the edits, sound and music, the finish, the last look), publishing, and any craft test.
+
+The first deploy was seen by Lowell in Railway as successful and online [Dec 9]. In production the status address answered all nine variables set and the volume mounted [his screenshot, Dec 10]. The framework's deploy has not been seen.
+
+## The texts the page asks for
+
+33 files, none written. Roles: `house`, `writers`, `writer_insister`, `writer_witness`, `writer_format_thief`, `writer_connector`, `head_writer`, `casting_director`, `director`, `cold_reader`, `troupe`, `stance`. What is asked at each step: `step_pitch`, `step_wish`, `step_pick`, `step_treatment`, `step_casting`, `step_treatment_note`, `step_director_note`, `step_treatment_revision`, `step_script`, `step_cold_read`, `step_troupe_note`, `step_script_revision`, `step_ruling`. The company, one sheet a player, in `prompts/company/`: `literalist`, `booster`, `proceduralist`, `authority`, `aggrieved`, `convert`, `plain_one`, `professional_voice`.
+
+The forms of the answers (what fields a role fills in) are in `FORMS` in `web/page.js`. They are first drafts and his to change: a form shapes what a role is asked to say. Counts are in `PAGE`: up to 3 pitches a writer, up to 3 sent on, one more pass once.
 
 ## Rules of the build
 
@@ -52,14 +76,18 @@ The agreed flow, roles, company and the director's approach are recorded in the 
 
 ## How to work on it
 
-- One Node server, no dependencies yet. `npm test` runs the tests.
+- One Node server. One dependency, the S3 client for the bucket. `npm test` runs the tests (9, about a second); they use stand-ins for News Shirt and the model, in `testkit/`.
 - Every push to `main` redeploys the service.
+- Status, no sign-in, counts only: `/api/status`.
 - The build session cannot see Railway, server logs or Admin, and has not been able to reach smalltalk.pics or shorts.smalltalk.pics from its own network.
 
 ## Open, his to rule on
 
+- Two variables to set on Railway before Admin opens or anything can be spent: `ADMIN_KEY` (any long random value, typed by him at `/admin/login`) and `SPEND_CAP_USD` (dollars the line may spend on models in all).
+- Craft tests wait until every step has a text and he has reviewed the texts by hand [Dec 10].
+- The forms of the answers and the counts, in `web/page.js`.
+
 - `RECORDS_KEY` holds the same value as News Shirt's, which was pasted into a chat on Dec 9. To be replaced on both services at some point.
-- A cap for the craft tests. They run on this service with its own keys, not from a chat connector [Dec 10], so the service needs a test page before any test can run.
 - smalltalk.pics and shorts.smalltalk.pics are not on the build session's allowed sites, so it cannot read the records or check its own deploys.
 - The remaining role interviews and every role's text; the eight player sheets.
 - Where voices come from (needs tests).
@@ -67,4 +95,5 @@ The agreed flow, roles, company and the director's approach are recorded in the 
 ## Decided
 
 - One short a story [Dec 10].
-- Craft tests run on the shorts service with its own keys [Dec 10].
+- Craft tests run on the shorts service with its own keys, after the texts exist and he has reviewed them by hand [Dec 10].
+- Build the framework now and continue the interviews alongside [Dec 10].

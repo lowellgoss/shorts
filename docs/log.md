@@ -52,3 +52,19 @@ Every ruling, measurement and run, oldest first. Who said what, what was built, 
 **Built.** Nothing new in code. `CLAUDE.md` corrected to the above.
 
 **Not seen.** The new Runway account's balance. Any tool run.
+
+**The framework, on his word.** Asked whether to build the framework now or work through each stage first, the build session recommended building now. Lowell: "I think we should delay the craft tests until we have prompts for all the steps. And I have reviewed the prompts by hand. Right now let's build the framework." So no craft-test page was built.
+
+**Built.** `web/config.js`, `store.js`, `cost.js`, `prices.json`, `prompts.js`, `model.js`, `records.js`, `page.js`, `bucket.js`, `feed.js`, `admin.js`, and `server.js` rewritten to join them. What each does is in `CLAUDE.md`. Choices made in the building, his to change:
+- Nothing runs by itself. News Shirt is read, and a story is stepped, only from Admin.
+- A story is opened when a record has a kept shirt whose standing, as News Shirt's code wrote it, is "published". If that shirt is later pulled the story is held.
+- Besides a text for each role, each step has a text of its own saying what is asked there, so no instruction is written in code. That makes 33 texts.
+- The forms of the answers are first drafts written by the build session.
+- A ruling to shoot with a stance that does not hold is treated as a kill, and a second "again" as a kill.
+- A step is run in the background and Admin shows it as working; a restart in the middle loses the step and keeps what it spent in the ledger.
+- Prices are copied from News Shirt's defaults (published list prices looked up Dec 8). A model with no price cannot be called.
+- Two new variables: `ADMIN_KEY` and `SPEND_CAP_USD`. Without the first nobody is let into Admin; without the second nothing may be spent.
+
+**Measured.** 9 tests pass. With stand-in texts, a stand-in News Shirt and a stand-in model, one story went from record to "ready for the screen" in 23 model calls when the head writer said shoot at once; the stand-in's token counts priced that at 17 cents, which says nothing about a real run. A second "again" became a kill and the next pitch was taken; a failed read of one record left the place unmoved so the next reading asked for everything; a pulled shirt held its story; with no cap or a missing text no model was asked.
+
+**Not seen.** Any real record read by this code, so whether format 2 in production matches what the code expects (it was written from News Shirt's `records.js`, not from a record). Any real model answer, so whether the forms work. The bucket check. The deploy of this commit. Admin in a browser.

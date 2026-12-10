@@ -1,0 +1,35 @@
+// What the service is told from outside. Names only here; no value is ever printed.
+const path = require("path");
+
+function config(env = process.env) {
+  return {
+    port: Number(env.PORT) || 8080,
+    // Railway names the attached volume's mount path itself. Without it (a laptop, a test) state goes to ./data,
+    // which a deploy would wipe.
+    dataDir: env.RAILWAY_VOLUME_MOUNT_PATH || env.DATA_DIR || path.join(__dirname, "..", "data"),
+    onVolume: !!env.RAILWAY_VOLUME_MOUNT_PATH,
+    promptsDir: env.PROMPTS_DIR || path.join(__dirname, "..", "prompts"),
+    anthropic: env.ANTHROPIC_API_KEY || "",
+    recordsKey: env.RECORDS_KEY || "",
+    newsShirt: (env.NEWS_SHIRT_ORIGIN || "https://www.smalltalk.pics").replace(/\/+$/, ""),
+    adminKey: env.ADMIN_KEY || "",
+    // Dollars the line may spend on models in all. Not set means nothing may be spent.
+    capUsd: Number(env.SPEND_CAP_USD) || 0,
+    // Makers on the model that does volume, judges on the one that rules, as in News Shirt.
+    models: { maker: env.MODEL_MAKER || "claude-opus-5-5", judge: env.MODEL_JUDGE || "claude-fable-5-2" },
+    bucket: {
+      name: env.BUCKET_NAME || "", endpoint: env.BUCKET_ENDPOINT || "", region: env.BUCKET_REGION || "auto",
+      accessKeyId: env.BUCKET_ACCESS_KEY_ID || "", secretAccessKey: env.BUCKET_SECRET_ACCESS_KEY || "",
+    },
+  };
+}
+
+// The variables the line needs. The status address says which are set, by name, and never shows a value.
+const VARIABLES = [
+  "ANTHROPIC_API_KEY", "RUNWAY_API_KEY", "ELEVENLABS_API_KEY", "RECORDS_KEY",
+  "BUCKET_NAME", "BUCKET_ENDPOINT", "BUCKET_REGION", "BUCKET_ACCESS_KEY_ID", "BUCKET_SECRET_ACCESS_KEY",
+  "ADMIN_KEY", "SPEND_CAP_USD",
+];
+const VOLUME_VARIABLE = "RAILWAY_VOLUME_MOUNT_PATH";
+
+module.exports = { config, VARIABLES, VOLUME_VARIABLE };

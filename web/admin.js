@@ -1,0 +1,139 @@
+// Admin, organized by stage. It shows what the line holds and lets one person take a step. Nothing here runs by
+// itself: News Shirt is read when he asks, and a story moves one stage when he asks.
+// It opens with the key in ADMIN_KEY. With no key set, nobody is let in.
+const crypto = require("crypto");
+const { esc } = require("./feed.js");
+
+const STAGE_NAMES = {
+  pitch: "Pitch", wish: "The writers' wishes", pick: "The head writer sends few on", treatment: "Treatment", casting: "Casting",
+  treatment_notes: "Notes on the treatment", treatment_revision: "Treatment, revised", script: "Script", read: "The read",
+  script_revision: "Script, revised", ruling: "The head writer's ruling", screen: "Ready for the screen",
+};
+
+function makeAdmin({ cfg, records, page, prompts, cost, bucket, feed }) {
+  const token = () => crypto.createHash("sha256").update(`shorts-admin:${cfg.adminKey}`).digest("hex");
+  const same = (a, b) => a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
+  const cookieOf = (req) => Object.fromEntries(String(req.headers.cookie || "").split(";").map((p) => p.trim().split("=")).filter((p) => p.length === 2));
+  const signedIn = (req) => !!cfg.adminKey && same(String(cookieOf(req).shorts_admin || ""), token());
+  const working = new Map(); // story id -> the stage being run now. In memory: a restart forgets it, and the step with it.
+
+  const shell = (title, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>${esc(title)}</title>
+<style>
+  body { margin: 0 auto; max-width: 980px; padding: 24px 20px 80px; font: 15px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #fafaf8; }
+  h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 17px; margin: 32px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; } h3 { font-size: 15px; margin: 20px 0 6px; }
+  nav a { margin-right: 16px; } a { color: #0b57d0; } table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid #e6e6e2; vertical-align: top; }
+  th { font-weight: 600; font-size: 13px; color: #555; } .dim { color: #777; } .warn { color: #a14a00; } .ok { color: #1a6b2f; }
+  button { font: inherit; padding: 5px 12px; border: 1px solid #999; border-radius: 6px; background: #fff; cursor: pointer; }
+  dl { margin: 0; } dt { font-weight: 600; font-size: 13px; color: #555; margin-top: 8px; } dd { margin: 0 0 0 0; white-space: pre-wrap; } ol, ul { margin: 4px 0; padding-left: 22px; }
+  .card { background: #fff; border: 1px solid #e2e2dc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; } input[type=password] { font: inherit; padding: 6px 8px; width: 280px; }
+</style></head><body>
+<nav><a href="/admin">Shorts</a><a href="/admin/texts">Texts</a><a href="/admin/triage">Triage</a><a href="/" target="_blank">The feed</a></nav>
+${body}</body></html>`;
+
+  // Anything the line has made, shown plainly: names as labels, lists as lists.
+  function show(v) {
+    if (v == null || v === "") return `<span class="dim">none</span>`;
+    if (Array.isArray(v)) return v.length ? `<ol>${v.map((x) => `<li>${show(x)}</li>`).join("")}</ol>` : `<span class="dim">none</span>`;
+    if (typeof v === "object") return `<dl>${Object.entries(v).map(([k, x]) => `<dt>${esc(k.replace(/_/g, " "))}</dt><dd>${show(x)}</dd>`).join("")}</dl>`;
+    return esc(String(v));
+  }
+  const money = (n) => `$${Number(n || 0).toFixed(2)}`;
+
+  function overview(msg = "") {
+    const jobs = records.jobs(), c = records.counts(), sum = cost.summary();
+    const miss = prompts.missing(page.allTexts());
+    const byStage = Object.keys(STAGE_NAMES).map((s) => ({ s, list: jobs.filter((j) => j.state !== "closed" && j.stage === s) }));
+    const closed = jobs.filter((j) => j.state === "closed");
+    const row = (j) => `<tr><td><a href="/admin/story/${esc(j.id)}">${esc(j.headline || j.id)}</a><br><span class="dim">run ${esc(j.run)} · ${esc(j.type)}</span></td>
+      <td>${working.has(j.id) ? `<span class="ok">working: ${esc(STAGE_NAMES[working.get(j.id)] || working.get(j.id))}</span>` : j.held ? `<span class="warn">${esc(j.held)}</span>` : j.blocked ? `<span class="warn">${esc(j.blocked)}</span>` : `<span class="dim">waiting for a step</span>`}</td>
+      <td>${money(cost.byJob(j.id).usd)}</td></tr>`;
+    const ls = c.last_sync;
+    return shell("Shorts: Admin", `<h1>Shirt to Short</h1>
+<p class="dim">Nothing runs by itself. News Shirt is read when you ask, and a story moves one stage when you ask.</p>
+${msg ? `<p class="card">${esc(msg)}</p>` : ""}
+<h2>Where things stand</h2>
+<table>
+<tr><th>Spent on models</th><td>${money(sum.spent_usd)} of a cap of ${money(sum.cap_usd)}, in ${sum.calls} calls${sum.cap_usd > 0 ? "" : ` <span class="warn">(no cap is set, so nothing may be spent)</span>`}</td></tr>
+<tr><th>Texts</th><td>${page.allTexts().length - miss.length} of ${page.allTexts().length} are in place${miss.length ? ` <span class="warn">(${miss.length} missing; a stage without its texts does not run)</span>` : ""}. <a href="/admin/texts">See them</a></td></tr>
+<tr><th>News Shirt</th><td>${c.records} records kept, ${c.jobs} stories opened, ${c.held} held. ${ls ? `Last read ${esc(ls.at)}: ${ls.listed} listed, ${ls.read} read, ${ls.opened} opened${ls.failed && ls.failed.length ? `, <span class="warn">${ls.failed.length} could not be read</span>` : ""}.` : "Not read yet."}
+  <form method="post" action="/admin/sync" style="display:inline"><button>Read News Shirt now</button></form></td></tr>
+<tr><th>State is kept</th><td>${cfg.onVolume ? "on the volume" : `<span class="warn">on a disk that a deploy wipes (no volume)</span>`}. Bucket variables ${bucket.set() ? "set" : `<span class="warn">not all set</span>`}. <a href="/admin/bucket">Check the bucket</a></td></tr>
+<tr><th>The feed</th><td>${feed.all().length} shorts published</td></tr>
+</table>
+<h2>The page, by stage</h2>
+${byStage.map(({ s, list }) => `<h3>${esc(STAGE_NAMES[s])} <span class="dim">(${list.length})</span></h3>${list.length ? `<table><tr><th>Story</th><th>State</th><th>Spent</th></tr>${list.map(row).join("")}</table>` : ""}`).join("\n")}
+<h2>The screen</h2>
+<p class="dim">Not built: the director's plan, the look, the animatic, the shoot, the picture check, the edits, sound and music, the finish and the last look. They wait for the texts and the craft tests.</p>
+<h2>Closed <span class="dim">(${closed.length})</span></h2>
+${closed.length ? `<table><tr><th>Story</th><th>Why</th></tr>${closed.map((j) => `<tr><td><a href="/admin/story/${esc(j.id)}">${esc(j.headline || j.id)}</a></td><td>${esc(j.closed_why || "")}</td></tr>`).join("")}</table>` : ""}`);
+  }
+
+  function story(id) {
+    const j = records.getJob(id);
+    if (!j) return null;
+    const rec = records.getRecord(j.run, j.story) || {};
+    const shirts = records.published(rec).map((s) => ({ line: (s.line || {}).text, title: s.title, page: s.page }));
+    const spent = cost.byJob(j.id);
+    const canStep = j.state === "open" && !j.held && !working.has(j.id);
+    return shell(j.headline || j.id, `<h1>${esc(j.headline || j.id)}</h1>
+<p class="dim">Run ${esc(j.run)} · ${esc(j.type)} · ${esc(j.state)} · at: ${esc(STAGE_NAMES[j.stage] || j.stage)} · spent ${money(spent.usd)} in ${spent.calls} calls</p>
+${working.has(j.id) ? `<p class="card ok">Working on: ${esc(STAGE_NAMES[working.get(j.id)] || working.get(j.id))}. Reload to see it finish.</p>` : ""}
+${j.held ? `<p class="card warn">${esc(j.held)}</p>` : ""}${j.blocked ? `<p class="card warn">${esc(j.blocked)}</p>` : ""}${j.closed_why ? `<p class="card">${esc(j.closed_why)}</p>` : ""}
+${canStep ? `<form method="post" action="/admin/story/${esc(j.id)}/step"><button>Take the next step: ${esc(STAGE_NAMES[j.stage] || j.stage)}</button></form>` : ""}
+<h2>Where the shirt makers landed</h2>${show(shirts)}
+<h2>Pitches</h2>${show(j.pitches)}
+<h2>What the writers wished they had written</h2>${show(j.wishes)}
+<h2>The head writer's order</h2>${show(j.order)}
+${(j.attempts || []).map((a, i) => `<h2>Attempt ${i + 1}: ${esc(a.pitch)}</h2>${show(a)}`).join("\n")}
+<h2>What happened</h2>${show(j.log)}`);
+  }
+
+  function texts() {
+    const all = page.allTexts();
+    return shell("Texts", `<h1>Texts</h1>
+<p class="dim">Each is a file in <code>prompts/</code>, used word for word. A text is used only if its file is there. Drafts wait in <code>prompts/drafts/</code> and are never read.</p>
+<table><tr><th>Text</th><th>State</th><th>Length</th></tr>
+${all.map((n) => { const t = prompts.get(n); return `<tr><td><code>${esc(n)}.md</code></td><td>${t ? `<span class="ok">in place</span>` : `<span class="warn">missing</span>`}</td><td>${t ? `${t.split(/\s+/).length} words` : ""}</td></tr>`; }).join("")}
+</table>`);
+  }
+
+  const triage = () => shell("Triage", `<h1>Triage</h1>
+<p>Nothing is waiting. Your triage sits at the animatic, and the animatic is not built yet, so no story can reach this screen.</p>`);
+
+  const login = (msg = "") => shell("Sign in", `<h1>Shorts</h1>${cfg.adminKey ? `<form method="post" action="/admin/login"><p><input type="password" name="key" placeholder="The Admin key" autofocus> <button>Open</button></p></form>${msg ? `<p class="warn">${esc(msg)}</p>` : ""}` : `<p class="warn">No Admin key is set (ADMIN_KEY), so nobody is let in.</p>`}`);
+
+  const send = (res, code, html, headers = {}) => { res.writeHead(code, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...headers }); res.end(html); };
+  const go = (res, to) => { res.writeHead(303, { location: to }); res.end(); };
+  const bodyOf = (req) => new Promise((resolve) => { let b = ""; req.on("data", (c) => { b += c; if (b.length > 1e5) req.destroy(); }); req.on("end", () => resolve(Object.fromEntries(new URLSearchParams(b)))); req.on("error", () => resolve({})); });
+
+  async function handle(req, res, path) {
+    if (path === "/admin/login" && req.method === "GET") return send(res, 200, login());
+    if (path === "/admin/login" && req.method === "POST") {
+      const b = await bodyOf(req);
+      const ok = !!cfg.adminKey && same(crypto.createHash("sha256").update(String(b.key || "")).digest("hex"), crypto.createHash("sha256").update(cfg.adminKey).digest("hex"));
+      if (!ok) return send(res, 401, login("That is not the key."));
+      res.writeHead(303, { location: "/admin", "set-cookie": `shorts_admin=${token()}; Path=/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=2592000` });
+      return res.end();
+    }
+    if (!signedIn(req)) return go(res, "/admin/login");
+    if (path === "/admin" && req.method === "GET") return send(res, 200, overview());
+    if (path === "/admin/texts") return send(res, 200, texts());
+    if (path === "/admin/triage") return send(res, 200, triage());
+    if (path === "/admin/bucket") { const c = await bucket.check(); res.writeHead(200, { "content-type": "application/json; charset=utf-8" }); return res.end(JSON.stringify(c, null, 2)); }
+    if (path === "/admin/sync" && req.method === "POST") {
+      let msg; try { const o = await records.sync(); msg = `Read News Shirt: ${o.listed} listed, ${o.read} read, ${o.opened} opened, ${o.held} held, ${o.failed.length} could not be read.`; } catch (e) { msg = `News Shirt could not be read: ${String(e.message || e)}`; }
+      return send(res, 200, overview(msg));
+    }
+    const m = /^\/admin\/story\/([a-z0-9-]+)(\/step)?$/.exec(path);
+    if (m && !m[2] && req.method === "GET") { const html = story(m[1]); return html ? send(res, 200, html) : send(res, 404, shell("Not found", "<p>No such story.</p>")); }
+    if (m && m[2] && req.method === "POST") {
+      const id = m[1], j = records.getJob(id);
+      if (j && !working.has(id)) { working.set(id, j.stage); page.advance(id).catch((e) => console.error(`step ${id}: ${e.message}`)).finally(() => working.delete(id)); }
+      return go(res, `/admin/story/${id}`);
+    }
+    return send(res, 404, shell("Not found", "<p>Nothing at that address.</p>"));
+  }
+  return { handle, signedIn, token, working };
+}
+
+module.exports = { makeAdmin, STAGE_NAMES };

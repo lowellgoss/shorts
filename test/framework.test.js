@@ -1,0 +1,188 @@
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("fs");
+const path = require("path");
+const { makeStore } = require("../web/store.js");
+const { makeCost } = require("../web/cost.js");
+const { makePrompts } = require("../web/prompts.js");
+const { VARIABLES } = require("../web/config.js");
+const { tmp, standInTexts, fakeModel, fakeNewsShirt, app, serve } = require("../testkit/helpers.js");
+
+const prices = require("../web/prices.json");
+
+test("the store writes whole files and reads back what it wrote", () => {
+  const s = makeStore(tmp("store"));
+  assert.strictEqual(s.readJson("a/b.json", "none"), "none");
+  s.writeJson("a/b.json", { n: 1 });
+  assert.deepStrictEqual(s.readJson("a/b.json"), { n: 1 });
+  s.append("l.jsonl", { a: 1 }); s.append("l.jsonl", { a: 2 });
+  fs.appendFileSync(path.join(s.dir, "l.jsonl"), '{"torn":');
+  assert.deepStrictEqual(s.lines("l.jsonl"), [{ a: 1 }, { a: 2 }]);
+  assert.deepStrictEqual(s.list("a"), ["b.json"]);
+});
+
+test("cost: nothing may be spent with no cap, no price, or the cap reached", () => {
+  const none = makeCost({ store: makeStore(tmp("c0")), prices, capUsd: 0 });
+  assert.match(none.allow("claude-opus-5-5").why, /No spending cap/);
+  const c = makeCost({ store: makeStore(tmp("c1")), prices, capUsd: 0.05 });
+  assert.match(c.allow("some-other-model").why, /No price/);
+  assert.strictEqual(c.allow("claude-opus-5-5").ok, true);
+  // 10,000 in and 1,000 out on Opus at $4 and $20 a million is 4 cents and 2 cents.
+  const usd = c.record({ label: "t", model: "claude-opus-5-5", job: "j1", usage: { input: 10000, output: 1000 } });
+  assert.ok(Math.abs(usd - 0.06) < 1e-9);
+  assert.match(c.allow("claude-opus-5-5").why, /cap of \$0\.05 is reached/);
+  assert.deepStrictEqual(c.byJob("j1").calls, 1);
+});
+
+test("texts: only what is in prompts/ is used, and only what is below the dashes", () => {
+  const dir = tmp("p");
+  fs.mkdirSync(path.join(dir, "drafts")); fs.mkdirSync(path.join(dir, "company"));
+  fs.writeFileSync(path.join(dir, "house.md"), "A note for people.\n\n---\n\nThe world is real.\n");
+  fs.writeFileSync(path.join(dir, "drafts", "director.md"), "---\nA draft.");
+  fs.writeFileSync(path.join(dir, "company", "booster.md"), "No dashes here.");
+  fs.writeFileSync(path.join(dir, "empty.md"), "Only a note.\n---\n");
+  const p = makePrompts(dir);
+  assert.strictEqual(p.get("house"), "The world is real.");
+  assert.strictEqual(p.get("company/booster"), "No dashes here.");
+  assert.strictEqual(p.get("drafts/director"), null);
+  assert.strictEqual(p.get("../house"), null);
+  assert.deepStrictEqual(p.missing(["house", "director", "empty"]), ["director", "empty"]);
+});
+
+test("News Shirt: only a published shirt opens a story, a failed read is not skipped, a pulled shirt holds its story", async () => {
+  const rows = [
+    { run: 48, story: "s-pub", state: "published", updated: "2026-12-09T10:00:00Z", revision: 1 },
+    { run: 48, story: "s-wait", state: "waiting in triage", updated: "2026-12-09T11:00:00Z", revision: 1 },
+    { run: 48, story: "s-broke", state: "published", updated: "2026-12-09T12:00:00Z", revision: 1 },
+  ];
+  const seen = [], broken = ["s-broke"];
+  const a = app({}, fakeNewsShirt({ rows, broken, seen }));
+  const first = await a.records.sync();
+  assert.deepStrictEqual([first.listed, first.read, first.opened, first.failed.length], [3, 2, 1, 1]);
+  assert.strictEqual(seen[0].key, "the-key");
+  assert.ok(seen[0].url.endsWith("/api/records"), "the place was not moved on, so the next reading asks for everything");
+  assert.strictEqual(a.records.jobs().length, 1);
+  assert.strictEqual(a.records.getJob("48-s-wait"), null);
+
+  broken.length = 0;
+  const second = await a.records.sync();
+  assert.deepStrictEqual([second.read, second.opened, second.failed.length], [3, 1, 0]);
+  assert.strictEqual(a.records.jobs().length, 2);
+
+  rows[0].state = "archived"; rows[0].revision = 2; rows[0].updated = "2026-12-10T09:00:00Z";
+  seen.length = 0;
+  const third = await a.records.sync();
+  assert.ok(seen[0].url.includes("since=2026-12-09T12"), "now it asks only for what changed");
+  assert.strictEqual(third.held, 1);
+  assert.match(a.records.getJob("48-s-pub").held, /no longer published/);
+  const step = await a.page.advance("48-s-pub");
+  assert.match(step.blocked, /no longer published/);
+});
+
+test("the page: a stage without its texts does not run, and says which are missing", async () => {
+  const calls = [];
+  const rows = [{ run: 48, story: "s1", state: "published", updated: "2026-12-09T10:00:00Z", revision: 1 }];
+  const news = fakeNewsShirt({ rows }), model = fakeModel({ calls });
+  const a = app({}, (url, o) => (url.includes("anthropic") ? model(url, o) : news(url, o)));
+  await a.records.sync();
+  standInTexts(a.dirs.prompts, ["writer_witness", "step_pitch"]);
+  const j = await a.page.advance("48-s1");
+  assert.strictEqual(j.stage, "pitch");
+  assert.match(j.blocked, /No text yet for: step_pitch, writer_witness|No text yet for: .*writer_witness/);
+  assert.strictEqual(calls.length, 0, "no model was asked");
+});
+
+test("the page: with no cap set a step is refused and nothing is spent", async () => {
+  const calls = [];
+  const rows = [{ run: 48, story: "s1", state: "published", updated: "2026-12-09T10:00:00Z", revision: 1 }];
+  const news = fakeNewsShirt({ rows }), model = fakeModel({ calls });
+  const a = app({ SPEND_CAP_USD: "" }, (url, o) => (url.includes("anthropic") ? model(url, o) : news(url, o)));
+  await a.records.sync(); standInTexts(a.dirs.prompts);
+  const j = await a.page.advance("48-s1");
+  assert.match(j.blocked, /No spending cap/);
+  assert.strictEqual(calls.length, 0);
+  assert.strictEqual(a.cost.spent(), 0);
+});
+
+test("the page: one more pass once, a kill takes the next pitch, and a shoot ends the page", async () => {
+  const calls = [];
+  const rows = [{ run: 48, story: "s1", state: "published", updated: "2026-12-09T10:00:00Z", revision: 1 }];
+  const news = fakeNewsShirt({ rows });
+  // First pitch: again, then again (a second again is a kill). Second pitch: shoot.
+  const model = fakeModel({ calls, rulings: ["again", "again", "shoot"] });
+  const a = app({}, (url, o) => (url.includes("anthropic") ? model(url, o) : news(url, o)));
+  await a.records.sync(); standInTexts(a.dirs.prompts);
+  const id = "48-s1", path = [];
+  for (let i = 0; i < 40; i++) { const j = await a.page.advance(id); assert.strictEqual(j.blocked, "", `step ${i}: ${j.blocked}`); path.push(j.stage); if (j.state !== "open") break; }
+  const j = a.records.getJob(id);
+  assert.strictEqual(j.state, "ready for the screen");
+  assert.strictEqual(j.pitches.length, 12, "four writers, up to three pitches each");
+  assert.strictEqual(j.wishes.length, 4);
+  assert.strictEqual(j.order.length, 2, "an unknown key and a repeat are dropped");
+  assert.strictEqual(j.attempts.length, 2);
+  assert.deepStrictEqual(j.attempts.map((x) => x.outcome), ["kill", "shoot"]);
+  assert.strictEqual(j.attempts[0].passes, 1);
+  assert.ok(j.attempts[0].script_3, "the extra pass wrote a third script");
+  assert.strictEqual(j.attempts[0].treatment_notes.length, 4, "three writers and the director");
+  assert.deepStrictEqual(j.attempts[1].read.troupe.map((t) => t.player), ["literalist", "plain_one"]);
+  // The cold reader is given the script and nothing else.
+  const cold = calls.find((c) => c.props.includes("understood"));
+  assert.ok(cold.user.startsWith("## The script") && !cold.user.includes("The story record"));
+  assert.ok(!cold.system.includes("house"));
+  // Makers on one model, judges on the other.
+  assert.ok(calls.filter((c) => c.props.includes("pitches")).every((c) => c.model === "claude-opus-5-5"));
+  assert.ok(calls.filter((c) => c.props.includes("ruling")).every((c) => c.model === "claude-fable-5-2"));
+  // Every call was counted, and the count is by story.
+  assert.strictEqual(a.cost.byJob(id).calls, calls.length);
+  assert.ok(a.cost.spent() > 0);
+  const after = await a.page.advance(id);
+  assert.strictEqual(after.stage, "screen");
+});
+
+test("the page: a ruling to shoot with a stance that does not hold is a kill", async () => {
+  const rows = [{ run: 48, story: "s1", state: "published", updated: "2026-12-09T10:00:00Z", revision: 1 }];
+  const news = fakeNewsShirt({ rows }), model = fakeModel({ rulings: [{ ruling: "shoot", holds: false }] });
+  const a = app({}, (url, o) => (url.includes("anthropic") ? model(url, o) : news(url, o)));
+  await a.records.sync(); standInTexts(a.dirs.prompts);
+  for (let i = 0; i < 40; i++) { const j = await a.page.advance("48-s1"); if (j.state !== "open") break; }
+  const j = a.records.getJob("48-s1");
+  assert.strictEqual(j.state, "closed");
+  assert.match(j.closed_why, /No pitch survived/);
+  assert.deepStrictEqual(j.attempts.map((x) => x.outcome), ["kill", "kill"]);
+});
+
+test("the service: status shows counts and no values; Admin opens only with the key", async () => {
+  const full = Object.fromEntries(VARIABLES.map((n) => [n, "secret-value"]));
+  const a = app({ ...full, SPEND_CAP_USD: "5", ADMIN_KEY: "open-sesame", RAILWAY_VOLUME_MOUNT_PATH: tmp("vol") }, async () => { throw new Error("no network in this test"); });
+  await serve(a, async (call) => {
+    const st = await call("/api/status");
+    const s = JSON.parse(st.body);
+    assert.strictEqual(s.variables.set, VARIABLES.length);
+    assert.deepStrictEqual(s.variables.missing, []);
+    assert.strictEqual(s.volume.mounted, true);
+    assert.strictEqual(s.page_stages_built, 11);
+    assert.strictEqual(s.texts.in_place, 0);
+    assert.ok(!st.body.includes("secret-value") && !st.body.includes("open-sesame") && !st.body.includes("/tmp/"));
+
+    const home = await call("/");
+    assert.match(home.body, /Nothing here yet/); assert.match(home.body, /noindex/);
+    assert.match((await call("/robots.txt")).body, /Disallow: \//);
+    assert.strictEqual((await call("/nope")).code, 404);
+
+    assert.strictEqual((await call("/admin")).headers.location, "/admin/login");
+    assert.strictEqual((await call("/admin/login", { method: "POST", body: "key=wrong" })).code, 401);
+    const inn = await call("/admin/login", { method: "POST", body: "key=open-sesame" });
+    assert.strictEqual(inn.code, 303);
+    const cookie = inn.headers["set-cookie"][0].split(";")[0];
+    assert.ok(!cookie.includes("open-sesame"));
+    const over = await call("/admin", { headers: { cookie } });
+    assert.strictEqual(over.code, 200);
+    assert.match(over.body, /0 of 33 are in place/);
+    const sync = await call("/admin/sync", { method: "POST", headers: { cookie } });
+    assert.match(sync.body, /News Shirt could not be read/);
+    assert.match((await call("/admin/triage", { headers: { cookie } })).body, /animatic is not built/);
+    assert.match((await call("/admin/texts", { headers: { cookie } })).body, /step_ruling\.md/);
+  });
+  const closed = app({ ADMIN_KEY: "" }, async () => { throw new Error("x"); });
+  await serve(closed, async (call) => { assert.match((await call("/admin/login")).body, /nobody is let in/); assert.strictEqual((await call("/admin/login", { method: "POST", body: "key=" })).code, 401); });
+});
