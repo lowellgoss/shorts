@@ -32,7 +32,7 @@ The first deploy was seen by Lowell in Railway as successful and online [Dec 9].
 
 ## The texts the page asks for
 
-33 files. None is in place. First drafts of all 33 are in `prompts/drafts/`, with 13 more for the screen in `prompts/drafts/screen/` (the cinematographers, the editors, costume, set, sound, the composer) [Dec 10]. He has not reviewed them. A draft moves up only on his OK. Roles: `house`, `writers`, `writer_insister`, `writer_witness`, `writer_format_thief`, `writer_connector`, `head_writer`, `casting_director`, `director`, `cold_reader`, `troupe`, `stance`. What is asked at each step: `step_pitch`, `step_wish`, `step_pick`, `step_treatment`, `step_casting`, `step_treatment_note`, `step_director_note`, `step_treatment_revision`, `step_script`, `step_cold_read`, `step_troupe_note`, `step_script_revision`, `step_ruling`. The company, one sheet a player, in `prompts/company/`: `literalist`, `booster`, `proceduralist`, `authority`, `aggrieved`, `convert`, `plain_one`, `professional_voice`.
+33 files. None is in place. First drafts of all 33 are in `prompts/drafts/`, with 14 more for the screen in `prompts/drafts/screen/` (the eye, which is his own wording; the cinematographers, the editors, costume, set, sound, the composer) [Dec 10]. He has not reviewed them. A draft moves up only on his OK. Roles: `house`, `writers`, `writer_insister`, `writer_witness`, `writer_format_thief`, `writer_connector`, `head_writer`, `casting_director`, `director`, `cold_reader`, `troupe`, `stance`. What is asked at each step: `step_pitch`, `step_wish`, `step_pick`, `step_treatment`, `step_casting`, `step_treatment_note`, `step_director_note`, `step_treatment_revision`, `step_script`, `step_cold_read`, `step_troupe_note`, `step_script_revision`, `step_ruling`. The company, one sheet a player, in `prompts/company/`: `literalist`, `booster`, `proceduralist`, `authority`, `aggrieved`, `convert`, `plain_one`, `professional_voice`.
 
 The forms of the answers (what fields a role fills in) are in `FORMS` in `web/page.js`. They are first drafts and his to change: a form shapes what a role is asked to say. Counts are in `PAGE`: up to 3 pitches a writer, up to 3 sent on, one more pass once.
 
@@ -90,7 +90,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 - The forms of the answers and the counts, in `web/page.js`.
 
 - `RECORDS_KEY` holds the same value as News Shirt's, which was pasted into a chat on Dec 9. To be replaced on both services at some point.
-- His hand review of the 46 drafts. In the stance draft, the question about fact was changed for a piece in which a player speaks invented words as a real public figure; that wording is his to rule on and a lawyer's to read.
+- His hand review of the 47 drafts. In the stance draft, the question about fact was changed for a piece in which a player speaks invented words as a real public figure; that wording is his to rule on and a lawyer's to read.
 - The age, gender and look of each of the eight players.
 - The four cinematographer formations (advertising, documentary, studio drama, live and broadcast) are a first proposal.
 - Not built, though the drafts speak of them: the sheet of facts handed to every role, and each player's recent roles handed to casting.
