@@ -135,6 +135,17 @@ test("the page: one more pass once, a kill takes the next pitch, and a shoot end
   // Every call was counted, and the count is by story.
   assert.strictEqual(a.cost.byJob(id).calls, calls.length);
   assert.ok(a.cost.spent() > 0);
+  // Every role but the cold reader is handed the sheet of facts about the piece.
+  const isCold = (c) => c.props.includes("understood");
+  assert.ok(calls.filter((c) => !isCold(c)).every((c) => c.user.startsWith("## The sheet of facts about this piece") && c.user.includes("15 to 30 seconds")));
+  assert.ok(calls.filter(isCold).every((c) => c.user.startsWith("## The script") && !c.user.includes("sheet of facts")));
+  // Casting is shown what each player has played; a part is written down only when a piece is ruled to shoot.
+  const castings = calls.filter((c) => c.props.includes("cast"));
+  assert.ok(castings.length === 2 && castings.every((c) => c.user.includes("Nobody has played anything yet.")));
+  const played = a.records.recentParts(6);
+  assert.deepStrictEqual(Object.keys(played).sort(), ["literalist", "plain_one"]);
+  assert.deepStrictEqual([played.literalist.parts_played, played.literalist.to_lane, played.plain_one.against_lane], [1, 1, 1]);
+  assert.strictEqual(played.literalist.latest[0].role, "the clerk");
   const after = await a.page.advance(id);
   assert.strictEqual(after.stage, "screen");
 });

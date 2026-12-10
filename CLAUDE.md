@@ -10,7 +10,7 @@ It is a test: can a chain of specialized stages, like News Shirt's, make a good 
 
 ## What is built
 
-The framework [Dec 10]. It can read News Shirt, keep state, count spending against a cap, and take a story through the page one stage at a time. No text is in place, so today no short can be made. In production it has read News Shirt once [Dec 10]: 146 listed, 146 read, none failed, 136 stories opened, all waiting at Pitch. No real model or bucket has been touched by it.
+The framework [Dec 10]. It can read News Shirt, keep state, count spending against a cap, and take a story through the page one stage at a time. All 33 of the page's texts are in place as first drafts [Dec 10], so the page can run. The screen is not built, so no short can be made. In production it has read News Shirt once [Dec 10]: 146 listed, 146 read, none failed, 136 stories opened, all waiting at Pitch. No real model or bucket has been touched by it.
 
 | Part | What it does | File |
 |---|---|---|
@@ -19,6 +19,8 @@ The framework [Dec 10]. It can read News Shirt, keep state, count spending again
 | Cost | Every model call goes in a ledger with its tokens and dollars. At or over the cap a call is refused. A model with no price cannot be called | `web/cost.js`, `web/prices.json` |
 | The texts | A text is used only if its file is in `prompts/`. Drafts wait in `prompts/drafts/`, never read. Above the first line of three dashes is a note for people | `web/prompts.js` |
 | The model call | One way in. Every answer is typed | `web/model.js` |
+| The sheet of facts | The frame, the length and where the piece is watched, in one file. Handed to every role but the cold reader, so no text names them. Today: tall 9 by 16, 15 to 30 seconds, on a phone in a feed. The length is the build session's placeholder, his to set | `web/format.json` |
+| The company's history | What each player has played and whether it was to their lane (the casting director's own word), written down when a piece is ruled to shoot and shown to casting | `web/records.js` |
 | The page | Eleven stages: pitch, the writers' wishes, the head writer's pick, treatment, casting, notes on the treatment, treatment revised, script, the read, script revised, the ruling. A stage whose texts are not all there does not run and says which are missing | `web/page.js` |
 | Admin | By stage, at `/admin`, opened with `ADMIN_KEY`. Read News Shirt, take one step on a story, see everything a story has made, see which texts exist, and take every kept record as one file (`/admin/records.json`). Triage is a page that says nothing can reach it yet | `web/admin.js` |
 | The feed | `/`: finished shorts, one to a screen. Empty | `web/feed.js` |
@@ -32,7 +34,7 @@ The first deploy was seen by Lowell in Railway as successful and online [Dec 9].
 
 ## The texts the page asks for
 
-33 files. None is in place. First drafts of all 33 are in `prompts/drafts/`, with 14 more for the screen in `prompts/drafts/screen/` (the eye, which is his own wording; the cinematographers, the editors, costume, set, sound, the composer) [Dec 10]. He has not reviewed them. A draft moves up only on his OK. Roles: `house`, `writers`, `writer_insister`, `writer_witness`, `writer_format_thief`, `writer_connector`, `head_writer`, `casting_director`, `director`, `cold_reader`, `troupe`, `stance`. What is asked at each step: `step_pitch`, `step_wish`, `step_pick`, `step_treatment`, `step_casting`, `step_treatment_note`, `step_director_note`, `step_treatment_revision`, `step_script`, `step_cold_read`, `step_troupe_note`, `step_script_revision`, `step_ruling`. The company, one sheet a player, in `prompts/company/`: `literalist`, `booster`, `proceduralist`, `authority`, `aggrieved`, `convert`, `plain_one`, `professional_voice`.
+33 files, all in place in `prompts/` as first drafts, moved up on his go for the first run [Dec 10]. 14 more for the screen wait in `prompts/drafts/screen/` (the eye, which is his own wording; the cinematographers, the editors, costume, set, sound, the composer). A draft moves up only on his OK. Roles: `house`, `writers`, `writer_insister`, `writer_witness`, `writer_format_thief`, `writer_connector`, `head_writer`, `casting_director`, `director`, `cold_reader`, `troupe`, `stance`. What is asked at each step: `step_pitch`, `step_wish`, `step_pick`, `step_treatment`, `step_casting`, `step_treatment_note`, `step_director_note`, `step_treatment_revision`, `step_script`, `step_cold_read`, `step_troupe_note`, `step_script_revision`, `step_ruling`. The company, one sheet a player, in `prompts/company/`: `literalist`, `booster`, `proceduralist`, `authority`, `aggrieved`, `convert`, `plain_one`, `professional_voice`.
 
 The forms of the answers (what fields a role fills in) are in `FORMS` in `web/page.js`. They are first drafts and his to change: a form shapes what a role is asked to say. Counts are in `PAGE`: up to 3 pitches a writer, up to 3 sent on, one more pass once.
 
@@ -76,7 +78,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 ## How to work on it
 
-- One Node server. One dependency, the S3 client for the bucket. `npm test` runs the tests (10, about a second); they use stand-ins for News Shirt and the model, in `testkit/`.
+- One Node server. One dependency, the S3 client for the bucket. `npm test` runs the tests (10, about a second; run in the workspace on Node 22); they use stand-ins for News Shirt and the model, in `testkit/`.
 - Every push to `main` redeploys the service. So does changing a variable.
 - A "Deploy Crashed" notice on a deploy is most likely the old deployment being stopped, not the new one failing (News Shirt, Nov 22). Three things stop it: the server leaves with code 0 when told to stop (in `web/server.js`, Dec 10); a Custom Start Command of `node web/server.js` in Railway; `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` set to 10. To tell which deployment is serving, read `built` in `/api/status`.
 - Status, no sign-in, counts only: `/api/status`.
@@ -90,10 +92,10 @@ The agreed flow, roles, company and the director's approach, and every role inte
 - The forms of the answers and the counts, in `web/page.js`.
 
 - `RECORDS_KEY` holds the same value as News Shirt's, which was pasted into a chat on Dec 9. To be replaced on both services at some point.
-- His hand review of the 47 drafts. The stance draft's question about fact was changed for a piece in which a player speaks invented words as a real public figure. He has read that wording and likes it ("truthy, not truth"; stretch and exaggeration are fine) [Dec 10]. A lawyer has not read it. The platforms' own rules on generated video of real people have not been checked, and are to be before anything is posted.
+- The stance's question about fact was changed for a piece in which a player speaks invented words as a real public figure. He has read that wording and likes it ("truthy, not truth"; stretch and exaggeration are fine) [Dec 10]. A lawyer has not read it. The platforms' own rules on generated video of real people have not been checked, and are to be before anything is posted.
 - The age, gender and look of each of the eight players.
 - The four cinematographer formations (advertising, documentary, studio drama, live and broadcast) are a first proposal.
-- Not built, though the drafts speak of them: the sheet of facts handed to every role, and each player's recent roles handed to casting.
+- The length on the sheet of facts (15 to 30 seconds) is a placeholder.
 - Where voices come from (needs tests).
 
 ## Decided
@@ -102,9 +104,9 @@ The agreed flow, roles, company and the director's approach, and every role inte
 - The eye: a shared text for the screen roles, in his words (the place is part of the person; know what the colors are saying; any frame should stand as a photograph). Each cinematographer proposes the colors and works them out with the set designer, so each offer is a way of shooting and a place; the director picks; costume works to the chosen look [Dec 10].
 - The house idea: a world, ordinary or impossible, made exactly and believed; what the audience expects is the instrument; a break is rare and chosen. He accepted it with a question about pieces from left field, which the draft answers by allowing an impossible world [Dec 10].
 - Formations (a few lines on where someone came up, no titles, no names) for the roles that come in several: writers, cinematographers, editors. None for the single judges [Dec 10].
-- A format sheet: no role's text names the frame or the length. Each role is handed a small sheet of facts about the piece being made (frame, length, where it is watched), owned by code. Not built [Dec 10].
+- A format sheet: no role's text names the frame or the length. Each role is handed a small sheet of facts about the piece being made (frame, length, where it is watched), owned by code. Built [Dec 10].
 - A sound break comes only where the script or the editor calls for one [Dec 10].
-- The casting step is handed each player's recent roles, kept by code. Not built [Dec 10].
+- The casting step is handed each player's recent roles, kept by code. Built [Dec 10].
 - Every cinematographer offers a look for every short and the director picks [Dec 10].
 - The frame is a setting, not a fixed fact. The method is meant to be reused for other kinds of piece, not only tall video [Dec 10].
 - Sound follows the believable world, and may break it, sparingly. Music is thought of as cinema: it sets the piece and the scene, with the expected or against it, and may change within a scene. All of it judgment [Dec 10].

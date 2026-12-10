@@ -56,10 +56,24 @@ function makeRecords({ cfg, store, fetchImpl = fetch }) {
   }
 
   const counts = () => { const j = jobs(); return { records: store.list("records").filter((x) => /^\d+$/.test(x)).reduce((a, run) => a + store.list(`records/${run}`).length, 0), jobs: j.length, held: j.filter((x) => x.held).length, last_sync: store.readJson("records/last_sync.json") }; };
+  // What each player has played, kept so the casting director can see it. A part is written down when the head writer
+  // rules to shoot, which is as near as the page gets to the audience having seen it; when publishing is built it
+  // should move there. Whether a part was to the player's lane is the casting director's own word, kept as given.
+  const HISTORY = "company/history.json";
+  function playedParts(job, cast) {
+    const h = store.readJson(HISTORY, {});
+    for (const c of cast || []) (h[c.player] = h[c.player] || []).push({ at: new Date().toISOString(), story: job.id, headline: job.headline, role: c.role, to_lane: !!c.to_lane });
+    store.writeJson(HISTORY, h);
+  }
+  function recentParts(n) {
+    const h = store.readJson(HISTORY, {}), out = {};
+    for (const [player, parts] of Object.entries(h)) out[player] = { parts_played: parts.length, to_lane: parts.filter((x) => x.to_lane).length, against_lane: parts.filter((x) => !x.to_lane).length, latest: parts.slice(-n).reverse().map(({ at, headline, role, to_lane }) => ({ at, piece: headline, role, to_lane })) };
+    return Object.keys(out).length ? out : "Nobody has played anything yet.";
+  }
   // Every record kept on the disk, whole, oldest run first. For reading them all at once from Admin.
   const all = () => store.list("records").filter((x) => /^\d+$/.test(x)).sort((a, b) => Number(a) - Number(b))
     .flatMap((run) => store.list(`records/${run}`).filter((f) => f.endsWith(".json")).sort().map((f) => store.readJson(`records/${run}/${f}`)).filter(Boolean));
-  return { list, fetchOne, published, eligible, sync, getRecord, getJob, saveJob, jobs, counts, idOf, all };
+  return { list, fetchOne, published, eligible, sync, getRecord, getJob, saveJob, jobs, counts, idOf, all, playedParts, recentParts };
 }
 
 module.exports = { makeRecords };

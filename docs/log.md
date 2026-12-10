@@ -153,3 +153,11 @@ The stance draft was laid beside News Shirt's for him, with the changed sentence
 On the stance: "The stance - I like the draft. This is truthy, not truth. We're not a news org. So some stretch or exaggeration is ok." The draft stands as written. Not answered: whether a piece carries a label, and whether real public figures are held out of the first tests until a lawyer has read it.
 
 Asked whether a piece carries a label saying it is made up, and whether real public figures stay out of the first tests until a lawyer has read the stance. Lowell: "1. No 2. No" and "Push". So no label, and real public figures may be in the first tests. What a platform itself requires for generated video of real people was not part of the question and has not been checked.
+
+**The two builds, the texts moved up, and the go for a first run (Dec 10, 6:36 pm his time).** Put to him: his hand review, the two builds the drafts depend on, a proposal for the players' ages, genders and looks, and the first real run of the page on one story inside the $20 cap. Lowell: "1. Done 2. Build them 3. Please propose 4. Go".
+
+Built. The sheet of facts (`web/format.json`), handed to every role but the cold reader at the top of what it is given. Its length, 15 to 30 seconds, is the session's placeholder: he has not set one. The company's history (`web/records.js`): each cast part is written down when a piece is ruled to shoot, with the casting director's own word on whether it was to the player's lane, and the casting step is shown each player's count and last six parts. For that, the casting form gained one field (`to_lane`) and the casting step's text one clause asking for it.
+
+Moved up: the 33 page texts, from `prompts/drafts/` to `prompts/`, taking "Done" and "Go" together as his OK, since no stage runs without them. The 14 screen texts stay in drafts. The note above each text's dashes now says so.
+
+Measured in the workspace: the code reads 33 of 33; a writer's joined text is about 900 words and carries none of the notes for people; 10 tests pass, with the full-run test now also checking the sheet on every call but the cold reader's and the history after a shoot.

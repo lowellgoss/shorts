@@ -32,7 +32,7 @@ function fakeModel({ rulings = ["shoot"], calls = [] } = {}) {
     else if (props.includes("order")) a = { order: [{ key: keys[0], why: "a" }, { key: keys[3], why: "b" }, { key: "nobody.9", why: "not a pitch" }, { key: keys[0], why: "twice" }] };
     else if (props.includes("key")) a = { key: keys[0], why: "I wish it were mine." };
     else if (props.includes("beats")) a = { who: "w", where: "x", wrong: "y", turn: "t", end: "e", beats: ["one", "two"] };
-    else if (props.includes("cast")) a = { cast: [{ role: "the clerk", player: "literalist", why: "" }, { role: "the customer", player: "plain_one", why: "" }], nobody_fits: false, why: "", hit: { lands_on: "the price", on_a_position: true, why: "" } };
+    else if (props.includes("cast")) a = { cast: [{ role: "the clerk", player: "literalist", to_lane: true, why: "" }, { role: "the customer", player: "plain_one", to_lane: false, why: "" }], nobody_fits: false, why: "", hit: { lands_on: "the price", on_a_position: true, why: "" } };
     else if (props.includes("lines")) a = { lines: [{ kind: "action", who: "", text: "A counter." }, { kind: "speech", who: "the clerk", text: "Next." }], seconds: 20 };
     else if (props.includes("understood")) a = { understood: "u", lost: "", joke: "j" };
     else if (props.includes("ruling")) { const rule = rulings[Math.min(r++, rulings.length - 1)]; a = { ruling: rule.ruling || rule, why: "because", stance: { who_takes_the_hit: "the price", what_for: "being absurd", taken_as_fact: false, holds: rule.holds !== false, why: "" } }; }

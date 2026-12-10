@@ -9,6 +9,13 @@
 // Code here owns order, counts and state. It supplies labeled material and a form for the answer. What to make of
 // the material is the texts' business, and the model's.
 
+// The sheet of facts about the piece being made: its frame, its length, where it is watched. No text names these;
+// every role is handed the sheet (Lowell, Dec 10, 2026), so another kind of piece is another sheet and the same texts.
+// The cold reader is the one exception: it gets the script and nothing else.
+const FORMAT = require("./format.json");
+// How many of a player's most recent parts the casting director is shown.
+const RECENT = 6;
+
 const WRITERS = ["insister", "witness", "format_thief", "connector"];
 const COMPANY = ["literalist", "booster", "proceduralist", "authority", "aggrieved", "convert", "plain_one", "professional_voice"];
 // Counts are "up to". passes is how many times the head writer may ask for one more pass on a script.
@@ -23,7 +30,7 @@ const FORMS = {
   wish: obj({ key: str, why: str }),
   pick: obj({ order: arr(obj({ key: str, why: str })) }),
   treatment: obj({ who: str, where: str, wrong: str, turn: str, end: str, beats: arr(str) }),
-  casting: obj({ cast: arr(obj({ role: str, player: { type: "string", enum: COMPANY }, why: str })), nobody_fits: bool, why: str, hit: obj({ lands_on: str, on_a_position: bool, why: str }) }),
+  casting: obj({ cast: arr(obj({ role: str, player: { type: "string", enum: COMPANY }, to_lane: bool, why: str })), nobody_fits: bool, why: str, hit: obj({ lands_on: str, on_a_position: bool, why: str }) }),
   note: obj({ note: str }),
   script: obj({ lines: arr(obj({ kind: { type: "string", enum: ["action", "speech"] }, who: str, text: str })), seconds: { type: "integer" } }),
   cold_read: obj({ understood: str, lost: str, joke: str }),
@@ -41,7 +48,8 @@ function makePage({ cfg, prompts, model, records }) {
   const castOf = (a) => [...new Set((a.cast || []).map((c) => c.player))];
   const latestTreatment = (a) => a.treatment_2 || a.treatment;
   const latestScript = (a) => a.script_3 || a.script_2 || a.script;
-  const ask = (job, label, o) => model.ask({ ...o, label: `${job.stage}:${label}`, job: job.id });
+  const sheet = block("The sheet of facts about this piece", FORMAT);
+  const ask = (job, label, o) => model.ask({ ...o, user: label === "cold_reader" ? o.user : `${sheet}\n\n${o.user}`, label: `${job.stage}:${label}`, job: job.id });
   const sys = (names) => prompts.join(names);
 
   const STAGES = {
@@ -90,7 +98,7 @@ function makePage({ cfg, prompts, model, records }) {
       async run(job, record) {
         const a = now(job);
         const company = Object.fromEntries(COMPANY.map((p) => [p, prompts.get(`company/${p}`)]));
-        const g = await ask(job, "casting_director", { model: judge, system: sys(["house", "casting_director", "step_casting"]), user: material(["The treatment", a.treatment], ["Who the record says takes the hit", { reading: record.reading || null, takes: record.takes || null }], ["The company", company]), schema: FORMS.casting, maxTokens: 1500 });
+        const g = await ask(job, "casting_director", { model: judge, system: sys(["house", "casting_director", "step_casting"]), user: material(["The treatment", a.treatment], ["Who the record says takes the hit", { reading: record.reading || null, takes: record.takes || null }], ["The company", company], ["What each player has played lately", records.recentParts(RECENT)]), schema: FORMS.casting, maxTokens: 1500 });
         a.cast = g.nobody_fits ? [] : (g.cast || []);
         a.nobody_fits = !!g.nobody_fits; a.casting_why = g.why; a.hit = g.hit;
         job.stage = "treatment_notes";
@@ -160,7 +168,7 @@ function makePage({ cfg, prompts, model, records }) {
         if (ruling === "shoot" && !g.stance.holds) ruling = "kill";
         if (ruling === "again" && a.passes >= PAGE.passes) ruling = "kill";
         a.outcome = ruling;
-        if (ruling === "shoot") { job.state = "ready for the screen"; job.stage = "screen"; return; }
+        if (ruling === "shoot") { records.playedParts(job, a.cast); job.state = "ready for the screen"; job.stage = "screen"; return; }
         if (ruling === "again") { a.passes++; job.stage = "script_revision"; return; }
         const next = job.order[job.attempts.length];
         if (!next) { job.state = "closed"; job.closed_why = "No pitch survived the head writer's ruling."; return; }
@@ -208,4 +216,4 @@ function makePage({ cfg, prompts, model, records }) {
   return { advance, allTexts, STAGES, WRITERS, COMPANY, PAGE, FORMS };
 }
 
-module.exports = { makePage, WRITERS, COMPANY, PAGE, FORMS };
+module.exports = { makePage, WRITERS, COMPANY, PAGE, FORMS, FORMAT };
