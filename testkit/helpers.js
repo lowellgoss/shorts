@@ -59,7 +59,7 @@ function fakeNewsShirt({ rows, broken = [], seen = [] }) {
 
 function app(env = {}, fetchImpl) {
   const data = tmp("data"), prompts = tmp("prompts");
-  const a = makeApp({ DATA_DIR: data, PROMPTS_DIR: prompts, ANTHROPIC_API_KEY: "k", RECORDS_KEY: "the-key", SPEND_CAP_USD: "5", ...env }, { fetchImpl });
+  const a = makeApp({ DATA_DIR: data, PROMPTS_DIR: prompts, ANTHROPIC_API_KEY: "k", MODEL_PITCH: "claude-opus-5-5", RECORDS_KEY: "the-key", SPEND_CAP_USD: "5", ...env }, { fetchImpl });
   return { ...a, dirs: { data, prompts } };
 }
 

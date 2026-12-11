@@ -173,6 +173,13 @@ ${SETTINGS.parts.map(part).join("")}`);
       if (!working.has(key)) { working.set(key, "pitch test"); page.pitchTest(pt[1], arm, order, q.get("of") || "funnel", arm === "set" ? { on: q.get("on") || "funnelmid", picks: { audience: q.get("audience") || "", tone: q.get("tone") || "" } } : null).catch((e) => records.saveTest(`pitch-${arm}-error-${pt[1]}`, { id: pt[1], arm, error: String(e.message || e) })).finally(() => working.delete(key)); }
       res.writeHead(202, { "content-type": "application/json" }); return res.end(JSON.stringify({ started: pt[1] }));
     }
+    // A pitch from a test set, opened as a story of its own at the treatment (a one-off; see develop in page.js).
+    const dv = /^\/admin\/develop\/([a-z0-9-]+)$/.exec(path);
+    if (dv && req.method === "POST") {
+      const q = new URL(req.url, "http://x").searchParams;
+      try { const j = page.develop(dv[1], q.get("of") || "", q.get("key") || "", q.get("note") || ""); res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify({ id: j.id, stage: j.stage, settings: labelOf(j.settings) })); }
+      catch (e) { res.writeHead(400, { "content-type": "application/json" }); return res.end(JSON.stringify({ error: String(e.message || e) })); }
+    }
     if (path === "/admin/pitchtest.json" && req.method === "GET") { res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); return res.end(JSON.stringify({ running: [...working.keys()].filter((k) => k.startsWith("pitchtest:")), tests: records.tests("pitch-") })); }
     if (path === "/admin/sync" && req.method === "POST") {
       let msg; try { const o = await records.sync(); msg = `Read News Shirt: ${o.listed} listed, ${o.read} read, ${o.opened} opened, ${o.held} held, ${o.failed.length} could not be read.`; } catch (e) { msg = `News Shirt could not be read: ${String(e.message || e)}`; }

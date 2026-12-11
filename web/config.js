@@ -19,7 +19,8 @@ function config(env = process.env) {
     // Dollars the line may spend on models in all. Not set means nothing may be spent.
     capUsd: Number(env.SPEND_CAP_USD) || 0,
     // Makers on the model that does volume, judges on the one that rules, as in News Shirt.
-    models: { maker: env.MODEL_MAKER || "claude-opus-5-5", judge: env.MODEL_JUDGE || "claude-fable-5-2" },
+    // The pitch is written on its own model (Lowell, Dec 11, 2026: "Leave Sol as the pitch").
+    models: { maker: env.MODEL_MAKER || "claude-opus-5-5", judge: env.MODEL_JUDGE || "claude-fable-5-2", pitch: env.MODEL_PITCH || "gpt-6.2-sol" },
     bucket: {
       name: env.BUCKET_NAME || "", endpoint: env.BUCKET_ENDPOINT || "", region: env.BUCKET_REGION || "auto",
       accessKeyId: env.BUCKET_ACCESS_KEY_ID || "", secretAccessKey: env.BUCKET_SECRET_ACCESS_KEY || "",

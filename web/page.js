@@ -55,7 +55,7 @@ const writerTexts = (w, step) => ["house", "writers", `writer_${w}`, step];
 const sheets = (players) => players.map((p) => `company/${p}`);
 
 function makePage({ cfg, prompts, model, records, settings = null }) {
-  const maker = cfg.models.maker, judge = cfg.models.judge;
+  const maker = cfg.models.maker, judge = cfg.models.judge, pitcher = cfg.models.pitch || maker;
   const now = (job) => job.attempts[job.attempts.length - 1];
   const castOf = (a) => [...new Set((a.cast || []).map((c) => c.player))];
   const latestTreatment = (a) => a.treatment_2 || a.treatment;
@@ -85,7 +85,7 @@ function makePage({ cfg, prompts, model, records, settings = null }) {
       needs: () => ["house", "writers", "step_pitch", ...WRITERS.map((w) => `writer_${w}`)],
       async run(job, record) {
         if (!("settings" in job)) { job.settings = settings ? settings.stamp() : null; records.saveJob(job); }
-        const got = await gather(job, WRITERS, (w) => ask(job, w, { model: maker, system: sys(writerTexts(w, "step_pitch")), record, user: "", schema: FORMS.pitch, maxTokens: 8000 }), { lead: true });
+        const got = await gather(job, WRITERS, (w) => ask(job, w, { model: pitcher, system: sys(writerTexts(w, "step_pitch")), record, user: "", schema: FORMS.pitch, maxTokens: 8000 }), { lead: true });
         job.pitches = got.flatMap((g, i) => (g.pitches || []).slice(0, PAGE.pitches).map((p, n) => ({ key: `${WRITERS[i]}.${n + 1}`, writer: WRITERS[i], title: p.title, pitch: p.pitch })));
         if (!job.pitches.length) throw new Error("No writer gave a pitch.");
         job.stage = "wish";
@@ -299,6 +299,25 @@ function makePage({ cfg, prompts, model, records, settings = null }) {
     records.saveTest(of === "funnel" ? `pitch-rate-${id}` : `pitch-rate-${of}-${id}`, out);
     return out;
   }
+  // A pitch he picked in a blind rating, opened as a story of its own at the treatment, so the page's own stages
+  // take it on to a script (Lowell, Dec 11: "Let's do scripts for the USPS pitches that got smiles"). It carries the
+  // settings its pitch was written under. Marked as a test; it is a second piece on a story that has one.
+  function develop(id, of, key, note = "") {
+    const job = records.getJob(id);
+    const set = records.tests(`pitch-${of}-${id}`).find((t) => t.id === id && t.arm === of);
+    const p = set && (set.pitches || []).find((x) => x.key === key);
+    if (!job || !p) throw new Error("No such story, set or pitch.");
+    const m = /^set-([a-z0-9-]+)\.([a-z0-9-]+)$/.exec(of), off = (x) => (x === "off" ? "" : x);
+    const nid = `${id}-${of.replace(/[^a-z0-9]+/g, "")}-${key.replace(/[^a-z0-9]+/g, "")}`;
+    if (records.getJob(nid)) return records.getJob(nid);
+    const pitch = { key: `${p.writer}.1`, writer: p.writer, title: p.title, pitch: p.pitch };
+    const made = { id: nid, run: job.run, story: job.story, type: job.type, headline: `${job.headline} (from the pitch "${p.title}")`, opened: new Date().toISOString(), record_revision: job.record_revision,
+      stage: "treatment", state: "open", held: "", blocked: "", log: [], test: true, from: { story: id, set: of, key, model: p.model, note },
+      settings: m && settings ? settings.stamp({ audience: off(m[1]), tone: off(m[2]) }) : null,
+      pitches: [pitch], wishes: [], order: [{ key: pitch.key, why: note || "Picked by him in a blind rating." }], attempts: [{ pitch: pitch.key, passes: 0 }] };
+    records.saveJob(made);
+    return made;
+  }
   async function pitchTest(id, arm = "story", order = [], of = "funnel", set = null) {
     const job = records.getJob(id), record = job && records.getRecord(job.run, job.story);
     if (!record) throw new Error("No such story, or its record is not on the disk.");
@@ -315,7 +334,7 @@ function makePage({ cfg, prompts, model, records, settings = null }) {
     return out;
   }
 
-  return { advance, allTexts, pitchTest, STAGES, WRITERS, COMPANY, PAGE, FORMS };
+  return { advance, allTexts, pitchTest, develop, STAGES, WRITERS, COMPANY, PAGE, FORMS };
 }
 
 module.exports = { makePage, WRITERS, COMPANY, PAGE, FORMS, FORMAT };
