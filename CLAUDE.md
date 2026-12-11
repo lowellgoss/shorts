@@ -18,11 +18,12 @@ The framework [Dec 10]. It can read News Shirt, keep state, count spending again
 | State | JSON files on the volume, each written whole | `web/store.js` |
 | Cost | Every model call goes in a ledger with its tokens and dollars. At or over the cap a call is refused. A model with no price cannot be called | `web/cost.js`, `web/prices.json` |
 | The texts | A text is used only if its file is in `prompts/`. Drafts wait in `prompts/drafts/`, never read. Above the first line of three dashes is a note for people | `web/prompts.js` |
-| The model call | One way in. Every answer is typed | `web/model.js` |
-| The sheet of facts | The frame, the length and where the piece is watched, in one file. Handed to every role but the cold reader, so no text names them. Today: tall 9 by 16, 15 to 30 seconds, on a phone in a feed. The length is the build session's placeholder, his to set | `web/format.json` |
+| The model call | One way in. Every answer is typed. A story's record is sent first and marked, so the service charges a fraction to read it again within a few minutes; the role is given the same words | `web/model.js` |
+| The sheet of facts | The frame, the length and where the piece is watched, in one file. Handed to every role but the cold reader, so no text names them. Only the director is given the frame line [Dec 11]. Today: tall 9 by 16, 15 to 30 seconds, on a phone in a feed. The length is the build session's placeholder, his to set | `web/format.json` |
 | The company's history | What each player has played and whether it was to their lane (the casting director's own word), written down when a piece is ruled to shoot and shown to casting | `web/records.js` |
+| Kept answers | Where a stage makes several calls, each answer is saved as it comes back, so a failed call is asked again alone | `web/page.js` |
 | The page | Eleven stages: pitch, the writers' wishes, the head writer's pick, treatment, casting, notes on the treatment, treatment revised, script, the read, script revised, the ruling. A stage whose texts are not all there does not run and says which are missing | `web/page.js` |
-| Admin | By stage, at `/admin`, opened with `ADMIN_KEY`. Read News Shirt, take one step on a story, see everything a story has made, see which texts exist, and take every kept record as one file (`/admin/records.json`). Triage is a page that says nothing can reach it yet | `web/admin.js` |
+| Admin | By stage, at `/admin`, opened with `ADMIN_KEY`. Read News Shirt, take one step on a story, see everything a story has made, see which texts exist, take every kept record as one file (`/admin/records.json`), and take the ledger of counted calls (`/admin/ledger.json`). Triage is a page that says nothing can reach it yet | `web/admin.js` |
 | The feed | `/`: finished shorts, one to a screen. Empty | `web/feed.js` |
 | The bucket | The way in and a check that it answers. Nothing is written to it | `web/bucket.js` |
 
@@ -36,7 +37,7 @@ The first deploy was seen by Lowell in Railway as successful and online [Dec 9].
 
 33 files, all in place in `prompts/` as first drafts, moved up on his go for the first run [Dec 10]. 14 more for the screen wait in `prompts/drafts/screen/` (the eye, which is his own wording; the cinematographers, the editors, costume, set, sound, the composer). A draft moves up only on his OK. Roles: `house`, `writers`, `writer_insister`, `writer_witness`, `writer_format_thief`, `writer_connector`, `head_writer`, `casting_director`, `director`, `cold_reader`, `troupe`, `stance`. What is asked at each step: `step_pitch`, `step_wish`, `step_pick`, `step_treatment`, `step_casting`, `step_treatment_note`, `step_director_note`, `step_treatment_revision`, `step_script`, `step_cold_read`, `step_troupe_note`, `step_script_revision`, `step_ruling`. The company, one sheet a player, in `prompts/company/`: `literalist`, `booster`, `proceduralist`, `authority`, `aggrieved`, `convert`, `plain_one`, `professional_voice`.
 
-The forms of the answers (what fields a role fills in) are in `FORMS` in `web/page.js`. They are first drafts and his to change: a form shapes what a role is asked to say. Counts are in `PAGE`: up to 3 pitches a writer, up to 3 sent on, one more pass once.
+The forms of the answers (what fields a role fills in) are in `FORMS` in `web/page.js`. They are first drafts and his to change: a form shapes what a role is asked to say. Counts are in `PAGE`: up to 3 pitches a writer, up to 3 sent on, one more pass once. The head writer's reaction is recorded at the pick and the ruling on one scale [Dec 11]: how amused (nothing, a flicker, a smile, a laugh) and what else (surprised, saw something true, seen it before, winced, lost). The scale is a proposal; no text mentions it.
 
 ## Rules of the build
 
@@ -78,7 +79,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 ## How to work on it
 
-- One Node server. One dependency, the S3 client for the bucket. `npm test` runs the tests (10, about a second; run in the workspace on Node 22); they use stand-ins for News Shirt and the model, in `testkit/`.
+- One Node server. One dependency, the S3 client for the bucket. `npm test` runs the tests (12, about a second; run in the workspace on Node 22); they use stand-ins for News Shirt and the model, in `testkit/`.
 - Every push to `main` redeploys the service. So does changing a variable.
 - A "Deploy Crashed" notice on a deploy is most likely the old deployment being stopped, not the new one failing (News Shirt, Nov 22). Three things stop it: the server leaves with code 0 when told to stop (in `web/server.js`, Dec 10); a Custom Start Command of `node web/server.js` in Railway; `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` set to 10. To tell which deployment is serving, read `built` in `/api/status`.
 - Status, no sign-in, counts only: `/api/status`.

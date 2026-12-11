@@ -24,7 +24,7 @@ function makeCost({ store, prices, capUsd }) {
   }
   function byJob(id) { const mine = entries().filter((e) => e.job === id); return { calls: mine.length, usd: mine.reduce((a, e) => a + (e.usd || 0), 0) }; }
   const summary = () => { const e = entries(); return { cap_usd: capUsd, spent_usd: Number(spent().toFixed(4)), calls: e.length }; };
-  return { allow, record, spent, dollars, byJob, summary };
+  return { allow, record, spent, dollars, byJob, summary, entries };
 }
 
 module.exports = { makeCost };

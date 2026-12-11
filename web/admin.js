@@ -123,6 +123,9 @@ ${all.map((n) => { const t = prompts.get(n); return `<tr><td><code>${esc(n)}.md<
     if (path === "/admin/bucket") { const c = await bucket.check(); res.writeHead(200, { "content-type": "application/json; charset=utf-8" }); return res.end(JSON.stringify(c, null, 2)); }
     // The kept records, whole, as one file. Signed in only, like everything here.
     if (path === "/admin/records.json" && req.method === "GET") { res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); return res.end(JSON.stringify({ records: records.all() })); }
+    // Every model call that was counted: when, which stage and role, which model, tokens in and out, tokens written
+    // to and re-read from the service's short keep, and dollars. No words of any call are in it.
+    if (path === "/admin/ledger.json" && req.method === "GET") { res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); return res.end(JSON.stringify({ calls: cost.entries() })); }
     if (path === "/admin/sync" && req.method === "POST") {
       let msg; try { const o = await records.sync(); msg = `Read News Shirt: ${o.listed} listed, ${o.read} read, ${o.opened} opened, ${o.held} held, ${o.failed.length} could not be read.`; } catch (e) { msg = `News Shirt could not be read: ${String(e.message || e)}`; }
       return send(res, 200, overview(msg));

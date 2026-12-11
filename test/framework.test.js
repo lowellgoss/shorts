@@ -210,5 +210,53 @@ test("Admin hands over the kept records as one file, and only to someone signed 
     const got = JSON.parse((await call("/admin/records.json", { headers: { cookie } })).body).records;
     assert.deepStrictEqual(got.map((r) => [r.identity.run, r.identity.story_id]), [[2, "a"], [3, "b"]]);
     assert.strictEqual(got[0].kept_shirts[0].standing.state, "archived");
+    assert.strictEqual((await call("/admin/ledger.json")).headers.location, "/admin/login");
+    assert.deepStrictEqual(JSON.parse((await call("/admin/ledger.json", { headers: { cookie } })).body), { calls: [] });
   });
+});
+
+test("the record is sent as the part that is the same, the first pitch goes alone, and the sheet is cut to the role", async () => {
+  const calls = [];
+  const news = fakeNewsShirt({ rows: [{ run: 48, story: "s1", state: "published", updated: "2026-12-09T10:00:00Z" }] });
+  const model = fakeModel({ calls });
+  const a = app({}, (url, o) => (url.includes("anthropic") ? model(url, o) : news(url, o)));
+  await a.records.sync(); standInTexts(a.dirs.prompts);
+  for (let i = 0; i < 20; i++) { const j = await a.page.advance("48-s1"); if (j.state !== "open") break; }
+  const j = a.records.getJob("48-s1");
+  assert.strictEqual(j.state, "ready for the screen");
+  // Seven kinds of call are given the record; each has it as the same part and not again in what follows.
+  const withRecord = calls.filter((c) => c.same);
+  assert.strictEqual(withRecord.length, 10, "four pitches, the pick, treatment, its revision, script, its revision, the ruling");
+  assert.ok(withRecord.every((c) => c.same.startsWith("## The story record") && c.same === withRecord[0].same && !c.user.includes("The story record") && !c.system.includes("The story record")));
+  assert.ok(calls.filter((c) => !c.same).every((c) => !c.user.includes('"kept_shirts"')));
+  // Only the director is told the frame.
+  const director = calls.filter((c) => c.system.includes("director") && c.props.includes("note"));
+  assert.ok(director.length === 2 && director.every((c) => c.user.includes('"frame"')));
+  assert.ok(calls.filter((c) => !director.includes(c)).every((c) => !c.user.includes('"frame"')));
+  assert.ok(calls.filter((c) => c.props.includes("pitches")).every((c) => c.user.includes('"length"')));
+  // The head writer's reaction is kept on one scale at the pick and at the ruling.
+  assert.deepStrictEqual(j.order[0].reaction, { amused: "a smile", also: ["surprised"] });
+  assert.strictEqual(j.attempts[0].ruling.reaction.amused, "a flicker");
+});
+
+test("when one call of several fails, the answers that came back are kept and not asked for again", async () => {
+  const calls = [];
+  const news = fakeNewsShirt({ rows: [{ run: 48, story: "s1", state: "published", updated: "2026-12-09T10:00:00Z" }] });
+  let down = true;
+  // The director's note on the treatment fails the first time it is asked for.
+  const model = fakeModel({ calls, fail: (body) => down && body.model === "claude-fable-5-2" && Object.keys(body.output_config.format.schema.properties).includes("note") && !(down = false) });
+  const a = app({}, (url, o) => (url.includes("anthropic") ? model(url, o) : news(url, o)));
+  await a.records.sync(); standInTexts(a.dirs.prompts);
+  let j;
+  for (let i = 0; i < 6; i++) { j = await a.page.advance("48-s1"); if (j.blocked) break; }
+  assert.strictEqual(j.stage, "treatment_notes");
+  assert.ok(/answered 500/.test(j.blocked));
+  assert.strictEqual(Object.keys(a.records.getJob("48-s1").partial.got).length, 3, "the three writers' notes are kept");
+  const before = calls.length;
+  j = await a.page.advance("48-s1");
+  assert.strictEqual(j.blocked, "");
+  assert.strictEqual(j.stage, "treatment_revision");
+  assert.strictEqual(calls.length - before, 1, "only the director is asked again");
+  assert.strictEqual(j.attempts[0].treatment_notes.length, 4);
+  assert.strictEqual(a.records.getJob("48-s1").partial, undefined);
 });
