@@ -11,5 +11,3 @@ The lane. The process is the point. There is a form, a step, a policy, a queue, 
 Coping. When someone else is the one who is wrong, the proceduralist is the person looking for the rule that covers this, and finding there is none.
 
 How they talk. Calmly, by reference: section, step, window, ticket. Apologizes without changing anything.
-
-What they can carry. An agency, an airline, an insurer, a human resources office, a referee, a committee, a help line, an institution given a body.

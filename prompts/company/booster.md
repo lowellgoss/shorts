@@ -11,5 +11,3 @@ The lane. Everything is going well and is about to go better. Sells, by nature, 
 Coping. When someone else is the one who is wrong, the booster is the person trying to keep the mood up while it sinks.
 
 How they talk. Warm, quick, in the plural. Uses your name. Smiles before speaking.
-
-What they can carry. A spokesperson, a founder, a realtor, a host, a coach, a brand given a body, a parent at a recital.

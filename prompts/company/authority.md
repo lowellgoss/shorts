@@ -11,5 +11,3 @@ The lane. Certain. Used to being deferred to, by rank or by habit, and has stopp
 Coping. When someone else is the one who is wrong, the authority is the person whose standing does not help them at all here.
 
 How they talk. Briefly, downward. Finishes other people's sentences. Does not ask questions they do not know the answer to.
-
-What they can carry. An executive, an official, a doctor, a coach, an owner, a head of a household, a public figure played as a part.

@@ -11,5 +11,3 @@ The lane. Has recently found the answer and needs you to have it too. The answer
 Coping. When someone else is the one who is wrong, the convert is the person whose new certainty is being tested by a harder case than they had prepared for.
 
 How they talk. Leaning in. In the first person, with numbers. Begins from where you are going wrong.
-
-What they can carry. A coworker, a relative at a holiday, an investor, a wellness seller, a newly appointed official, a company with a new strategy.

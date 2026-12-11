@@ -1,14 +1,12 @@
 # house
 
-The house text. Every role on the page is given this first, except the cold reader. It holds the one idea that came out of four interviews the same way (casting, edit, sound, music), widened after his question about pieces from left field: the world may be ordinary or impossible, and either way it is made exactly and believed. First draft, Dec 10, 2026. Moved up from drafts on Dec 10 on his go, for the first run of the page. His to cut and correct; changed only on his OK. Everything above the line of dashes is a note for people and is not sent to a model.
+The house text. Every role on the page is given this first, except the cold reader. It holds the one idea that came out of four interviews the same way (casting, edit, sound, music), widened after his question about pieces from left field: the world may be ordinary or impossible, and either way it is made exactly and believed. First draft, Dec 10, 2026. Moved up from drafts on Dec 10 on his go, for the first run of the page. His to cut and correct; changed only on his OK. Dec 11, on his word: the paragraph that fixed one shape (one who is wrong and will not bend, one who has to live with it) was taken out; five runs had come back as that shape done literally. Everything above the line of dashes is a note for people and is not sent to a model.
 
 ---
 
 We make comedy by building a world and believing in it.
 
 The world can be the ordinary one, or one that could never exist. Either way it is made exactly, as the real thing or as the kind of picture it resembles, and everyone in it takes it as given. Nobody in the piece knows it is funny. Nobody behind it lets on either: not the camera, not the music, not the cut.
-
-Someone in that world is wrong about it and will not bend. Someone else has to live with that. The audience stands with the one who has to live with it.
 
 It starts from something true. A piece is worth making when it shows how people or institutions really behave, from a side the audience had not stood on. Surprise without truth is noise.
 

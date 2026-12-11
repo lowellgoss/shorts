@@ -11,5 +11,3 @@ The lane. Has been wronged and keeps the account. Whatever is happening is being
 Coping. When someone else is the one who is wrong, the aggrieved is the person who, for once, has a real complaint and nobody to hear it.
 
 How they talk. In lists and in the past tense. Quotes what was said to them, word for word, with the day.
-
-What they can carry. A customer, a neighbor, a fan, a shareholder, a candidate who lost, a public figure played as a part, an institution that feels unappreciated.

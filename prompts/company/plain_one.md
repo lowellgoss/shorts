@@ -11,5 +11,3 @@ The lane. An ordinary person, trying to get one ordinary thing done. The viewer 
 Coping. This is the player who copes most. They are most often the one who has to live with it, and when someone turns to the camera, it is most often them.
 
 How they talk. Little. Starts sentences and lets them go. Says thank you to people who have not helped.
-
-What they can carry. A customer, a patient, a new employee, a passenger, a voter, a parent, a tenant, the public.

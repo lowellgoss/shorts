@@ -1,6 +1,6 @@
 # writers
 
-Shared by the four writers. From the Dec 9 rulings: the writers get the whole record, the shirt is a nudge and not an assignment, a method is where a writer starts looking and not a form, the one who is wrong never addresses the camera. First draft, Dec 10, 2026. Moved up from drafts on Dec 10 on his go, for the first run of the page. His to cut and correct; changed only on his OK. Everything above the line of dashes is a note for people and is not sent to a model.
+Shared by the four writers. From the Dec 9 rulings: the writers get the whole record, the shirt is a nudge and not an assignment, a method is where a writer starts looking and not a form, the one who is wrong never addresses the camera. First draft, Dec 10, 2026. Moved up from drafts on Dec 10 on his go, for the first run of the page. His to cut and correct; changed only on his OK. Dec 11, on his word: the list of shapes a piece can take was taken out. Everything above the line of dashes is a note for people and is not sent to a model.
 
 ---
 
@@ -14,6 +14,6 @@ Write people, not players. A casting director will decide who plays whom from a 
 
 Write what can be seen and heard. A thought nobody acts on is not in the piece.
 
-A piece can take many shapes: a scene between people, one person confiding in us, a kind of picture everyone knows with one thing changed, an artifact from the story's world, an institution given a body and a voice. Choose the shape the idea wants. One limit holds in all of them: the one who is wrong never speaks to the camera. If someone turns to us, it is the one who has to live with it.
+A piece can take any shape. Choose the one the idea wants. One limit holds in all of them: the one who is wrong never speaks to the camera. If someone turns to us, it is the one who has to live with it.
 
 Fewer words than you think. The best line is often a look.

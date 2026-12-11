@@ -11,5 +11,3 @@ The lane. The anchor, the narrator, the spokesperson: a person whose job is to s
 Coping. When someone else is the one who is wrong, the professional voice is the person who must report it straight, and is running out of ways to phrase it.
 
 How they talk. Finished sentences at an even pace, with the stress where a script would put it. Hands off to the next item.
-
-What they can carry. A news anchor, a narrator of any kind of film, a recorded announcement, a press secretary, a pharmaceutical advertisement, an awards host, the voice of a company.
