@@ -239,7 +239,23 @@ function makePage({ cfg, prompts, model, records }) {
     return job;
   }
 
-  return { advance, allTexts, STAGES, WRITERS, COMPANY, PAGE, FORMS };
+  // THE PITCH TEST (Dec 11, 2026). A one-off, to remove once he has ruled on it. The question: do the writers pitch
+  // more widely when they are given the story and not what News Shirt made of it? It runs the pitch stage alone on a
+  // story, with the same texts, and gives the writers only what was reported and said (for a theme, its subject):
+  // no reading, no takes, no lines, no designs, no shirts. It touches no story's own state.
+  async function pitchTest(id) {
+    const job = records.getJob(id), record = job && records.getRecord(job.run, job.story);
+    if (!record) throw new Error("No such story, or its record is not on the disk.");
+    const given = Object.fromEntries(["post", "reported", "talk", "theme"].filter((k) => record[k]).map((k) => [k, record[k]]));
+    const call = (w) => model.ask({ model: maker, system: sys(writerTexts(w, "step_pitch")), same: block("The story record", given), user: sheetFor(w), schema: FORMS.pitch, maxTokens: 8000, label: `pitchtest:${w}`, job: `test-${id}` });
+    const first = await call(WRITERS[0]), rest = await Promise.all(WRITERS.slice(1).map(call));
+    const out = { id, headline: job.headline, at: new Date().toISOString(), given: Object.keys(given), given_chars: JSON.stringify(given).length,
+      pitches: [first, ...rest].flatMap((g, i) => (g.pitches || []).slice(0, PAGE.pitches).map((x, n) => ({ key: `${WRITERS[i]}.${n + 1}`, writer: WRITERS[i], title: x.title, pitch: x.pitch }))) };
+    records.saveTest(`pitch-${id}`, out);
+    return out;
+  }
+
+  return { advance, allTexts, pitchTest, STAGES, WRITERS, COMPANY, PAGE, FORMS };
 }
 
 module.exports = { makePage, WRITERS, COMPANY, PAGE, FORMS, FORMAT };

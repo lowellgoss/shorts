@@ -260,3 +260,18 @@ test("when one call of several fails, the answers that came back are kept and no
   assert.strictEqual(j.attempts[0].treatment_notes.length, 4);
   assert.strictEqual(a.records.getJob("48-s1").partial, undefined);
 });
+
+test("the pitch test gives the writers the story without what News Shirt made of it, and leaves the story alone", async () => {
+  const calls = [];
+  const news = fakeNewsShirt({ rows: [{ run: 48, story: "s1", state: "published", updated: "2026-12-09T10:00:00Z" }] });
+  const model = fakeModel({ calls });
+  const a = app({}, (url, o) => (url.includes("anthropic") ? model(url, o) : news(url, o)));
+  await a.records.sync(); standInTexts(a.dirs.prompts);
+  const before = JSON.stringify(a.records.getJob("48-s1"));
+  const out = await a.page.pitchTest("48-s1");
+  assert.strictEqual(calls.length, 4);
+  assert.ok(calls.every((c) => c.same.includes("Story s1") && !c.same.includes("kept_shirts") && !c.same.includes('"reading"') && !c.same.includes('"takes"')));
+  assert.strictEqual(out.pitches.length, 12);
+  assert.strictEqual(JSON.stringify(a.records.getJob("48-s1")), before);
+  assert.strictEqual(a.records.tests("pitch-").length, 1);
+});

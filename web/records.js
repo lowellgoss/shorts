@@ -73,7 +73,10 @@ function makeRecords({ cfg, store, fetchImpl = fetch }) {
   // Every record kept on the disk, whole, oldest run first. For reading them all at once from Admin.
   const all = () => store.list("records").filter((x) => /^\d+$/.test(x)).sort((a, b) => Number(a) - Number(b))
     .flatMap((run) => store.list(`records/${run}`).filter((f) => f.endsWith(".json")).sort().map((f) => store.readJson(`records/${run}/${f}`)).filter(Boolean));
-  return { list, fetchOne, published, eligible, sync, getRecord, getJob, saveJob, jobs, counts, idOf, all, playedParts, recentParts };
+  // Results of a test, kept apart from the stories.
+  const saveTest = (name, value) => store.writeJson(`tests/${name}.json`, value);
+  const tests = (prefix) => store.list("tests").filter((f) => f.startsWith(prefix) && f.endsWith(".json")).sort().map((f) => store.readJson(`tests/${f}`)).filter(Boolean);
+  return { list, fetchOne, published, eligible, sync, getRecord, getJob, saveJob, jobs, counts, idOf, all, playedParts, recentParts, saveTest, tests };
 }
 
 module.exports = { makeRecords };

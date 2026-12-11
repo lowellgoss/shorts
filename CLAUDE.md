@@ -79,11 +79,15 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 ## How to work on it
 
-- One Node server. One dependency, the S3 client for the bucket. `npm test` runs the tests (12, about a second; run in the workspace on Node 22); they use stand-ins for News Shirt and the model, in `testkit/`.
+- One Node server. One dependency, the S3 client for the bucket. `npm test` runs the tests (13, about a second; run in the workspace on Node 22); they use stand-ins for News Shirt and the model, in `testkit/`.
 - Every push to `main` redeploys the service. So does changing a variable.
 - A "Deploy Crashed" notice on a deploy is most likely the old deployment being stopped, not the new one failing (News Shirt, Nov 22). Three things stop it: the server leaves with code 0 when told to stop (in `web/server.js`, Dec 10); a Custom Start Command of `node web/server.js` in Railway; `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` set to 10. To tell which deployment is serving, read `built` in `/api/status`.
 - Status, no sign-in, counts only: `/api/status`.
 - The build session cannot see Railway or server logs. It can reach smalltalk.pics and shorts.smalltalk.pics from its own network [allowed by him, Dec 10], so it reads the status addresses itself. It holds no key. It can work Admin through the browser pane of the Claude app when he is signed in there; it presses what reads or checks, and asks before any step that spends.
+
+## A one-off to remove
+
+- The pitch test [Dec 11]: `pitchTest` in `web/page.js`, its two routes in `web/admin.js` (`/admin/pitchtest/<story>`, `/admin/pitchtest.json`), `saveTest` and `tests` in `web/records.js`, and its test. It runs the pitch stage alone with the writers given only what was reported and said. Remove once he has ruled on what the writers are given.
 
 ## Open, his to rule on
 

@@ -126,6 +126,14 @@ ${all.map((n) => { const t = prompts.get(n); return `<tr><td><code>${esc(n)}.md<
     // Every model call that was counted: when, which stage and role, which model, tokens in and out, tokens written
     // to and re-read from the service's short keep, and dollars. No words of any call are in it.
     if (path === "/admin/ledger.json" && req.method === "GET") { res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); return res.end(JSON.stringify({ calls: cost.entries() })); }
+    // The pitch test (a one-off; see page.js). Start it on a story, then read what every test has made.
+    const pt = /^\/admin\/pitchtest\/([a-z0-9-]+)$/.exec(path);
+    if (pt && req.method === "POST") {
+      const key = `pitchtest:${pt[1]}`;
+      if (!working.has(key)) { working.set(key, "pitch test"); page.pitchTest(pt[1]).catch((e) => records.saveTest(`pitch-${pt[1]}`, { id: pt[1], error: String(e.message || e) })).finally(() => working.delete(key)); }
+      res.writeHead(202, { "content-type": "application/json" }); return res.end(JSON.stringify({ started: pt[1] }));
+    }
+    if (path === "/admin/pitchtest.json" && req.method === "GET") { res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); return res.end(JSON.stringify({ running: [...working.keys()].filter((k) => k.startsWith("pitchtest:")), tests: records.tests("pitch-") })); }
     if (path === "/admin/sync" && req.method === "POST") {
       let msg; try { const o = await records.sync(); msg = `Read News Shirt: ${o.listed} listed, ${o.read} read, ${o.opened} opened, ${o.held} held, ${o.failed.length} could not be read.`; } catch (e) { msg = `News Shirt could not be read: ${String(e.message || e)}`; }
       return send(res, 200, overview(msg));
