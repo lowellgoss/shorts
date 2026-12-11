@@ -129,7 +129,7 @@ ${all.map((n) => { const t = prompts.get(n); return `<tr><td><code>${esc(n)}.md<
     // The pitch test (a one-off; see page.js). Start it on a story, then read what every test has made.
     const pt = /^\/admin\/pitchtest\/([a-z0-9-]+)$/.exec(path);
     if (pt && req.method === "POST") {
-      const arm = new URL(req.url, "http://x").searchParams.get("arm") === "mix" ? "mix" : "story";
+      const asked = new URL(req.url, "http://x").searchParams.get("arm"), arm = ["mix", "funnel"].includes(asked) ? asked : "story";
       const key = `pitchtest:${arm}:${pt[1]}`;
       if (!working.has(key)) { working.set(key, "pitch test"); page.pitchTest(pt[1], arm).catch((e) => records.saveTest(`pitch-${arm}-error-${pt[1]}`, { id: pt[1], arm, error: String(e.message || e) })).finally(() => working.delete(key)); }
       res.writeHead(202, { "content-type": "application/json" }); return res.end(JSON.stringify({ started: pt[1] }));

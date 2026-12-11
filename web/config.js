@@ -10,6 +10,9 @@ function config(env = process.env) {
     onVolume: !!env.RAILWAY_VOLUME_MOUNT_PATH,
     promptsDir: env.PROMPTS_DIR || path.join(__dirname, "..", "prompts"),
     anthropic: env.ANTHROPIC_API_KEY || "",
+    // Other makers of models, for the writers' wider funnel (Dec 11, 2026). Either name is read for Google's.
+    openai: env.OPENAI_API_KEY || "",
+    gemini: env.GEMINI_API_KEY || env.GOOGLE_API_KEY || env.GOOGLE_GENERATIVE_AI_API_KEY || "",
     recordsKey: env.RECORDS_KEY || "",
     newsShirt: (env.NEWS_SHIRT_ORIGIN || "https://www.smalltalk.pics").replace(/\/+$/, ""),
     adminKey: env.ADMIN_KEY || "",
@@ -30,6 +33,8 @@ const VARIABLES = [
   "BUCKET_NAME", "BUCKET_ENDPOINT", "BUCKET_REGION", "BUCKET_ACCESS_KEY_ID", "BUCKET_SECRET_ACCESS_KEY",
   "ADMIN_KEY", "SPEND_CAP_USD",
 ];
+// Not needed by the line as it stands; the status address says which of these are set, by name.
+const OTHER_VARIABLES = ["OPENAI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "GOOGLE_GENERATIVE_AI_API_KEY"];
 const VOLUME_VARIABLE = "RAILWAY_VOLUME_MOUNT_PATH";
 
-module.exports = { config, VARIABLES, VOLUME_VARIABLE };
+module.exports = { config, VARIABLES, OTHER_VARIABLES, VOLUME_VARIABLE };

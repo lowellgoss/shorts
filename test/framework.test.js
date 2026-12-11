@@ -6,7 +6,7 @@ const { makeStore } = require("../web/store.js");
 const { makeCost } = require("../web/cost.js");
 const { makePrompts } = require("../web/prompts.js");
 const { VARIABLES } = require("../web/config.js");
-const { tmp, standInTexts, fakeModel, fakeNewsShirt, app, serve } = require("../testkit/helpers.js");
+const { tmp, standInTexts, fakeModel, fakeNewsShirt, app, serve, json } = require("../testkit/helpers.js");
 
 const prices = require("../web/prices.json");
 
@@ -280,4 +280,31 @@ test("the pitch test gives the writers the story without what News Shirt made of
   assert.strictEqual(new Set(calls.map((c) => c.model)).size, 4);
   assert.strictEqual(mix.arm, "mix");
   assert.strictEqual(a.records.tests("pitch-").length, 2);
+});
+
+test("models from three makers are asked each in its own way, typed, and counted", async () => {
+  const sent = [];
+  const fetchImpl = async (url, o) => {
+    const body = JSON.parse(o.body); sent.push({ url, headers: o.headers, body });
+    const answer = JSON.stringify({ note: "ok" });
+    if (url.includes("openai.com")) return json(200, { choices: [{ message: { content: answer }, finish_reason: "stop" }], usage: { prompt_tokens: 1000, completion_tokens: 200, prompt_tokens_details: { cached_tokens: 400 } } });
+    if (url.includes("googleapis.com")) return json(200, { candidates: [{ content: { parts: [{ text: answer }] }, finishReason: "STOP" }], usageMetadata: { promptTokenCount: 1000, candidatesTokenCount: 150, thoughtsTokenCount: 50 } });
+    return json(200, { content: [{ type: "text", text: answer }], stop_reason: "end_turn", usage: { input_tokens: 1000, output_tokens: 200 } });
+  };
+  const a = app({ OPENAI_API_KEY: "o-key", GOOGLE_API_KEY: "g-key" }, fetchImpl);
+  const schema = { type: "object", properties: { note: { type: "string" } }, required: ["note"], additionalProperties: false };
+  for (const model of ["claude-haiku-5-5", "gpt-5.4-nano", "gemini-3.1-flash-lite"]) assert.deepStrictEqual(await a.model.ask({ model, system: "S", same: "SAME", user: "U", schema, label: "t" }), { note: "ok" });
+  assert.strictEqual(sent[1].headers.authorization, "Bearer o-key");
+  assert.deepStrictEqual(sent[1].body.response_format.json_schema.schema, schema);
+  assert.ok(sent[1].body.messages[0].content.startsWith("SAME"));
+  assert.strictEqual(sent[2].headers["x-goog-api-key"], "g-key");
+  assert.ok(sent[2].url.endsWith("/models/gemini-3.1-flash-lite:generateContent"));
+  assert.deepStrictEqual(sent[2].body.generationConfig.responseFormat.text.schema, schema);
+  const led = a.cost.entries();
+  assert.deepStrictEqual([led[1].in, led[1].cacheRead, led[1].out], [600, 400, 200]);
+  assert.deepStrictEqual([led[2].in, led[2].out], [1000, 200], "thinking is counted as output");
+  assert.ok(led.every((e) => e.usd > 0));
+  // With no key for a maker, its models cannot be asked.
+  const b = app({}, fetchImpl);
+  await assert.rejects(() => b.model.ask({ model: "gpt-5.4-nano", system: "S", user: "U", schema }), /OPENAI_API_KEY is not set/);
 });

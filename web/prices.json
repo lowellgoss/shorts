@@ -1,5 +1,5 @@
 {
-  "note": "Copied from News Shirt's defaults on Dec 10, 2026, which say: published list prices, looked up Dec 8, 2026 (Anthropic's pricing page; cache write is the five-minute rate). Dollars per million tokens. A model with no price here cannot be called, since its cost could not be counted. Haiku 5.5 added Dec 11, 2026 from the same page, read that day (prompts up to 100,000 tokens).",
+  "note": "Copied from News Shirt's defaults on Dec 10, 2026, which say: published list prices, looked up Dec 8, 2026 (Anthropic's pricing page; cache write is the five-minute rate). Dollars per million tokens. A model with no price here cannot be called, since its cost could not be counted. Haiku 5.5 added Dec 11, 2026 from the same page, read that day (prompts up to 100,000 tokens). gpt-5.4-nano and gemini-3.1-flash-lite added Dec 11, 2026 from their makers' pricing pages, read that day (standard rates; Gemini's output price includes thinking; no cheaper re-read is assumed for Gemini).",
   "models": {
     "claude-fable-5-2": {
       "in": 8,
@@ -24,6 +24,18 @@
       "out": 0.5,
       "cacheRead": 0.01,
       "cacheWrite": 0.125
+    },
+    "gpt-5.4-nano": {
+      "in": 0.2,
+      "out": 1.25,
+      "cacheRead": 0.02,
+      "cacheWrite": 0.2
+    },
+    "gemini-3.1-flash-lite": {
+      "in": 0.25,
+      "out": 1.5,
+      "cacheRead": 0.25,
+      "cacheWrite": 0.25
     }
   }
 }

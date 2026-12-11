@@ -7,7 +7,7 @@
 
 const http = require("http");
 const path = require("path");
-const { config, VARIABLES, VOLUME_VARIABLE } = require("./config.js");
+const { config, VARIABLES, OTHER_VARIABLES, VOLUME_VARIABLE } = require("./config.js");
 const { makeStore } = require("./store.js");
 const { makeCost } = require("./cost.js");
 const { makePrompts } = require("./prompts.js");
@@ -45,7 +45,7 @@ function makeApp(env = process.env, { fetchImpl = fetch } = {}) {
       page_stages_built: Object.keys(page.STAGES).length,
       screen_stages_built: 0,
       shorts_made: feed.all().length,
-      variables: { expected: VARIABLES.length, set: set.length, missing },
+      variables: { expected: VARIABLES.length, set: set.length, missing, others_set: OTHER_VARIABLES.filter((n) => !!env[n]) },
       volume: { named_by: VOLUME_VARIABLE, mounted: !!env[VOLUME_VARIABLE] },
       texts: { expected: texts.length, in_place: texts.length - absent.length },
       stories: { opened: jobs.length, held: jobs.filter((j) => j.held).length, by_stage: by },

@@ -247,10 +247,25 @@ function makePage({ cfg, prompts, model, records }) {
   // different minds pitch more widely than four copies of one (the writer and the model change together, so it
   // cannot say which model is better at which method).
   const MIX = { insister: "claude-fable-5-2", witness: "claude-sonnet-5-5", format_thief: "claude-opus-5-5", connector: "claude-haiku-5-5" };
+  // "funnel": a wider top. Every writer pitches on the cheapest quick model of each of three makers, so twelve calls
+  // and up to 36 pitches a story (Lowell, Dec 11: the stronger models seem trained toward the one expected answer;
+  // "use only the cheap fast models from the three providers to generate a larger top of funnel"). A call that
+  // fails is written down and the rest stand.
+  const CHEAP = { haiku: "claude-haiku-5-5", nano: "gpt-5.4-nano", flashlite: "gemini-3.1-flash-lite" };
+  async function funnelTest(id, job, given) {
+    const pairs = WRITERS.flatMap((w) => Object.entries(CHEAP).map(([short, m]) => ({ w, short, m })));
+    const got = await Promise.allSettled(pairs.map(({ w, short, m }) => model.ask({ model: m, system: sys(writerTexts(w, "step_pitch")), same: block("The story record", given), user: sheetFor(w), schema: FORMS.pitch, maxTokens: 8000, label: `pitchtest-funnel:${w}:${short}`, job: `test-${id}` })));
+    const out = { id, arm: "funnel", models: CHEAP, headline: job.headline, at: new Date().toISOString(), given: Object.keys(given), given_chars: JSON.stringify(given).length,
+      pitches: got.flatMap((g, i) => (g.status === "fulfilled" ? (g.value.pitches || []).slice(0, PAGE.pitches).map((x, n) => ({ key: `${pairs[i].w}.${pairs[i].short}.${n + 1}`, writer: pairs[i].w, model: pairs[i].m, title: x.title, pitch: x.pitch })) : [])),
+      failed: got.map((g, i) => (g.status === "rejected" ? { writer: pairs[i].w, model: pairs[i].m, why: String(g.reason.message || g.reason).slice(0, 400) } : null)).filter(Boolean) };
+    records.saveTest(`pitch-funnel-${id}`, out);
+    return out;
+  }
   async function pitchTest(id, arm = "story") {
     const job = records.getJob(id), record = job && records.getRecord(job.run, job.story);
     if (!record) throw new Error("No such story, or its record is not on the disk.");
     const given = Object.fromEntries(["post", "reported", "talk", "theme"].filter((k) => record[k]).map((k) => [k, record[k]]));
+    if (arm === "funnel") return funnelTest(id, job, given);
     const modelFor = (w) => (arm === "mix" ? MIX[w] : maker);
     const call = (w) => model.ask({ model: modelFor(w), system: sys(writerTexts(w, "step_pitch")), same: block("The story record", given), user: sheetFor(w), schema: FORMS.pitch, maxTokens: 8000, label: `pitchtest-${arm}:${w}`, job: `test-${id}` });
     const first = await call(WRITERS[0]), rest = await Promise.all(WRITERS.slice(1).map(call));
