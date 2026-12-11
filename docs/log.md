@@ -271,3 +271,17 @@ Lowell, to three proposals: "1. Yes" (the head writer reads pitches without the 
 Built: the pick is handed the story's headline and summary and the pitches, not the record (`web/page.js`); the first sentence of `step_pick` now says so; `step_pitch` lost "and what is true in it". 14 tests pass. Not run on a story.
 
 Read, not changed: News Shirt's brief (`web/brief.js`, `prompts/news_brief_options.md`, its log of Dec 10 and 11). Audience there is a setting he chooses, one named option or Off, each a text of his of about 100 words with no lists and no examples, described as what the joke may assume. A compare runs a base and two or three sets on the same stories through to shirts, for him to judge.
+
+## Dec 11, 2026, 1:45 pm: the middle tier of three makers, and a look at News Shirt's settings
+
+Lowell: "I think we should look at building the whole Settings layer. For this project both Audience and Tone would be helpful. Please look into that. How did News Shirt do it? What can we use, if anything? The \"Off\" setting is important. Can we also do a test with Sonnet level models from all three labs?"
+
+Built: two more sets in the pitch test. `funnelmid`: the four writers on Claude Sonnet 5.5, GPT 6.2 Sol ($2 in, $10 out) and Gemini 3.5 Flash ($1.50 in, $9 out), prices read that day from the makers' pages. `funnel2`: the cheap three again on the texts as they now stand, saved apart so the set he rated is not written over. The head writer's blind rating can be pointed at either (`?arm=rate&of=`).
+
+Found while reading prices: the cheap OpenAI model the funnel used, GPT 5.4 nano, is a generation behind; OpenAI's current cheap model is GPT 6 Luna ($0.10 in, $0.50 out). The session picked nano from the same page that morning and did not see the newer line. The nano results say little about OpenAI's current cheap model.
+
+Measured on the Giuliani story, story only, the texts as cut that day: the middle tier gave 24 pitches for $0.21 (Sonnet $0.11, Flash $0.05, Sol $0.05), no call failed; the cheap rerun gave 27 for about a cent. The head writer rated both blind, without the record. Middle tier: a laugh 1, a smile 6, a flicker 12, nothing 5 (Sonnet: 1 laugh, 4 smiles, 2 flickers, 1 nothing; Sol: 2 smiles, 6 flickers; Flash: 4 flickers, 4 nothing). Cheap rerun: a smile 3, a flicker 8, nothing 16 (all three smiles Haiku's; nano nothing on 9 of 9). The whole batch, with the two ratings, cost $0.73. $16.20 spent of $20.
+
+The 24 middle-tier pitches were put to him blind in chat (order saved in the workspace, not in the repo). The head writer's column is held back until he has rated. Not seen: his ratings.
+
+Read, not changed, in News Shirt (`web/brief.js`, `prompts/news_brief_options.md`, `web/compare.js`, its log): how its settings work. A library of named options for each part, each a text of his, seeded from one file and then his to add, edit and retire in Admin, every edit a new version. One option chosen for each part, or Off. Off adds nothing: every message is exactly what it is with no brief, and a test holds that. A chosen text is added under a heading after the shared text its stages already read, and no stage's own prompt is changed. Each post records the names, versions and words it was made under. A compare runs a base and one to three sets on the same stories through to finished output, and his marks are counted for each set.
