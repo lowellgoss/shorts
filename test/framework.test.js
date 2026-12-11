@@ -299,7 +299,7 @@ test("models from three makers are asked each in its own way, typed, and counted
   assert.ok(sent[1].body.messages[0].content.startsWith("SAME"));
   assert.strictEqual(sent[2].headers["x-goog-api-key"], "g-key");
   assert.ok(sent[2].url.endsWith("/models/gemini-3.1-flash-lite:generateContent"));
-  assert.deepStrictEqual(sent[2].body.generationConfig.responseFormat.text.schema, schema);
+  assert.deepStrictEqual(sent[2].body.generationConfig.responseJsonSchema, schema);
   const led = a.cost.entries();
   assert.deepStrictEqual([led[1].in, led[1].cacheRead, led[1].out], [600, 400, 200]);
   assert.deepStrictEqual([led[2].in, led[2].out], [1000, 200], "thinking is counted as output");

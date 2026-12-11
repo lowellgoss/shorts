@@ -39,7 +39,9 @@ function makeModel({ cfg, cost, fetchImpl = fetch }) {
       request: ({ model, system, same, user, schema, maxTokens }) => ({
         url: `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
         headers: { "x-goog-api-key": cfg.gemini },
-        body: { systemInstruction: { parts: [{ text: [same, system].filter(Boolean).join("\n\n") }] }, contents: [{ role: "user", parts: [{ text: user || "Go on." }] }], generationConfig: { maxOutputTokens: maxTokens, responseFormat: { text: { mimeType: "application/json", schema } } } },
+        body: { systemInstruction: { parts: [{ text: [same, system].filter(Boolean).join("\n\n") }] }, contents: [{ role: "user", parts: [{ text: user || "Go on." }] }], // The maker's page shows responseFormat.text for this; the service refused its mime type value on Dec 11, 2026,
+        // so the older pair of fields is used.
+        generationConfig: { maxOutputTokens: maxTokens, responseMimeType: "application/json", responseJsonSchema: schema } },
       }),
       read: (d) => {
         const c = (d.candidates || [])[0] || {}, u = d.usageMetadata || {}, cached = u.cachedContentTokenCount || 0;
