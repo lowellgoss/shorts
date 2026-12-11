@@ -10,7 +10,7 @@ It is a test: can a chain of specialized stages, like News Shirt's, make a good 
 
 ## What is built
 
-The framework [Dec 10]. It can read News Shirt, keep state, count spending against a cap, and take a story through the page one stage at a time. All 33 of the page's texts are in place as first drafts [Dec 10], so the page can run. The screen is not built, so no short can be made. In production it has read News Shirt once [Dec 10]: 146 listed, 146 read, none failed, 136 stories opened. Five stories have been taken through the whole page [Dec 10 and 11], and the head writer ruled to shoot all five, one of them after one more pass. $14.11 spent of the $20 cap; $2.28 to $2.93 a story. The other 131 wait at Pitch. No bucket has been touched.
+The framework [Dec 10]. It can read News Shirt, keep state, count spending against a cap, and take a story through the page one stage at a time. All 33 of the page's texts are in place as first drafts [Dec 10], so the page can run. The screen is not built, so no short can be made. In production it has read News Shirt once [Dec 10]: 146 listed, 146 read, none failed, 136 stories opened. Five stories have been taken through the whole page [Dec 10 and 11], and the head writer ruled to shoot all five, one of them after one more pass. $15.14 spent of the $20 cap; $2.28 to $2.93 a story. The other 131 wait at Pitch. No bucket has been touched.
 
 | Part | What it does | File |
 |---|---|---|
@@ -87,7 +87,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 ## A one-off to remove
 
-- The pitch test [Dec 11]: `pitchTest` in `web/page.js`, its two routes in `web/admin.js` (`/admin/pitchtest/<story>`, `/admin/pitchtest.json`), `saveTest` and `tests` in `web/records.js`, and its test. It runs the pitch stage alone with the writers given only what was reported and said. Remove once he has ruled on what the writers are given.
+- The pitch test [Dec 11]: `pitchTest` in `web/page.js`, its two routes in `web/admin.js` (`/admin/pitchtest/<story>`, `/admin/pitchtest.json`), `saveTest` and `tests` in `web/records.js`, and its test. It runs the pitch stage alone with the writers given only what was reported and said; a second arm (`?arm=mix`) puts each writer on a different model. Remove once he has ruled on what the writers are given.
 
 ## Open, his to rule on
 
@@ -105,6 +105,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 - Re-reading the record saved far less than the session estimated: the service keeps it only for calls whose answer form is also the same, so each stage with its own form pays to send it again. The judging model is 60% of the cost in a quarter of the calls.
 - Where the sameness comes from, as the session reads the five runs [Dec 11]; not acted on. Within a story: the record hands the writers News Shirt's own list of what is absurd and its takes, and the pitches are those items staged (for the AAA story, ten or eleven of twelve pitches map onto the reading's five items; the reported story is about 7% of what a writer is given, News Shirt's lines, designs and shirts about 80%). Across stories: four of five pieces are one shape, a desk with a clerk who carries an institution and an ordinary person in front of it, which is the house idea done literally; the plain one is in four of five and the proceduralist in three, the literalist and the authority in none. The head writer never killing may follow from the first: everything it is shown began as a take News Shirt had already passed.
 - The pitch test's result [Dec 11], which corrects the line above in part: given only the reported story, the writers still collided on the two news stories with the most pointed facts (three of ten pitches titled The Missing 121,000 and three Talk to a Human; four of eight on the Giuliani citation that stops at 2001). The two themes, given under 1,100 characters, came back wider (the team: ten distinct pieces in eleven, in a pub, the stands, a tattoo shop, a weather set). So News Shirt's reading is not the main cause on news. Four copies of one model reading the same facts, with no sight of each other, is.
+- The pitch test's second arm [Dec 11]: each writer on a different model of the same maker (Fable, Sonnet, Opus, Haiku). Exact collisions fell (no title three times) and the cheapest model gave the oddest pitches, but the strongest idea in a story was still found by two or three of them (the calligrapher and the citation, three of eleven). So different models of one family help a little and do not solve it. The format thief reached for the same formats in every arm (a drug advertisement, a nature film, a local news hit, doorbell footage), which are the ones its own text lists.
 - One piece names a real person (Giuliani) on a screen in the scene beside invented belongings and an invented price, with no player as him. The head writer held the stance and flagged that the record supports a past filing, not an open one.
 - Where voices come from (needs tests).
 
