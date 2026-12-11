@@ -253,3 +253,13 @@ His ratings: a smile 1, a flicker 5, nothing 19, a laugh 0.
 - By writer: insister 2 flickers of 6; witness nothing of 6; format thief 1 smile and 1 flicker of 6; connector 2 flickers of 7.
 
 What the session had told him before he rated: Haiku was "the most usable", and it picked out four pitches for his eye. He gave three of those four nothing. Every quiet piece built on a bystander holding the paperwork (a clerk, an engraver, a staffer, a man on hold) got nothing. What moved him at all put the man himself on screen being vain, or was a plain gag. One story, 25 pitches, one rater; not a finding about the models in general. Not seen: the head writer's ratings of the same 25.
+
+## Dec 11, 2026, 1:10 pm: the head writer rates the same 25, blind
+
+Lowell: "Run the head writer. I think the pitches were pretty bad. Not funny. Sanctimonious. They almost all were built on a belief that the audience knew lots of details and was following Giuliani closely." He asked whether models have a theory of mind for humans: the models know far more than any person and wrote for a viewer who knows what they know.
+
+Built: a `rate` arm of the pitch test. The head writer (house and head writer texts, the judging model) is given the story's headline and summary, not the record, and the funnel's pitches in the order he saw them, numbered, with no writer or model and the same evened-out punctuation. The one line asking for a reaction to each is the session's wording, in code, and is not one of his texts. One call, $0.23. $15.47 spent of $20.
+
+Measured. Head writer: a smile 3, a flicker 7, nothing 15, no laugh. Him: a smile 1, a flicker 5, nothing 19, no laugh. Same answer on 17 of 25. Both smiled at Lawyers' Club Welcome, the only one he smiled at. The head writer was higher on six (a smile where he had nothing on The Medal Shop and Medal Box Return; a flicker on The Framing, The Cleaning Crew, Medal Fitting, Filing Stamp) and lower on two (The Club, The Executive Tailor). Its reasons: "seen it before" on 10, "lost" on 8, "winced" on 3. It said of several what he said: a thesis with no joke ("a line for an essay"), the news described with an intention laid over it, a detail it could not connect (the Reagan card, the Truman line). It caught that The Good Pen has the lawsuit backwards.
+
+What this is not: the pick in the five earlier runs, where the head writer gave "a laugh" four times of four, was handed the whole record and different pitches. So this does not show that taking the record away is what made it stricter. Not seen: the same pitches rated by the head writer with the record in hand.
