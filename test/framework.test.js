@@ -311,3 +311,43 @@ test("models from three makers are asked each in its own way, typed, and counted
   const b = app({}, fetchImpl);
   await assert.rejects(() => b.model.ask({ model: "gpt-5.4-nano", system: "S", user: "U", schema }), /OPENAI_API_KEY is not set/);
 });
+
+test("settings: Off adds nothing, a chosen option reaches only the roles it is meant for, and a story keeps its settings", async () => {
+  const run = async (prepare) => {
+    const calls = [];
+    const news = fakeNewsShirt({ rows: [{ run: 48, story: "s1", state: "published", updated: "2026-12-09T10:00:00Z" }] });
+    const model = fakeModel({ calls });
+    const a = app({}, (url, o) => (url.includes("anthropic") ? model(url, o) : news(url, o)));
+    await a.records.sync(); standInTexts(a.dirs.prompts);
+    if (prepare) prepare(a);
+    for (let i = 0; i < 20; i++) { const j = await a.page.advance("48-s1"); if (j.state !== "open") break; }
+    return { a, calls, job: a.records.getJob("48-s1") };
+  };
+  const strip = (calls) => calls.map((c) => ({ system: c.system, same: c.same, user: c.user }));
+  // With nothing in the library, and with options there but Off, every call is the same, word for word.
+  const bare = await run();
+  const off = await run((a) => { a.settings.saveOption("audience", { name: "Passing through", text: "AUDIENCE WORDS" }); a.settings.saveOption("tone", { name: "Dry", text: "TONE WORDS" }); });
+  assert.deepStrictEqual(strip(off.calls), strip(bare.calls));
+  assert.strictEqual(off.job.settings, null);
+  assert.deepStrictEqual(off.a.status().settings, { audience: { pick: "Off", version: 0, options: 1 }, tone: { pick: "Off", version: 0, options: 1 } });
+  // Chosen: writers, the head writer and the director read both; the cold reader reads who it is; casting and the troupe read neither.
+  const on = await run((a) => { const au = a.settings.saveOption("audience", { name: "Passing through", text: "AUDIENCE WORDS" }), to = a.settings.saveOption("tone", { name: "Dry", text: "TONE WORDS" }); a.settings.set({ audience: au.id, tone: to.id }); });
+  assert.strictEqual(on.calls.length, bare.calls.length);
+  const has = (c, w) => c.system.includes(w);
+  const kind = (c) => (c.system.includes("cold_reader") ? "cold" : c.system.includes("casting_director") || c.system.includes("troupe") ? "none" : "both");
+  for (const c of on.calls) {
+    const k = kind(c);
+    assert.strictEqual(has(c, "AUDIENCE WORDS"), k !== "none", `audience, ${k}`);
+    assert.strictEqual(has(c, "TONE WORDS"), k === "both", `tone, ${k}`);
+  }
+  assert.ok(on.calls.some((c) => kind(c) === "cold") && on.calls.some((c) => kind(c) === "none"));
+  on.calls.forEach((c, i) => assert.ok(c.system.startsWith(bare.calls[i].system) && c.user === bare.calls[i].user, "a role's own text and what it is handed are unchanged"));
+  // The story carries the words it was pitched under; a later edit to the option is a new version and does not reach it.
+  assert.deepStrictEqual(on.job.settings.tone, { id: "dry", name: "Dry", rev: 1, text: "TONE WORDS" });
+  assert.strictEqual(on.a.settings.saveOption("tone", { id: "dry", name: "Dry", text: "NEW WORDS" }).rev, 2);
+  assert.strictEqual(on.a.records.getJob("48-s1").settings.tone.text, "TONE WORDS");
+  // The one in use cannot be taken off the list; Off first.
+  assert.throws(() => on.a.settings.retire("tone", "dry"), /in use/);
+  on.a.settings.set({ tone: "" }); on.a.settings.retire("tone", "dry");
+  assert.strictEqual(on.a.settings.options("tone").length, 0);
+});

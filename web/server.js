@@ -14,6 +14,7 @@ const { makePrompts } = require("./prompts.js");
 const { makeModel } = require("./model.js");
 const { makeRecords } = require("./records.js");
 const { makePage } = require("./page.js");
+const { makeSettings } = require("./settings.js");
 const { makeBucket } = require("./bucket.js");
 const { makeFeed } = require("./feed.js");
 const { makeAdmin } = require("./admin.js");
@@ -28,10 +29,11 @@ function makeApp(env = process.env, { fetchImpl = fetch } = {}) {
   const prompts = makePrompts(cfg.promptsDir);
   const model = makeModel({ cfg, cost, fetchImpl });
   const records = makeRecords({ cfg, store, fetchImpl });
-  const page = makePage({ cfg, prompts, model, records });
+  const settings = makeSettings({ store, seed: () => prompts.get("settings_options") || "" });
+  const page = makePage({ cfg, prompts, model, records, settings });
   const bucket = makeBucket({ cfg });
   const feed = makeFeed({ store });
-  const admin = makeAdmin({ cfg, records, page, prompts, cost, bucket, feed });
+  const admin = makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings });
 
   // Counts only. No value, no path, no story's words.
   function status() {
@@ -49,6 +51,7 @@ function makeApp(env = process.env, { fetchImpl = fetch } = {}) {
       volume: { named_by: VOLUME_VARIABLE, mounted: !!env[VOLUME_VARIABLE] },
       texts: { expected: texts.length, in_place: texts.length - absent.length },
       stories: { opened: jobs.length, held: jobs.filter((j) => j.held).length, by_stage: by },
+      settings: settings.status(),
       spend: cost.summary(),
     };
   }
@@ -67,7 +70,7 @@ function makeApp(env = process.env, { fetchImpl = fetch } = {}) {
       res.end("Something went wrong.\n");
     }
   }
-  return { cfg, store, cost, prompts, model, records, page, bucket, feed, admin, status, handle };
+  return { cfg, store, cost, prompts, model, records, settings, page, bucket, feed, admin, status, handle };
 }
 
 function start() {

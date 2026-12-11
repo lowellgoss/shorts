@@ -3,6 +3,7 @@
 // It opens with the key in ADMIN_KEY. With no key set, nobody is let in.
 const crypto = require("crypto");
 const { esc } = require("./feed.js");
+const { SETTINGS, TITLES, HANDED, labelOf } = require("./settings.js");
 
 const STAGE_NAMES = {
   pitch: "Pitch", wish: "The writers' wishes", pick: "The head writer sends few on", treatment: "Treatment", casting: "Casting",
@@ -10,7 +11,7 @@ const STAGE_NAMES = {
   script_revision: "Script, revised", ruling: "The head writer's ruling", screen: "Ready for the screen",
 };
 
-function makeAdmin({ cfg, records, page, prompts, cost, bucket, feed }) {
+function makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings }) {
   const token = () => crypto.createHash("sha256").update(`shorts-admin:${cfg.adminKey}`).digest("hex");
   const same = (a, b) => a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
   const cookieOf = (req) => Object.fromEntries(String(req.headers.cookie || "").split(";").map((p) => p.trim().split("=")).filter((p) => p.length === 2));
@@ -25,9 +26,9 @@ function makeAdmin({ cfg, records, page, prompts, cost, bucket, feed }) {
   th { font-weight: 600; font-size: 13px; color: #555; } .dim { color: #777; } .warn { color: #a14a00; } .ok { color: #1a6b2f; }
   button { font: inherit; padding: 5px 12px; border: 1px solid #999; border-radius: 6px; background: #fff; cursor: pointer; }
   dl { margin: 0; } dt { font-weight: 600; font-size: 13px; color: #555; margin-top: 8px; } dd { margin: 0 0 0 0; white-space: pre-wrap; } ol, ul { margin: 4px 0; padding-left: 22px; }
-  .card { background: #fff; border: 1px solid #e2e2dc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; } input[type=password] { font: inherit; padding: 6px 8px; width: 280px; }
+  .card { background: #fff; border: 1px solid #e2e2dc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; } input[type=password] { font: inherit; padding: 6px 8px; width: 280px; } input[type=text], select { font: inherit; padding: 5px 8px; } textarea { font: inherit; width: 100%; box-sizing: border-box; padding: 8px; min-height: 130px; } details { margin: 6px 0; } summary { cursor: pointer; }
 </style></head><body>
-<nav><a href="/admin">Shorts</a><a href="/admin/texts">Texts</a><a href="/admin/triage">Triage</a><a href="/" target="_blank">The feed</a></nav>
+<nav><a href="/admin">Shorts</a><a href="/admin/texts">Texts</a><a href="/admin/settings">Settings</a><a href="/admin/triage">Triage</a><a href="/" target="_blank">The feed</a></nav>
 ${body}</body></html>`;
 
   // Anything the line has made, shown plainly: names as labels, lists as lists.
@@ -55,6 +56,7 @@ ${msg ? `<p class="card">${esc(msg)}</p>` : ""}
 <table>
 <tr><th>Spent on models</th><td>${money(sum.spent_usd)} of a cap of ${money(sum.cap_usd)}, in ${sum.calls} calls${sum.cap_usd > 0 ? "" : ` <span class="warn">(no cap is set, so nothing may be spent)</span>`}</td></tr>
 <tr><th>Texts</th><td>${page.allTexts().length - miss.length} of ${page.allTexts().length} are in place${miss.length ? ` <span class="warn">(${miss.length} missing; a stage without its texts does not run)</span>` : ""}. <a href="/admin/texts">See them</a></td></tr>
+<tr><th>Settings</th><td>${esc(labelOf(settings.stamp()))}. A story takes these when it is pitched and keeps them. <a href="/admin/settings">Change them</a></td></tr>
 <tr><th>News Shirt</th><td>${c.records} records kept, ${c.jobs} stories opened, ${c.held} held. ${ls ? `Last read ${esc(ls.at)}: ${ls.listed} listed, ${ls.read} read, ${ls.opened} opened${ls.failed && ls.failed.length ? `, <span class="warn">${ls.failed.length} could not be read</span>` : ""}.` : "Not read yet."}
   <form method="post" action="/admin/sync" style="display:inline"><button>Read News Shirt now</button></form></td></tr>
 <tr><th>State is kept</th><td>${cfg.onVolume ? "on the volume" : `<span class="warn">on a disk that a deploy wipes (no volume)</span>`}. Bucket variables ${bucket.set() ? "set" : `<span class="warn">not all set</span>`}. <a href="/admin/bucket">Check the bucket</a></td></tr>
@@ -78,6 +80,7 @@ ${closed.length ? `<table><tr><th>Story</th><th>Why</th></tr>${closed.map((j) =>
     const canStep = j.state === "open" && !j.held && !working.has(j.id);
     return shell(j.headline || j.id, `<h1>${esc(j.headline || j.id)}</h1>
 <p class="dim">Run ${esc(j.run)} · ${esc(j.type)} · ${esc(j.state)} · at: ${esc(STAGE_NAMES[j.stage] || j.stage)} · spent ${money(spent.usd)} in ${spent.calls} calls</p>
+<p class="dim">Settings: ${"settings" in j ? esc(labelOf(j.settings)) : "taken when it is pitched"}</p>
 ${working.has(j.id) ? `<p class="card ok">Working on: ${esc(STAGE_NAMES[working.get(j.id)] || working.get(j.id))}. Reload to see it finish.</p>` : ""}
 ${j.held ? `<p class="card warn">${esc(j.held)}</p>` : ""}${j.blocked ? `<p class="card warn">${esc(j.blocked)}</p>` : ""}${j.closed_why ? `<p class="card">${esc(j.closed_why)}</p>` : ""}
 ${canStep ? `<form method="post" action="/admin/story/${esc(j.id)}/step"><button>Take the next step: ${esc(STAGE_NAMES[j.stage] || j.stage)}</button></form>` : ""}
@@ -96,6 +99,30 @@ ${(j.attempts || []).map((a, i) => `<h2>Attempt ${i + 1}: ${esc(a.pitch)}</h2>${
 <table><tr><th>Text</th><th>State</th><th>Length</th></tr>
 ${all.map((n) => { const t = prompts.get(n); return `<tr><td><code>${esc(n)}.md</code></td><td>${t ? `<span class="ok">in place</span>` : `<span class="warn">missing</span>`}</td><td>${t ? `${t.split(/\s+/).length} words` : ""}</td></tr>`; }).join("")}
 </table>`);
+  }
+
+  // The settings: for each part, what is chosen (or Off), and the library of options, each a text of his.
+  function settingsPage(msg = "") {
+    const g = settings.get();
+    const roles = (k) => Object.entries(HANDED).filter(([, parts]) => parts.includes(k)).map(([r]) => r.replace(/_/g, " ")).join(", ");
+    const part = (k) => {
+      const { pick, options } = g[k];
+      return `<h2>${esc(TITLES[k])}</h2>
+<p class="dim">Handed to: ${esc(roles(k))}.</p>
+<form method="post" action="/admin/settings/pick"><input type="hidden" name="part" value="${k}">
+<p>In use: <select name="id"><option value=""${pick ? "" : " selected"}>Off</option>${options.map((o) => `<option value="${esc(o.id)}"${o.id === pick ? " selected" : ""}>${esc(o.name)}</option>`).join("")}</select> <button>Use this</button></p></form>
+${options.length ? "" : `<p class="dim">No options yet. Off is all there is until one is added below.</p>`}
+${options.map((o) => `<details class="card"><summary>${esc(o.name)} <span class="dim">version ${o.rev}, ${o.text.split(/\s+/).length} words${o.id === pick ? ", in use" : ""}</span></summary>
+<form method="post" action="/admin/settings/option"><input type="hidden" name="part" value="${k}"><input type="hidden" name="id" value="${esc(o.id)}">
+<p><input type="text" name="name" value="${esc(o.name)}" maxlength="${SETTINGS.nameMax}"></p><p><textarea name="text">${esc(o.text)}</textarea></p><p><button>Save</button></p></form>
+<form method="post" action="/admin/settings/retire"><input type="hidden" name="part" value="${k}"><input type="hidden" name="id" value="${esc(o.id)}"><button>Take off the list</button></form></details>`).join("")}
+<details class="card"><summary>Add an option</summary><form method="post" action="/admin/settings/option"><input type="hidden" name="part" value="${k}">
+<p><input type="text" name="name" placeholder="Its name" maxlength="${SETTINGS.nameMax}"></p><p><textarea name="text" placeholder="Its words"></textarea></p><p><button>Add</button></p></form></details>`;
+    };
+    return shell("Settings", `<h1>Settings</h1>
+<p class="dim">One option for each part, or Off. With a part Off, nothing is added and every role reads exactly what it reads today. A chosen option's words are added after a role's own text. A story takes the settings in use when it is pitched and keeps them through its page.</p>
+${msg ? `<p class="card">${esc(msg)}</p>` : ""}
+${SETTINGS.parts.map(part).join("")}`);
   }
 
   const triage = () => shell("Triage", `<h1>Triage</h1>
@@ -120,6 +147,17 @@ ${all.map((n) => { const t = prompts.get(n); return `<tr><td><code>${esc(n)}.md<
     if (path === "/admin" && req.method === "GET") return send(res, 200, overview());
     if (path === "/admin/texts") return send(res, 200, texts());
     if (path === "/admin/triage") return send(res, 200, triage());
+    if (path === "/admin/settings" && req.method === "GET") return send(res, 200, settingsPage());
+    if (path.startsWith("/admin/settings/") && req.method === "POST") {
+      const b = await bodyOf(req); let msg = "";
+      try {
+        if (path === "/admin/settings/pick") { settings.set({ [b.part]: b.id || "" }); msg = `${TITLES[b.part] || "That part"} is now ${(settings.find(b.part, b.id) || { name: "Off" }).name}.`; }
+        else if (path === "/admin/settings/option") { const o = settings.saveOption(b.part, { id: b.id || "", name: b.name, text: b.text }); msg = `Saved ${o.name}, version ${o.rev}.`; }
+        else if (path === "/admin/settings/retire") { const o = settings.retire(b.part, b.id); msg = `${o.name} is off the list.`; }
+        else return send(res, 404, shell("Not found", "<p>Nothing at that address.</p>"));
+      } catch (e) { msg = String(e.message || e); }
+      return send(res, 200, settingsPage(msg));
+    }
     if (path === "/admin/bucket") { const c = await bucket.check(); res.writeHead(200, { "content-type": "application/json; charset=utf-8" }); return res.end(JSON.stringify(c, null, 2)); }
     // The kept records, whole, as one file. Signed in only, like everything here.
     if (path === "/admin/records.json" && req.method === "GET") { res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); return res.end(JSON.stringify({ records: records.all() })); }
@@ -129,9 +167,10 @@ ${all.map((n) => { const t = prompts.get(n); return `<tr><td><code>${esc(n)}.md<
     // The pitch test (a one-off; see page.js). Start it on a story, then read what every test has made.
     const pt = /^\/admin\/pitchtest\/([a-z0-9-]+)$/.exec(path);
     if (pt && req.method === "POST") {
-      const asked = new URL(req.url, "http://x").searchParams.get("arm"), arm = ["mix", "funnel", "funnel2", "funnelmid", "rate"].includes(asked) ? asked : "story", order = (new URL(req.url, "http://x").searchParams.get("order") || "").split(",").filter(Boolean);
-      const key = `pitchtest:${arm}:${new URL(req.url, "http://x").searchParams.get("of") || ""}:${pt[1]}`;
-      if (!working.has(key)) { working.set(key, "pitch test"); page.pitchTest(pt[1], arm, order, new URL(req.url, "http://x").searchParams.get("of") || "funnel").catch((e) => records.saveTest(`pitch-${arm}-error-${pt[1]}`, { id: pt[1], arm, error: String(e.message || e) })).finally(() => working.delete(key)); }
+      const asked = new URL(req.url, "http://x").searchParams.get("arm"), arm = ["mix", "funnel", "funnel2", "funnelmid", "funneltop", "rate", "set"].includes(asked) ? asked : "story", order = (new URL(req.url, "http://x").searchParams.get("order") || "").split(",").filter(Boolean);
+      const q = new URL(req.url, "http://x").searchParams;
+      const key = `pitchtest:${arm}:${q.get("of") || ""}:${q.get("audience") || ""}.${q.get("tone") || ""}:${pt[1]}`;
+      if (!working.has(key)) { working.set(key, "pitch test"); page.pitchTest(pt[1], arm, order, q.get("of") || "funnel", arm === "set" ? { on: q.get("on") || "funnelmid", picks: { audience: q.get("audience") || "", tone: q.get("tone") || "" } } : null).catch((e) => records.saveTest(`pitch-${arm}-error-${pt[1]}`, { id: pt[1], arm, error: String(e.message || e) })).finally(() => working.delete(key)); }
       res.writeHead(202, { "content-type": "application/json" }); return res.end(JSON.stringify({ started: pt[1] }));
     }
     if (path === "/admin/pitchtest.json" && req.method === "GET") { res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); return res.end(JSON.stringify({ running: [...working.keys()].filter((k) => k.startsWith("pitchtest:")), tests: records.tests("pitch-") })); }

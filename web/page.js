@@ -13,6 +13,7 @@
 // every role is handed the sheet (Lowell, Dec 10, 2026), so another kind of piece is another sheet and the same texts.
 // The cold reader is the one exception: it gets the script and nothing else.
 const FORMAT = require("./format.json");
+const { textFor, labelOf } = require("./settings.js");
 // How many of a player's most recent parts the casting director is shown.
 const RECENT = 6;
 
@@ -53,7 +54,7 @@ const material = (...pairs) => pairs.map(([t, v]) => block(t, v)).join("\n\n");
 const writerTexts = (w, step) => ["house", "writers", `writer_${w}`, step];
 const sheets = (players) => players.map((p) => `company/${p}`);
 
-function makePage({ cfg, prompts, model, records }) {
+function makePage({ cfg, prompts, model, records, settings = null }) {
   const maker = cfg.models.maker, judge = cfg.models.judge;
   const now = (job) => job.attempts[job.attempts.length - 1];
   const castOf = (a) => [...new Set((a.cast || []).map((c) => c.player))];
@@ -61,7 +62,9 @@ function makePage({ cfg, prompts, model, records }) {
   const latestScript = (a) => a.script_3 || a.script_2 || a.script;
   const sheetFor = (label) => block("The sheet of facts about this piece", Object.fromEntries((SHEET_LINES[label] || SHEET_LINES.everyone_else).map((k) => [k, FORMAT[k]])));
   // o.record: the story's record, sent as the part that is the same from call to call.
-  const ask = (job, label, { record, ...o }) => model.ask({ ...o, same: record ? block("The story record", record) : "", user: label === "cold_reader" ? o.user : [sheetFor(label), o.user].filter(Boolean).join("\n\n"), label: `${job.stage}:${label}`, job: job.id });
+  // A story carries its settings from the pitch on (see settings.js). A role is handed the parts meant for it, after
+  // its own text. With everything Off this adds nothing, and the call is exactly what it was.
+  const ask = (job, label, { record, ...o }) => model.ask({ ...o, system: o.system + textFor(job.settings, label), same: record ? block("The story record", record) : "", user: label === "cold_reader" ? o.user : [sheetFor(label), o.user].filter(Boolean).join("\n\n"), label: `${job.stage}:${label}`, job: job.id });
   // Several calls at one stage. An answer that came back is kept on the story at once, so if one call fails the step
   // can be taken again without paying for the others twice. With `lead`, the first runs alone so the rest can re-read
   // what it sent.
@@ -81,6 +84,7 @@ function makePage({ cfg, prompts, model, records }) {
     pitch: {
       needs: () => ["house", "writers", "step_pitch", ...WRITERS.map((w) => `writer_${w}`)],
       async run(job, record) {
+        if (!("settings" in job)) { job.settings = settings ? settings.stamp() : null; records.saveJob(job); }
         const got = await gather(job, WRITERS, (w) => ask(job, w, { model: maker, system: sys(writerTexts(w, "step_pitch")), record, user: "", schema: FORMS.pitch, maxTokens: 8000 }), { lead: true });
         job.pitches = got.flatMap((g, i) => (g.pitches || []).slice(0, PAGE.pitches).map((p, n) => ({ key: `${WRITERS[i]}.${n + 1}`, writer: WRITERS[i], title: p.title, pitch: p.pitch })));
         if (!job.pitches.length) throw new Error("No writer gave a pitch.");
@@ -258,15 +262,22 @@ function makePage({ cfg, prompts, model, records }) {
   // labs"). "funnel2" is the cheap set again on the texts as they now stand, kept apart so the set he rated is not
   // written over.
   const MID = { sonnet: "claude-sonnet-5-5", sol: "gpt-6.2-sol", flash: "gemini-3.5-flash" };
-  const SETS = { funnel: CHEAP, funnel2: CHEAP, funnelmid: MID };
-  async function funnelTest(id, job, given, arm = "funnel") {
-    const CHEAP = SETS[arm];
+  // And on the largest of each (Lowell, Dec 11: "rerun the pitch test with Opus level models").
+  const TOP = { opus: "claude-opus-5-5", astra: "gpt-6.2-astra", pro: "gemini-3.1-pro-preview" };
+  const SETS = { funnel: CHEAP, funnel2: CHEAP, funnelmid: MID, funneltop: TOP };
+  // "set": the same pitch stage under a set of settings (or none, for the base), on one of the model sets above, so
+  // a base and two or three sets can be put side by side on one story.
+  async function funnelTest(id, job, given, arm = "funnel", set = null) {
+    const CHEAP = SETS[set ? set.on : arm];
+    if (!CHEAP) throw new Error("No such set of models.");
+    const stamp = set && settings ? settings.stamp(set.picks) : null;
+    const tag = set ? `set-${(set.picks.audience || "off")}.${(set.picks.tone || "off")}` : arm;
     const pairs = WRITERS.flatMap((w) => Object.entries(CHEAP).map(([short, m]) => ({ w, short, m })));
-    const got = await Promise.allSettled(pairs.map(({ w, short, m }) => model.ask({ model: m, system: sys(writerTexts(w, "step_pitch")), same: block("The story record", given), user: sheetFor(w), schema: FORMS.pitch, maxTokens: 8000, label: `pitchtest-${arm}:${w}:${short}`, job: `test-${id}` })));
-    const out = { id, arm, models: CHEAP, headline: job.headline, at: new Date().toISOString(), given: Object.keys(given), given_chars: JSON.stringify(given).length,
+    const got = await Promise.allSettled(pairs.map(({ w, short, m }) => model.ask({ model: m, system: sys(writerTexts(w, "step_pitch")) + textFor(stamp, w), same: block("The story record", given), user: sheetFor(w), schema: FORMS.pitch, maxTokens: 16000, timeoutMs: 400000, label: `pitchtest-${tag}:${w}:${short}`, job: `test-${id}` })));
+    const out = { id, arm: tag, settings: set ? labelOf(stamp) : undefined, models: CHEAP, headline: job.headline, at: new Date().toISOString(), given: Object.keys(given), given_chars: JSON.stringify(given).length,
       pitches: got.flatMap((g, i) => (g.status === "fulfilled" ? (g.value.pitches || []).slice(0, PAGE.pitches).map((x, n) => ({ key: `${pairs[i].w}.${pairs[i].short}.${n + 1}`, writer: pairs[i].w, model: pairs[i].m, title: x.title, pitch: x.pitch })) : [])),
       failed: got.map((g, i) => (g.status === "rejected" ? { writer: pairs[i].w, model: pairs[i].m, why: String(g.reason.message || g.reason).slice(0, 400) } : null)).filter(Boolean) };
-    records.saveTest(`pitch-${arm}-${id}`, out);
+    records.saveTest(`pitch-${tag}-${id}`, out);
     return out;
   }
   // "rate": the head writer reacts to a funnel's pitches as he did (Dec 11): the same order, no writer or model
@@ -274,7 +285,7 @@ function makePage({ cfg, prompts, model, records }) {
   // question in the user message is the session's own wording for this test and is not one of his texts.
   const plain = (t) => String(t).replace(/\s+/g, " ").replace(/\s*\u2014\s*/g, ", ").replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'").replace(/\u2013/g, " to ").trim();
   async function rateTest(id, job, record, order, of = "funnel") {
-    if (!SETS[of]) throw new Error("No such set.");
+    if (!/^[a-z0-9.-]+$/.test(of)) throw new Error("No such set.");
     const funnel = records.tests(`pitch-${of}-${id}`).find((t) => t.id === id && t.arm === of);
     if (!funnel) throw new Error("No funnel has been run on this story.");
     const by = new Map(funnel.pitches.map((x) => [x.key, x]));
@@ -287,10 +298,11 @@ function makePage({ cfg, prompts, model, records }) {
     records.saveTest(of === "funnel" ? `pitch-rate-${id}` : `pitch-rate-${of}-${id}`, out);
     return out;
   }
-  async function pitchTest(id, arm = "story", order = [], of = "funnel") {
+  async function pitchTest(id, arm = "story", order = [], of = "funnel", set = null) {
     const job = records.getJob(id), record = job && records.getRecord(job.run, job.story);
     if (!record) throw new Error("No such story, or its record is not on the disk.");
     const given = Object.fromEntries(["post", "reported", "talk", "theme"].filter((k) => record[k]).map((k) => [k, record[k]]));
+    if (arm === "set") return funnelTest(id, job, given, arm, set);
     if (SETS[arm]) return funnelTest(id, job, given, arm);
     if (arm === "rate") return rateTest(id, job, record, order, of);
     const modelFor = (w) => (arm === "mix" ? MIX[w] : maker);
