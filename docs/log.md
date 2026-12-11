@@ -356,3 +356,18 @@ The head writer on the same 16: a laugh 2, a smile 10, a flicker 4, nothing 0, a
 Not tested: a set with more pitches an arm; Audience and Tone apart; whether a script made from one of his smiles does better with him than its pitch did.
 
 Lowell at 2:47 pm: "Delete \"Passing Through\" from the audience options". Done: taken out of `prompts/drafts/settings_options.md` and out of his doc, whose opening lines now speak of 21 texts. It was never in the library. The stand-in option in the settings test, which had borrowed the name, was renamed.
+
+## Dec 11, 2026, 2:50 pm: the pitch on Sol, and three scripts from his smiles
+
+Lowell: "1. I think we have a decent set up to keep testing. Leave Sol as the pitch. 2. Yes. Let's do scripts for the USPS pitches that got smiles".
+
+Built: the pitch stage of the page now runs on GPT 6.2 Sol (`models.pitch` in `web/config.js`, `MODEL_PITCH` to change it); the other stages are as they were, Opus for the makers and Fable for the judges. A picked pitch from a test set can be opened as a story of its own at the treatment (`develop` in `web/page.js`, `/admin/develop/<story>`), marked as a test, carrying the settings its pitch was written under. 15 tests pass. Not run: a real pitch stage on Sol with the whole record.
+
+Run: his three smiles on the USPS story, each opened that way and taken through the page's own stages to a script: treatment, casting, notes on the treatment (three writers and the director), treatment revised, script. Just for the Photo (base, everything Off), The Tip Screen and Twenty Dollars of Scarf (both Gen X and Weird).
+- Cost: $0.90, $0.66 and $0.60, $2.16 in all, 8 calls each. $19.45 spent of $20, so 55 cents is left and nothing further can be run under the cap.
+- The treatment cost 18 cents a piece because each sent the whole record to be kept and, started together, none could re-read another's. From the revision on the three were run one after another, and the second and third re-read the record for a fraction.
+- Casting: the plain one is the mail carrier in all three; the booster is the chair in one and the homeowner in another; the literalist is the knitter. Every part was cast to lane.
+- Running times the writers gave: 28, 28 and 27 seconds.
+- Seen in the scripts: two set the camera ("profile two-shot", "over the carrier's shoulder"), which is the director's; the speech uses dashes for cut-off lines.
+
+Stopped at the script on purpose: the read, the script's revision and the head writer's ruling were not run. Three more stories now show in Admin, at The read; they are tests, and the story's own first piece (the one with a child in it) is untouched. The scripts were put to him in chat. Not seen: his reaction to them.

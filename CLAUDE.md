@@ -10,7 +10,7 @@ It is a test: can a chain of specialized stages, like News Shirt's, make a good 
 
 ## What is built
 
-The framework [Dec 10]. It can read News Shirt, keep state, count spending against a cap, and take a story through the page one stage at a time. All 33 of the page's texts are in place as first drafts [Dec 10], so the page can run. The screen is not built, so no short can be made. In production it has read News Shirt once [Dec 10]: 146 listed, 146 read, none failed, 136 stories opened. Five stories have been taken through the whole page [Dec 10 and 11], and the head writer ruled to shoot all five, one of them after one more pass. $17.29 spent of the $20 cap [Dec 11, 2:25 pm]; $2.28 to $2.93 a story. The other 131 wait at Pitch. No bucket has been touched.
+The framework [Dec 10]. It can read News Shirt, keep state, count spending against a cap, and take a story through the page one stage at a time. All 33 of the page's texts are in place as first drafts [Dec 10], so the page can run. The screen is not built, so no short can be made. In production it has read News Shirt once [Dec 10]: 146 listed, 146 read, none failed, 136 stories opened. Five stories have been taken through the whole page [Dec 10 and 11], and the head writer ruled to shoot all five, one of them after one more pass. $19.45 spent of the $20 cap [Dec 11, 3:05 pm], so nothing more can be run until he raises it; $2.28 to $2.93 a story. The other 131 wait at Pitch. No bucket has been touched.
 
 | Part | What it does | File |
 |---|---|---|
@@ -88,6 +88,8 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 ## A one-off to remove
 
+- `develop` in `web/page.js` and `/admin/develop/<story>` in `web/admin.js` [Dec 11]: opens a pitch from a test set as a story at the treatment. With it, the three test stories on the USPS record.
+
 - The pitch test [Dec 11]: `pitchTest` in `web/page.js`, its two routes in `web/admin.js` (`/admin/pitchtest/<story>`, `/admin/pitchtest.json`), `saveTest` and `tests` in `web/records.js`, and its test. It runs the pitch stage alone with the writers given only what was reported and said; a second arm (`?arm=mix`) puts each writer on a different model; a fourth (`?arm=rate`) has the head writer react to a funnel's pitches blind, without the record; a third (`?arm=funnel`) has every writer pitch on the cheapest quick model of three makers (`CHEAP` in `web/page.js`); `funnelmid` does the same on the middle model of each (`MID`) and `funneltop` on the largest (`TOP`); `set` runs the pitch stage under chosen settings on any of those; and `funnel2` is the cheap set again on the texts as they now stand; the rating can be pointed at any of them with `&of=`. Remove once he has ruled on what the writers are given.
 
 ## Open, his to rule on
@@ -114,6 +116,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 - The top tier [Dec 11]: Opus 5.5, GPT 6.2 Astra and Gemini 3.1 Pro preview on the Giuliani story, 25 pitches for $0.47. His blind ratings: a smile 2, a flicker 11, nothing 12, so no better than the middle tier (3, 12, 9) at more than twice the cost; the three models about alike. Across 74 pitches on this story: no laugh, 6 smiles. The head writer agreed with him on 8 of 25 here (17 of 25 on the cheap set, 13 of 24 on the middle): it gave 11 smiles and a laugh, most to Opus and Astra, none to Gemini Pro, and rated both of his smiles lower. It rewards a well-observed pitch; he is rating funny. It cannot stand in for him on the stronger models' work as it is. He wants to switch the story next.
 - The 21 settings option texts (his News Shirt options reworded; the session's own Passing Through was deleted on his word, Dec 11) are drafts in `prompts/drafts/settings_options.md` and in his doc "Shirt to Short: settings option texts" (https://claude.ai/artifact/1i9CtqpKn5cdsadtKfbQ3S). Two are in the library, put there as drafted for a test on his word [Dec 11]: Gen X (Audience) and Weird (Tone). Both parts are Off for stories.
 - A base beside a set [Dec 11]: the USPS story on GPT 6.2 Sol alone, everything Off against Gen X and Weird, 8 pitches each for 8 cents. His blind ratings: base a smile 1, a flicker 4, nothing 3; set a smile 2, a flicker 4, nothing 2. One pitch apart in eight, too few to call. The head writer gave the same answer on 4 of 16 and was higher on the rest (2 laughs, 10 smiles, no nothing), though its order follows his. Across 90 pitches on two stories he has given no laugh and 9 smiles.
+- Three scripts from his smiles [Dec 11]: Just for the Photo, The Tip Screen and Twenty Dollars of Scarf (USPS), each opened as a test story at the treatment and taken to a script by the page's own stages, $2.16 in all. They sit at The read in Admin beside the real stories (`test: true`). The read, the revision and the ruling were not run. His reaction to the scripts is not in.
 - The shape taken out of the house text is still asked for elsewhere: the writers' limit on who speaks to the camera, the insister's and the witness's methods, `step_pitch` ("what one of them is wrong about or stuck with") and the Wrong line of `step_treatment`.
 - Where voices come from (needs tests).
 
@@ -122,6 +125,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 - Texts cut on his word [Dec 11]: the house paragraph that fixed one shape (one who is wrong, one who has to live with it); the list of shapes in the writers' text; the list of formats in the format thief's; the "what they can carry" line on all eight player sheets; the list of kinds of picture in the cinematographer draft; two coined phrases (the insister's, the witness's). The director's text keeps its own version.
 - Held by him [Dec 11]: trimming what the writers are given. Not built.
 - A settings layer, built as News Shirt built its brief, with Audience and Tone; Off matters and adds nothing [Dec 11]. Who is handed what, a story carrying its settings were the session's recommendations, taken on his word. The audience the session added for the general feed viewer, Passing Through, he had deleted the same day.
+- The pitch stage runs on GPT 6.2 Sol [Dec 11: "Leave Sol as the pitch"]; `MODEL_PITCH` changes it. Makers elsewhere are Opus, judges Fable.
 - The head writer picks without the record [Dec 11]: at the pick it is handed the story's headline and summary and the pitches. The record comes back at the ruling. Built; not yet run on a story.
 - The pitch step no longer asks what is true in the pitch [Dec 11].
 
