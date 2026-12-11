@@ -10,7 +10,7 @@ It is a test: can a chain of specialized stages, like News Shirt's, make a good 
 
 ## What is built
 
-The framework [Dec 10]. It can read News Shirt, keep state, count spending against a cap, and take a story through the page one stage at a time. All 33 of the page's texts are in place as first drafts [Dec 10], so the page can run. The screen is not built, so no short can be made. In production it has read News Shirt once [Dec 10]: 146 listed, 146 read, none failed, 136 stories opened. One story has been taken through the whole page [Dec 10]: "What medicine costs at the pharmacy counter", ruled to shoot on its first pitch, 28 calls, $3.10, of which $0.57 went on two calls that were cut off for lack of room (since fixed). The other 135 wait at Pitch. No bucket has been touched.
+The framework [Dec 10]. It can read News Shirt, keep state, count spending against a cap, and take a story through the page one stage at a time. All 33 of the page's texts are in place as first drafts [Dec 10], so the page can run. The screen is not built, so no short can be made. In production it has read News Shirt once [Dec 10]: 146 listed, 146 read, none failed, 136 stories opened. Five stories have been taken through the whole page [Dec 10 and 11], and the head writer ruled to shoot all five, one of them after one more pass. $13.44 spent of the $20 cap; $2.28 to $2.93 a story. The other 131 wait at Pitch. No bucket has been touched.
 
 | Part | What it does | File |
 |---|---|---|
@@ -97,7 +97,10 @@ The agreed flow, roles, company and the director's approach, and every role inte
 - The age, gender and look of each of the eight players.
 - The four cinematographer formations (advertising, documentary, studio drama, live and broadcast) are a first proposal.
 - The length on the sheet of facts (15 to 30 seconds) is a placeholder.
-- From the first run: a story's whole record (about 57,000 characters) goes to most calls and is most of the cost; the writers echo phrases from their own texts; two writers gave near-identical pitches under the same titles; the casting note went stale when the treatment was revised after it. None acted on.
+- From five runs [Dec 11]. The head writer has never killed a piece: five of five shot. Its reaction at the pick was "a laugh" four times of four and at the ruling "a smile" five times of five. Writers gave the same piece under the same or near-same title in four of five stories. First picks by writer: connector 2, witness 2, format thief 1, insister 0. Writers still place the camera in scripts, though only the director is now given the frame.
+- Re-reading the record saved far less than the session estimated: the service keeps it only for calls whose answer form is also the same, so each stage with its own form pays to send it again. The judging model is 60% of the cost in a quarter of the calls.
+- One piece (the postal one) was cast with a child of six from outside the company, and lost its cast in the code when the casting director said nobody fit that one part (the code is fixed; that piece was not run again). Whether a child may be in a piece is not ruled.
+- One piece names a real person (Giuliani) on a screen in the scene beside invented belongings and an invented price, with no player as him. The head writer held the stance and flagged that the record supports a past filing, not an open one.
 - Where voices come from (needs tests).
 
 ## Decided

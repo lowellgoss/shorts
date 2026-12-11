@@ -187,3 +187,17 @@ Built. The record goes first in each call that gets it, marked so the service ke
 Checked: the price file against the service's pricing page today; it matches (re-reads at $0.20 a million for both models used). 12 tests pass, two new: the record is the same part in all ten calls that get it and is in no other; only the director sees the frame; the reactions are kept; a failed call is asked again alone.
 
 Not known: how much the re-read saves in practice. If the service only re-reads when the form of the answer is also the same, most stages will not benefit. The ledger will show it.
+
+**Four more stories through the page (Dec 11, about 10:50 to 11:00 am his time).** Chosen by the session to cover what had not been seen, on his yes: "Trump gives Rudy Giuliani the Presidential Medal of Freedom" (news, real public figures), "USPS bars mail carriers from taking cash holiday gifts" (news, an institution), "Supporting a team that keeps losing" (a theme, the wearer takes the hit), "AAA forecasts 81.5 million Thanksgiving travelers, a slight dip" (news, picked as thin and likely to be killed). Run together from the browser pane, each stage on its own request.
+
+Measured. All four ruled to shoot; none killed. The AAA piece got one more pass first: the head writer said the page claimed 28 seconds and was not, and the revision cut it. Calls and cost: Giuliani 23, $2.79; AAA 27, $2.93; the team 23, $2.28; USPS 21, $2.34. Total spent now $13.44 of $20. About ten minutes of clock for the four.
+
+The re-read, from the ledger: at the pitch the first call wrote about 29,000 tokens and the other three re-read them (3 to 5 cents each against 18). The treatment, the script, the pick and the ruling each wrote the record again; only the two revisions re-read. So the service keeps the record per answer form, and a story's cost fell by roughly a tenth, not the half the session had estimated. By model today: the judge, 25 calls, $6.23; the makers, 69 calls, $4.11. The head writer's two calls are about 90 cents a story.
+
+The reaction scale, first use. At the pick, the head writer's first choice was "a laugh" in four of four. At the ruling it was "a smile" in five of five rulings. "Seen it before" was used twice, "winced" and "lost" never.
+
+Pitches: 11, 12, 11, 10. Same or near-same titles from different writers in three of the four (The Calligrapher twice and Embargoed twice; Talk to a Human three times, Beat the Rush twice; Carrier twice). First picks: witness, connector, witness, format thief.
+
+Seen. The postal piece was cast with a child from outside the company; the casting director set "nobody fits" for that one part and the code dropped the whole cast, so no player gave a note and nothing went in the history. Fixed in the code; the piece was not run again. The Giuliani piece puts no player in as him or as Trump: it is a bankruptcy office where a clerk lists his belongings and prices the medal at $85 on a screen that shows his name and the $148 million; the belongings and the price are invented, and the head writer flagged that the record supports a filing in the past, not a schedule open today. The AAA piece gives two invented advisors a sentence the record says two of its officials really gave the press. Scripts still name shots ("tall two-shot", "the frame splits").
+
+Not seen: a kill. A piece with a player as a real person.

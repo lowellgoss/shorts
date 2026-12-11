@@ -124,7 +124,9 @@ function makePage({ cfg, prompts, model, records }) {
         const a = now(job);
         const company = Object.fromEntries(COMPANY.map((p) => [p, prompts.get(`company/${p}`)]));
         const g = await ask(job, "casting_director", { model: judge, system: sys(["house", "casting_director", "step_casting"]), user: material(["The treatment", a.treatment], ["Who the record says takes the hit", { reading: record.reading || null, takes: record.takes || null }], ["The company", company], ["What each player has played lately", records.recentParts(RECENT)]), schema: FORMS.casting, maxTokens: 8000 });
-        a.cast = g.nobody_fits ? [] : (g.cast || []);
+        // nobody_fits can be about one part of several (the first time it came up, Dec 11, it was a child among three
+        // parts), so the parts that were cast are kept.
+        a.cast = g.cast || [];
         a.nobody_fits = !!g.nobody_fits; a.casting_why = g.why; a.hit = g.hit;
         job.stage = "treatment_notes";
       },
