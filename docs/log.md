@@ -285,3 +285,19 @@ Measured on the Giuliani story, story only, the texts as cut that day: the middl
 The 24 middle-tier pitches were put to him blind in chat (order saved in the workspace, not in the repo). The head writer's column is held back until he has rated. Not seen: his ratings.
 
 Read, not changed, in News Shirt (`web/brief.js`, `prompts/news_brief_options.md`, `web/compare.js`, its log): how its settings work. A library of named options for each part, each a text of his, seeded from one file and then his to add, edit and retire in Admin, every edit a new version. One option chosen for each part, or Off. Off adds nothing: every message is exactly what it is with no brief, and a test holds that. A chosen text is added under a heading after the shared text its stages already read, and no stage's own prompt is changed. Each post records the names, versions and words it was made under. A compare runs a base and one to three sets on the same stories through to finished output, and his marks are counted for each set.
+
+## Dec 11, 2026, 1:56 pm: his blind ratings of the middle tier
+
+His ratings of the 24 (Sonnet 5.5, GPT 6.2 Sol, Gemini 3.5 Flash; blind, shuffled, punctuation evened out): a smile 3, a flicker 12, nothing 9, no laugh. On the cheap set he had given a smile 1, a flicker 5, nothing 19 of 25.
+- A smile: Doesn't Mind Who Gets the Credit (connector, Sonnet; "seen it before"), Just the Recipient (insister, Sol; "surprised"), The Asset Tag (witness, Flash).
+- By model: Sonnet 1 smile, 3 flickers, 4 nothing. Sol 1 smile, 5 flickers, 2 nothing. Flash 1 smile, 4 flickers, 3 nothing.
+- By writer: connector 1 smile, 4 flickers, 1 nothing. Witness 1 smile, 3 flickers, 2 nothing. Insister 1 smile, 2 flickers, 3 nothing. Format thief 3 flickers, 3 nothing.
+- He marked "saw something true" on four (Count It Twice, Tighten It Up, Original Paperwork, The Binder), all flickers, and "winced" on The Inventory.
+
+Beside the head writer (a laugh 1, a smile 6, a flicker 12, nothing 5): the same answer on 13 of 24, down from 17 of 25 on the cheap set. The head writer was higher on eight and lower on three. Its one laugh, The Citation (insister, Sonnet), he gave nothing. It smiled at Prize Patrol and Item 41 (both Sonnet), which he gave nothing. On Sonnet's eight pitches every disagreement is the head writer higher (four of eight); on Flash's eight it was lower on three and higher on one. So the judge, which is of Sonnet's family, read Sonnet's pitches warmer than he did. Eight pitches a model; not enough to call it a preference for its own family over a preference for long, finished pitches.
+
+What the control says: the head writer read the cheap models about the same before the day's text cuts (a smile 3, a flicker 7, nothing 15) and after (3, 8, 16). So on its reading the cuts did not lift the cheap models, and the lift he gave the middle tier is more likely the tier than the texts. He did not rate the control himself.
+
+A line the session wrote earlier that these ratings do not support: that the bystander piece was dead for him. The witness's six here drew a smile and three flickers.
+
+He now has rated 49 pitches on one story. That is a set a judge can be scored against.
