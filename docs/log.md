@@ -313,3 +313,5 @@ Measured: 15 tests pass. The new one holds that with nothing in the library, and
 Drafted, not in use: 22 option texts in `prompts/drafts/settings_options.md` and in a doc of his, "Shirt to Short: settings option texts" (https://claude.ai/artifact/1i9CtqpKn5cdsadtKfbQ3S). Eleven Audience and ten Tone texts are his News Shirt options reworded from a shirt to a piece; one Audience text is new, Passing Through, for the viewer the feed hands the piece to. Three rewordings go past a swap of words and are flagged in the doc (Gen Alpha, Sarcastic, Self-deprecating). The file moves up only on his OK.
 
 Run, the top tier (`funneltop`): the four writers on Claude Opus 5.5, GPT 6.2 Astra ($8 in, $40 out) and Gemini 3.1 Pro preview ($2 in, $12 out), the Giuliani story, story only, the cut texts. 25 pitches, no call failed, $0.47 (Opus $0.20, Astra $0.14, Gemini $0.13). Put to him blind in chat; the head writer's rating of them was started and is held back until his is in.
+
+The head writer rated the 25 top-tier pitches blind; with the run that came to $0.76. $16.96 spent of $20.
