@@ -354,3 +354,5 @@ Read: the set is ahead of the base by one pitch in eight, which is not enough to
 The head writer on the same 16: a laugh 2, a smile 10, a flicker 4, nothing 0, and the same counts for the base as for the set (1, 5, 2 each). The same answer as his on 4 of 16; higher on the other 12, never lower. Its order follows his more than its level does: all three of his smiles are among its smiles, and three of its four flickers are among his five nothings. Its two laughs (Same Porch, Same Five; The Porch Appraisal) he gave a flicker.
 
 Not tested: a set with more pitches an arm; Audience and Tone apart; whether a script made from one of his smiles does better with him than its pitch did.
+
+Lowell at 2:47 pm: "Delete \"Passing Through\" from the audience options". Done: taken out of `prompts/drafts/settings_options.md` and out of his doc, whose opening lines now speak of 21 texts. It was never in the library. The stand-in option in the settings test, which had borrowed the name, was renamed.

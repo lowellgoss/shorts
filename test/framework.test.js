@@ -326,12 +326,12 @@ test("settings: Off adds nothing, a chosen option reaches only the roles it is m
   const strip = (calls) => calls.map((c) => ({ system: c.system, same: c.same, user: c.user }));
   // With nothing in the library, and with options there but Off, every call is the same, word for word.
   const bare = await run();
-  const off = await run((a) => { a.settings.saveOption("audience", { name: "Passing through", text: "AUDIENCE WORDS" }); a.settings.saveOption("tone", { name: "Dry", text: "TONE WORDS" }); });
+  const off = await run((a) => { a.settings.saveOption("audience", { name: "Night shift", text: "AUDIENCE WORDS" }); a.settings.saveOption("tone", { name: "Dry", text: "TONE WORDS" }); });
   assert.deepStrictEqual(strip(off.calls), strip(bare.calls));
   assert.strictEqual(off.job.settings, null);
   assert.deepStrictEqual(off.a.status().settings, { audience: { pick: "Off", version: 0, options: 1 }, tone: { pick: "Off", version: 0, options: 1 } });
   // Chosen: writers, the head writer and the director read both; the cold reader reads who it is; casting and the troupe read neither.
-  const on = await run((a) => { const au = a.settings.saveOption("audience", { name: "Passing through", text: "AUDIENCE WORDS" }), to = a.settings.saveOption("tone", { name: "Dry", text: "TONE WORDS" }); a.settings.set({ audience: au.id, tone: to.id }); });
+  const on = await run((a) => { const au = a.settings.saveOption("audience", { name: "Night shift", text: "AUDIENCE WORDS" }), to = a.settings.saveOption("tone", { name: "Dry", text: "TONE WORDS" }); a.settings.set({ audience: au.id, tone: to.id }); });
   assert.strictEqual(on.calls.length, bare.calls.length);
   const has = (c, w) => c.system.includes(w);
   const kind = (c) => (c.system.includes("cold_reader") ? "cold" : c.system.includes("casting_director") || c.system.includes("troupe") ? "none" : "both");

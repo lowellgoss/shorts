@@ -1,14 +1,10 @@
 # settings_options
 
-The starting options for the settings: Audience and Tone. Drafts, Dec 11, 2026. Eleven Audience texts and ten Tone texts are his News Shirt options (`prompts/news_brief_options.md` there, his picks and edits of Dec 10) reworded from a shirt to a piece, changing as little as the change of object needs. One Audience text is new: Passing Through, for the viewer the feed hands the piece to. His to edit in the doc "Shirt to Short: settings option texts". Not read by any code while it sits in drafts: it moves up to `prompts/` only on his OK, and from then the library in Admin starts from it. No lists and no examples in an option text (his ruling in News Shirt, Dec 10). Everything above the line of dashes is a note for people.
+The starting options for the settings: Audience and Tone. Drafts, Dec 11, 2026. All 21, eleven Audience texts and ten Tone texts, are his News Shirt options (`prompts/news_brief_options.md` there, his picks and edits of Dec 10) reworded from a shirt to a piece, changing as little as the change of object needs. A twelfth Audience text the session wrote, Passing Through, was taken out on his word the same day. His to edit in the doc "Shirt to Short: settings option texts". Not read by any code while it sits in drafts: it moves up to `prompts/` only on his OK, and from then the library in Admin starts from it. No lists and no examples in an option text (his ruling in News Shirt, Dec 10). Everything above the line of dashes is a note for people.
 
 ---
 
 ## Audience
-
-### Passing Through
-
-The piece is for whoever the feed hands it to. They did not choose it and owe it nothing, and they will give it a moment before deciding whether to stay. They know the day's news the way most people do, as a headline half seen and a name they recognize, without the particulars. They have no patience for being caught up or lectured, and they do not mind being surprised. Whatever the piece needs them to know, it has to show them. It should work on someone who walked in late.
 
 ### Gen X
 
