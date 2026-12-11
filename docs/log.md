@@ -371,3 +371,9 @@ Run: his three smiles on the USPS story, each opened that way and taken through 
 - Seen in the scripts: two set the camera ("profile two-shot", "over the carrier's shoulder"), which is the director's; the speech uses dashes for cut-off lines.
 
 Stopped at the script on purpose: the read, the script's revision and the head writer's ruling were not run. Three more stories now show in Admin, at The read; they are tests, and the story's own first piece (the one with a child in it) is untouched. The scripts were put to him in chat. Not seen: his reaction to them.
+
+## Dec 11, 2026, 6:34 pm: his reaction to the three scripts
+
+Lowell, on the three USPS scripts: "I think the second and third are funny, cute, a little heartwarming. I like both." The second is The Tip Screen and the third is Twenty Dollars of Scarf. He said nothing of the first, Just for the Photo.
+
+These are the first two pieces from this line he has said he likes. Both came from pitches he gave a smile, both were pitched on GPT 6.2 Sol under Gen X and Weird, and both are two people on a porch: the plain one as the carrier, with the booster in one and the literalist in the other. The one he did not name was the baseline with everything Off, with six players and a second place (the closet). Three scripts; not enough to say which of those differences mattered. He gave no rating on the scale. Nothing was run; $19.45 spent of $20.
