@@ -129,9 +129,9 @@ ${all.map((n) => { const t = prompts.get(n); return `<tr><td><code>${esc(n)}.md<
     // The pitch test (a one-off; see page.js). Start it on a story, then read what every test has made.
     const pt = /^\/admin\/pitchtest\/([a-z0-9-]+)$/.exec(path);
     if (pt && req.method === "POST") {
-      const asked = new URL(req.url, "http://x").searchParams.get("arm"), arm = ["mix", "funnel", "rate"].includes(asked) ? asked : "story", order = (new URL(req.url, "http://x").searchParams.get("order") || "").split(",").filter(Boolean);
-      const key = `pitchtest:${arm}:${pt[1]}`;
-      if (!working.has(key)) { working.set(key, "pitch test"); page.pitchTest(pt[1], arm, order).catch((e) => records.saveTest(`pitch-${arm}-error-${pt[1]}`, { id: pt[1], arm, error: String(e.message || e) })).finally(() => working.delete(key)); }
+      const asked = new URL(req.url, "http://x").searchParams.get("arm"), arm = ["mix", "funnel", "funnel2", "funnelmid", "rate"].includes(asked) ? asked : "story", order = (new URL(req.url, "http://x").searchParams.get("order") || "").split(",").filter(Boolean);
+      const key = `pitchtest:${arm}:${new URL(req.url, "http://x").searchParams.get("of") || ""}:${pt[1]}`;
+      if (!working.has(key)) { working.set(key, "pitch test"); page.pitchTest(pt[1], arm, order, new URL(req.url, "http://x").searchParams.get("of") || "funnel").catch((e) => records.saveTest(`pitch-${arm}-error-${pt[1]}`, { id: pt[1], arm, error: String(e.message || e) })).finally(() => working.delete(key)); }
       res.writeHead(202, { "content-type": "application/json" }); return res.end(JSON.stringify({ started: pt[1] }));
     }
     if (path === "/admin/pitchtest.json" && req.method === "GET") { res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); return res.end(JSON.stringify({ running: [...working.keys()].filter((k) => k.startsWith("pitchtest:")), tests: records.tests("pitch-") })); }

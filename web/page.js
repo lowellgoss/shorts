@@ -254,21 +254,28 @@ function makePage({ cfg, prompts, model, records }) {
   // "use only the cheap fast models from the three providers to generate a larger top of funnel"). A call that
   // fails is written down and the rest stand.
   const CHEAP = { haiku: "claude-haiku-5-5", nano: "gpt-5.4-nano", flashlite: "gemini-3.1-flash-lite" };
-  async function funnelTest(id, job, given) {
+  // The same on the middle model of each maker (Lowell, Dec 11: "a test with Sonnet level models from all three
+  // labs"). "funnel2" is the cheap set again on the texts as they now stand, kept apart so the set he rated is not
+  // written over.
+  const MID = { sonnet: "claude-sonnet-5-5", sol: "gpt-6.2-sol", flash: "gemini-3.5-flash" };
+  const SETS = { funnel: CHEAP, funnel2: CHEAP, funnelmid: MID };
+  async function funnelTest(id, job, given, arm = "funnel") {
+    const CHEAP = SETS[arm];
     const pairs = WRITERS.flatMap((w) => Object.entries(CHEAP).map(([short, m]) => ({ w, short, m })));
-    const got = await Promise.allSettled(pairs.map(({ w, short, m }) => model.ask({ model: m, system: sys(writerTexts(w, "step_pitch")), same: block("The story record", given), user: sheetFor(w), schema: FORMS.pitch, maxTokens: 8000, label: `pitchtest-funnel:${w}:${short}`, job: `test-${id}` })));
-    const out = { id, arm: "funnel", models: CHEAP, headline: job.headline, at: new Date().toISOString(), given: Object.keys(given), given_chars: JSON.stringify(given).length,
+    const got = await Promise.allSettled(pairs.map(({ w, short, m }) => model.ask({ model: m, system: sys(writerTexts(w, "step_pitch")), same: block("The story record", given), user: sheetFor(w), schema: FORMS.pitch, maxTokens: 8000, label: `pitchtest-${arm}:${w}:${short}`, job: `test-${id}` })));
+    const out = { id, arm, models: CHEAP, headline: job.headline, at: new Date().toISOString(), given: Object.keys(given), given_chars: JSON.stringify(given).length,
       pitches: got.flatMap((g, i) => (g.status === "fulfilled" ? (g.value.pitches || []).slice(0, PAGE.pitches).map((x, n) => ({ key: `${pairs[i].w}.${pairs[i].short}.${n + 1}`, writer: pairs[i].w, model: pairs[i].m, title: x.title, pitch: x.pitch })) : [])),
       failed: got.map((g, i) => (g.status === "rejected" ? { writer: pairs[i].w, model: pairs[i].m, why: String(g.reason.message || g.reason).slice(0, 400) } : null)).filter(Boolean) };
-    records.saveTest(`pitch-funnel-${id}`, out);
+    records.saveTest(`pitch-${arm}-${id}`, out);
     return out;
   }
   // "rate": the head writer reacts to a funnel's pitches as he did (Dec 11): the same order, no writer or model
   // shown, the same evened-out punctuation, and only the headline and summary of the story, not the record. The
   // question in the user message is the session's own wording for this test and is not one of his texts.
   const plain = (t) => String(t).replace(/\s+/g, " ").replace(/\s*\u2014\s*/g, ", ").replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'").replace(/\u2013/g, " to ").trim();
-  async function rateTest(id, job, record, order) {
-    const funnel = records.tests(`pitch-funnel-${id}`).find((t) => t.id === id && t.arm === "funnel");
+  async function rateTest(id, job, record, order, of = "funnel") {
+    if (!SETS[of]) throw new Error("No such set.");
+    const funnel = records.tests(`pitch-${of}-${id}`).find((t) => t.id === id && t.arm === of);
     if (!funnel) throw new Error("No funnel has been run on this story.");
     const by = new Map(funnel.pitches.map((x) => [x.key, x]));
     const keys = order.length ? order : funnel.pitches.map((x) => x.key);
@@ -276,16 +283,16 @@ function makePage({ cfg, prompts, model, records }) {
     const shown = keys.map((k, i) => ({ number: i + 1, title: plain(by.get(k).title), pitch: plain(by.get(k).pitch) }));
     const g = await model.ask({ model: judge, system: sys(["house", "head_writer"]), user: [block("The story", record.post || job.headline), block("The pitches", shown), "Read each pitch once, as the audience. Give your reaction to every one, by its number."].join("\n\n"),
       schema: obj({ ratings: arr(obj({ number: { type: "integer" }, reaction: REACTION, why: str })) }), maxTokens: 12000, label: "pitchtest-rate:head_writer", job: `test-${id}` });
-    const out = { id, arm: "rate", model: judge, headline: job.headline, at: new Date().toISOString(), ratings: (g.ratings || []).map((r) => ({ ...r, key: keys[r.number - 1], title: (shown[r.number - 1] || {}).title })) };
-    records.saveTest(`pitch-rate-${id}`, out);
+    const out = { id, arm: "rate", of, model: judge, headline: job.headline, at: new Date().toISOString(), ratings: (g.ratings || []).map((r) => ({ ...r, key: keys[r.number - 1], title: (shown[r.number - 1] || {}).title })) };
+    records.saveTest(of === "funnel" ? `pitch-rate-${id}` : `pitch-rate-${of}-${id}`, out);
     return out;
   }
-  async function pitchTest(id, arm = "story", order = []) {
+  async function pitchTest(id, arm = "story", order = [], of = "funnel") {
     const job = records.getJob(id), record = job && records.getRecord(job.run, job.story);
     if (!record) throw new Error("No such story, or its record is not on the disk.");
     const given = Object.fromEntries(["post", "reported", "talk", "theme"].filter((k) => record[k]).map((k) => [k, record[k]]));
-    if (arm === "funnel") return funnelTest(id, job, given);
-    if (arm === "rate") return rateTest(id, job, record, order);
+    if (SETS[arm]) return funnelTest(id, job, given, arm);
+    if (arm === "rate") return rateTest(id, job, record, order, of);
     const modelFor = (w) => (arm === "mix" ? MIX[w] : maker);
     const call = (w) => model.ask({ model: modelFor(w), system: sys(writerTexts(w, "step_pitch")), same: block("The story record", given), user: sheetFor(w), schema: FORMS.pitch, maxTokens: 8000, label: `pitchtest-${arm}:${w}`, job: `test-${id}` });
     const first = await call(WRITERS[0]), rest = await Promise.all(WRITERS.slice(1).map(call));
