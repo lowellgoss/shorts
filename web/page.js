@@ -243,15 +243,20 @@ function makePage({ cfg, prompts, model, records }) {
   // more widely when they are given the story and not what News Shirt made of it? It runs the pitch stage alone on a
   // story, with the same texts, and gives the writers only what was reported and said (for a theme, its subject):
   // no reading, no takes, no lines, no designs, no shirts. It touches no story's own state.
-  async function pitchTest(id) {
+  // Arms. "story": all four writers on the usual model. "mix": each writer on a different model, to see whether four
+  // different minds pitch more widely than four copies of one (the writer and the model change together, so it
+  // cannot say which model is better at which method).
+  const MIX = { insister: "claude-fable-5-2", witness: "claude-sonnet-5-5", format_thief: "claude-opus-5-5", connector: "claude-haiku-5-5" };
+  async function pitchTest(id, arm = "story") {
     const job = records.getJob(id), record = job && records.getRecord(job.run, job.story);
     if (!record) throw new Error("No such story, or its record is not on the disk.");
     const given = Object.fromEntries(["post", "reported", "talk", "theme"].filter((k) => record[k]).map((k) => [k, record[k]]));
-    const call = (w) => model.ask({ model: maker, system: sys(writerTexts(w, "step_pitch")), same: block("The story record", given), user: sheetFor(w), schema: FORMS.pitch, maxTokens: 8000, label: `pitchtest:${w}`, job: `test-${id}` });
+    const modelFor = (w) => (arm === "mix" ? MIX[w] : maker);
+    const call = (w) => model.ask({ model: modelFor(w), system: sys(writerTexts(w, "step_pitch")), same: block("The story record", given), user: sheetFor(w), schema: FORMS.pitch, maxTokens: 8000, label: `pitchtest-${arm}:${w}`, job: `test-${id}` });
     const first = await call(WRITERS[0]), rest = await Promise.all(WRITERS.slice(1).map(call));
-    const out = { id, headline: job.headline, at: new Date().toISOString(), given: Object.keys(given), given_chars: JSON.stringify(given).length,
+    const out = { id, arm, models: Object.fromEntries(WRITERS.map((w) => [w, modelFor(w)])), headline: job.headline, at: new Date().toISOString(), given: Object.keys(given), given_chars: JSON.stringify(given).length,
       pitches: [first, ...rest].flatMap((g, i) => (g.pitches || []).slice(0, PAGE.pitches).map((x, n) => ({ key: `${WRITERS[i]}.${n + 1}`, writer: WRITERS[i], title: x.title, pitch: x.pitch }))) };
-    records.saveTest(`pitch-${id}`, out);
+    records.saveTest(arm === "story" ? `pitch-${id}` : `pitch-${arm}-${id}`, out);
     return out;
   }
 

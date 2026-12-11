@@ -274,4 +274,10 @@ test("the pitch test gives the writers the story without what News Shirt made of
   assert.strictEqual(out.pitches.length, 12);
   assert.strictEqual(JSON.stringify(a.records.getJob("48-s1")), before);
   assert.strictEqual(a.records.tests("pitch-").length, 1);
+  // The other arm puts each writer on a different model.
+  calls.length = 0;
+  const mix = await a.page.pitchTest("48-s1", "mix");
+  assert.strictEqual(new Set(calls.map((c) => c.model)).size, 4);
+  assert.strictEqual(mix.arm, "mix");
+  assert.strictEqual(a.records.tests("pitch-").length, 2);
 });
