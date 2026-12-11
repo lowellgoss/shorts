@@ -341,3 +341,16 @@ Done: the pitch test can run on GPT 6.2 Sol alone (`sol` in `SETS`). His doc of 
 The 16 were mixed, shuffled and put to him blind in chat, with nothing saying which arm a pitch came from. The order is saved in the workspace. Not seen: his ratings.
 
 Seen in the pitches before any rating: all 16 are on a porch or at a door; Sol repeated its own ideas across writers and across the two arms (paying for the over-limit mug in four, the five dollars sent to the Amazon driver in two, an Antiques Roadshow appraisal in two).
+
+## Dec 11, 2026, 2:46 pm: his blind ratings of the USPS base and set
+
+His ratings of the 16 (GPT 6.2 Sol, mixed and blind): a smile 3, a flicker 8, nothing 5, no laugh.
+- Base, everything Off: a smile 1 (Just for the Photo), a flicker 4, nothing 3.
+- Set, Gen X and Weird: a smile 2 (The Tip Screen, Twenty Dollars of Scarf), a flicker 4, nothing 2.
+- By writer: insister 2 smiles and 2 flickers of 4; witness 1 smile, 2 flickers, 1 nothing; connector 2 flickers, 2 nothing; format thief 2 flickers, 2 nothing.
+
+Read: the set is ahead of the base by one pitch in eight, which is not enough to call. Some reaction on 11 of 16 here against 15 of 24 for the middle tier on the Giuliani story, and smiles on 3 of 16 against 3 of 24. Across 90 rated pitches on two stories: no laugh, 9 smiles.
+
+The head writer on the same 16: a laugh 2, a smile 10, a flicker 4, nothing 0, and the same counts for the base as for the set (1, 5, 2 each). The same answer as his on 4 of 16; higher on the other 12, never lower. Its order follows his more than its level does: all three of his smiles are among its smiles, and three of its four flickers are among his five nothings. Its two laughs (Same Porch, Same Five; The Porch Appraisal) he gave a flicker.
+
+Not tested: a set with more pitches an arm; Audience and Tone apart; whether a script made from one of his smiles does better with him than its pitch did.
