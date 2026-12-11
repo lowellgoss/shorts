@@ -261,11 +261,29 @@ function makePage({ cfg, prompts, model, records }) {
     records.saveTest(`pitch-funnel-${id}`, out);
     return out;
   }
-  async function pitchTest(id, arm = "story") {
+  // "rate": the head writer reacts to a funnel's pitches as he did (Dec 11): the same order, no writer or model
+  // shown, the same evened-out punctuation, and only the headline and summary of the story, not the record. The
+  // question in the user message is the session's own wording for this test and is not one of his texts.
+  const plain = (t) => String(t).replace(/\s+/g, " ").replace(/\s*\u2014\s*/g, ", ").replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'").replace(/\u2013/g, " to ").trim();
+  async function rateTest(id, job, record, order) {
+    const funnel = records.tests(`pitch-funnel-${id}`).find((t) => t.id === id && t.arm === "funnel");
+    if (!funnel) throw new Error("No funnel has been run on this story.");
+    const by = new Map(funnel.pitches.map((x) => [x.key, x]));
+    const keys = order.length ? order : funnel.pitches.map((x) => x.key);
+    if (keys.some((k) => !by.has(k)) || keys.length !== funnel.pitches.length) throw new Error("The order does not match the funnel's pitches.");
+    const shown = keys.map((k, i) => ({ number: i + 1, title: plain(by.get(k).title), pitch: plain(by.get(k).pitch) }));
+    const g = await model.ask({ model: judge, system: sys(["house", "head_writer"]), user: [block("The story", record.post || job.headline), block("The pitches", shown), "Read each pitch once, as the audience. Give your reaction to every one, by its number."].join("\n\n"),
+      schema: obj({ ratings: arr(obj({ number: { type: "integer" }, reaction: REACTION, why: str })) }), maxTokens: 12000, label: "pitchtest-rate:head_writer", job: `test-${id}` });
+    const out = { id, arm: "rate", model: judge, headline: job.headline, at: new Date().toISOString(), ratings: (g.ratings || []).map((r) => ({ ...r, key: keys[r.number - 1], title: (shown[r.number - 1] || {}).title })) };
+    records.saveTest(`pitch-rate-${id}`, out);
+    return out;
+  }
+  async function pitchTest(id, arm = "story", order = []) {
     const job = records.getJob(id), record = job && records.getRecord(job.run, job.story);
     if (!record) throw new Error("No such story, or its record is not on the disk.");
     const given = Object.fromEntries(["post", "reported", "talk", "theme"].filter((k) => record[k]).map((k) => [k, record[k]]));
     if (arm === "funnel") return funnelTest(id, job, given);
+    if (arm === "rate") return rateTest(id, job, record, order);
     const modelFor = (w) => (arm === "mix" ? MIX[w] : maker);
     const call = (w) => model.ask({ model: modelFor(w), system: sys(writerTexts(w, "step_pitch")), same: block("The story record", given), user: sheetFor(w), schema: FORMS.pitch, maxTokens: 8000, label: `pitchtest-${arm}:${w}`, job: `test-${id}` });
     const first = await call(WRITERS[0]), rest = await Promise.all(WRITERS.slice(1).map(call));
