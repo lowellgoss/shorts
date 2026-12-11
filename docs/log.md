@@ -331,3 +331,13 @@ Beside the head writer on the top tier (a laugh 1, a smile 11, a flicker 9, noth
 What this supports: the head writer rewards a well-observed, well-made pitch, and the better the writing the further it runs ahead of him; he is rating whether it is funny. It also keeps the house rule that the hit does not land on a person for what they are, and marked down the two broadest pieces for it, one of which he smiled at. As it stands the head writer cannot stand in for him on the stronger models' work. Not tested: another model as the judge, or the head writer's text changed.
 
 He has now rated 74 pitches on this story. He wants to switch the story next.
+
+## Dec 11, 2026, 2:18 pm: a new story, one model, a base beside a set
+
+Lowell: "What is passing through? Let's do another story. Let's use the middle tier Sol model. Let's do both a baseline and also a set with Gen X + Weird." He did not name the story; the session used the one it had suggested, the USPS story (carriers barred from taking cash holiday gifts), which has no real person in it.
+
+Done: the pitch test can run on GPT 6.2 Sol alone (`sol` in `SETS`). His doc of option texts was read and had no edits, so the Gen X and Weird drafts were put into the library through Admin as written, on his word for this test: the library now holds one Audience option and one Tone option, both version 1. Both parts are still Off for stories. Run on the USPS story, story only, four writers on Sol: a base with everything Off and a set with Audience Gen X and Tone Weird. 8 pitches each, no call failed, 8 cents for both. The head writer rated each set blind. In all $0.33. $17.29 spent of $20.
+
+The 16 were mixed, shuffled and put to him blind in chat, with nothing saying which arm a pitch came from. The order is saved in the workspace. Not seen: his ratings.
+
+Seen in the pitches before any rating: all 16 are on a porch or at a door; Sol repeated its own ideas across writers and across the two arms (paying for the over-limit mug in four, the five dollars sent to the Amazon driver in two, an Antiques Roadshow appraisal in two).
