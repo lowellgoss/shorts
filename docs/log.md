@@ -241,3 +241,15 @@ What the pitches show. Giuliani: the citation that collided before is gone; piec
 Lowell, 12:30: "I agree with these recommendations... Please implement" (the house paragraph, every list of examples, the coined phrases). Done in the texts: `house`, `writers`, `writer_format_thief`, `writer_insister`, `writer_witness`, eight player sheets, and the cinematographer draft. Each note above the dashes says what was cut. Not changed, and flagged: the same shape is still asked for in the writers' limit, two writers' methods, `step_pitch` and `step_treatment`.
 
 Lowell, 12:35: on trimming what writers are given, "This is a good idea, but let's hold off on it for now." On a memory of recent pieces handed to the writers: "Wouldn't this just become another list? A list of things to avoid instead of a list to follow?" Not built.
+
+## Dec 11, 2026, 1:02 pm: his blind ratings of the Giuliani funnel
+
+Lowell asked for "a blind triage of the 25 pitches" to rate. Shown in chat in shuffled order with no writer or model, dashes and curly quotes evened out so punctuation did not give a model away; four of the 25 had been named to him by writer and model in the message before, so those four were not blind (The Engraver, The Framing, Lawyers' Club Welcome, Filing Stamp). He rated on the head writer's scale, the amused part only.
+
+His ratings: a smile 1, a flicker 5, nothing 19, a laugh 0.
+- A smile: Lawyers' Club Welcome (format thief, Haiku).
+- A flicker: The Club (insister, nano), The War Room Rehearsal (insister, Flash-Lite), The Executive Tailor (format thief, Flash-Lite), Practice Makes Perfect (connector, Flash-Lite), The Medal Cabinet (connector, Flash-Lite).
+- By model: Haiku 9 pitches, 1 smile and 8 nothing. Flash-Lite 8 pitches, 4 flickers and 4 nothing. Nano 8 pitches, 1 flicker and 7 nothing.
+- By writer: insister 2 flickers of 6; witness nothing of 6; format thief 1 smile and 1 flicker of 6; connector 2 flickers of 7.
+
+What the session had told him before he rated: Haiku was "the most usable", and it picked out four pitches for his eye. He gave three of those four nothing. Every quiet piece built on a bystander holding the paperwork (a clerk, an engraver, a staffer, a man on hold) got nothing. What moved him at all put the man himself on screen being vain, or was a plain gag. One story, 25 pitches, one rater; not a finding about the models in general. Not seen: the head writer's ratings of the same 25.
