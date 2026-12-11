@@ -315,3 +315,19 @@ Drafted, not in use: 22 option texts in `prompts/drafts/settings_options.md` and
 Run, the top tier (`funneltop`): the four writers on Claude Opus 5.5, GPT 6.2 Astra ($8 in, $40 out) and Gemini 3.1 Pro preview ($2 in, $12 out), the Giuliani story, story only, the cut texts. 25 pitches, no call failed, $0.47 (Opus $0.20, Astra $0.14, Gemini $0.13). Put to him blind in chat; the head writer's rating of them was started and is held back until his is in.
 
 The head writer rated the 25 top-tier pitches blind; with the run that came to $0.76. $16.96 spent of $20.
+
+## Dec 11, 2026, 2:11 pm: his blind ratings of the top tier
+
+His ratings of the 25 (Opus 5.5, GPT 6.2 Astra, Gemini 3.1 Pro preview; blind): a smile 2, a flicker 11, nothing 12, no laugh.
+- A smile: Latest First (insister, Astra), Appraisal (connector, Gemini Pro).
+- By model: Opus 5 flickers and 4 nothing of 9; Astra 1 smile, 3 flickers, 4 nothing; Gemini Pro 1 smile, 3 flickers, 4 nothing.
+- By writer: insister 1 smile, 4 flickers, 2 nothing; connector 1 smile, 3 flickers, 2 nothing; witness 3 flickers, 3 nothing; format thief 1 flicker, 5 nothing.
+- He marked "winced" on Compensation for Prestige.
+
+The three tiers, his ratings, one story: cheap 1 smile, 5 flickers, 19 nothing of 25; middle 3, 12, 9 of 24; top 2, 11, 12 of 25. Some reaction on 6, 15 and 13. So the middle tier did as well with him as the top, at under half the cost ($0.21 against $0.47), and the cheap tier did clearly worse. In 74 pitches: no laugh, 6 smiles.
+
+Beside the head writer on the top tier (a laugh 1, a smile 11, a flicker 9, nothing 4): the same answer on 8 of 25. Across the tiers the two agreed on 17 of 25, 13 of 24, then 8 of 25. On the top tier it was higher on 14 and lower on 3. Eight pitches it smiled at he gave nothing. Both of his smiles it rated lower: Latest First a flicker, Appraisal nothing, with "winced" and a note that the hair dye and the pawn counter had been seen before. By model it gave Opus 1 laugh, 6 smiles and 2 flickers of 9, Astra 5 smiles of 8, and Gemini Pro no smile of 8; he rated the three about alike. Its reasons on the pitches it liked are mostly "saw something true".
+
+What this supports: the head writer rewards a well-observed, well-made pitch, and the better the writing the further it runs ahead of him; he is rating whether it is funny. It also keeps the house rule that the hit does not land on a person for what they are, and marked down the two broadest pieces for it, one of which he smiled at. As it stands the head writer cannot stand in for him on the stronger models' work. Not tested: another model as the judge, or the head writer's text changed.
+
+He has now rated 74 pitches on this story. He wants to switch the story next.
