@@ -31,7 +31,7 @@ const arr = (items) => ({ type: "array", items });
 const REACTION = obj({ amused: { type: "string", enum: ["nothing", "a flicker", "a smile", "a laugh"] }, also: arr({ type: "string", enum: ["surprised", "saw something true", "seen it before", "winced", "lost"] }) });
 // Which lines of the sheet of facts a role is handed. Only the director needs the frame; the writers pitched camera
 // placement when they were given it (the first run, Dec 10).
-const SHEET_LINES = { director: ["kind", "frame", "length", "watched"], everyone_else: ["kind", "length", "watched"] };
+const SHEET_LINES = { director: ["kind", "frame", "length", "watched", "who_can_be_in_it"], everyone_else: ["kind", "length", "watched", "who_can_be_in_it"] };
 
 const FORMS = {
   pitch: obj({ pitches: arr(obj({ title: str, pitch: str })) }),
