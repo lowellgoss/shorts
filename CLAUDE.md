@@ -116,6 +116,8 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 - Texts cut on his word [Dec 11]: the house paragraph that fixed one shape (one who is wrong, one who has to live with it); the list of shapes in the writers' text; the list of formats in the format thief's; the "what they can carry" line on all eight player sheets; the list of kinds of picture in the cinematographer draft; two coined phrases (the insister's, the witness's). The director's text keeps its own version.
 - Held by him [Dec 11]: trimming what the writers are given. Not built.
+- The head writer picks without the record [Dec 11]: at the pick it is handed the story's headline and summary and the pitches. The record comes back at the ruling. Built; not yet run on a story.
+- The pitch step no longer asks what is true in the pitch [Dec 11].
 
 - No children in a piece [Dec 11]. It is a line on the sheet of facts, so every role is told. The postal piece, ruled to shoot with a child of six in it, cannot be shot as written.
 - A piece carries no label saying it is made up, and real public figures are not held out of the first tests [Dec 10].

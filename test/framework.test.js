@@ -226,7 +226,10 @@ test("the record is sent as the part that is the same, the first pitch goes alon
   assert.strictEqual(j.state, "ready for the screen");
   // Seven kinds of call are given the record; each has it as the same part and not again in what follows.
   const withRecord = calls.filter((c) => c.same);
-  assert.strictEqual(withRecord.length, 10, "four pitches, the pick, treatment, its revision, script, its revision, the ruling");
+  assert.strictEqual(withRecord.length, 9, "four pitches, treatment, its revision, script, its revision, the ruling");
+  // The head writer picks without the record: the story as the audience has it, and the pitches.
+  const pick = calls.find((c) => c.props.includes("order"));
+  assert.ok(pick && !pick.same && pick.user.includes("## The story") && pick.user.includes("## The pitches"));
   assert.ok(withRecord.every((c) => c.same.startsWith("## The story record") && c.same === withRecord[0].same && !c.user.includes("The story record") && !c.system.includes("The story record")));
   assert.ok(calls.filter((c) => !c.same).every((c) => !c.user.includes('"kept_shirts"')));
   // Only the director is told the frame.

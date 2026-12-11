@@ -99,10 +99,12 @@ function makePage({ cfg, prompts, model, records }) {
         job.stage = "pick";
       },
     },
+    // The head writer picks as the audience would meet the piece: the headline and summary, not the record
+    // (Lowell, Dec 11). The record comes back at the ruling, where the stance needs the facts.
     pick: {
       needs: () => ["house", "head_writer", "step_pick"],
       async run(job, record) {
-        const g = await ask(job, "head_writer", { model: judge, system: sys(["house", "head_writer", "step_pick"]), record, user: material(["The pitches", job.pitches], ["What the writers wished they had written", job.wishes]), schema: FORMS.pick, maxTokens: 8000 });
+        const g = await ask(job, "head_writer", { model: judge, system: sys(["house", "head_writer", "step_pick"]), user: material(["The story", record.post || job.headline], ["The pitches", job.pitches], ["What the writers wished they had written", job.wishes]), schema: FORMS.pick, maxTokens: 8000 });
         const seen = new Set();
         job.order = (g.order || []).filter((o) => job.pitches.some((p) => p.key === o.key) && !seen.has(o.key) && seen.add(o.key)).slice(0, PAGE.send);
         if (!job.order.length) { job.state = "closed"; job.closed_why = "The head writer sent no pitch on."; return; }
