@@ -264,7 +264,8 @@ function makePage({ cfg, prompts, model, records, settings = null }) {
   const MID = { sonnet: "claude-sonnet-5-5", sol: "gpt-6.2-sol", flash: "gemini-3.5-flash" };
   // And on the largest of each (Lowell, Dec 11: "rerun the pitch test with Opus level models").
   const TOP = { opus: "claude-opus-5-5", astra: "gpt-6.2-astra", pro: "gemini-3.1-pro-preview" };
-  const SETS = { funnel: CHEAP, funnel2: CHEAP, funnelmid: MID, funneltop: TOP };
+  // One model alone, for a base and a set side by side (Lowell, Dec 11: "Let's use the middle tier Sol model").
+  const SETS = { funnel: CHEAP, funnel2: CHEAP, funnelmid: MID, funneltop: TOP, sol: { sol: "gpt-6.2-sol" } };
   // "set": the same pitch stage under a set of settings (or none, for the base), on one of the model sets above, so
   // a base and two or three sets can be put side by side on one story.
   async function funnelTest(id, job, given, arm = "funnel", set = null) {
