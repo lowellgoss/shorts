@@ -185,6 +185,9 @@ ${SETTINGS.parts.map(part).join("")}`);
       let msg; try { const o = await records.sync(); msg = `Read News Shirt: ${o.listed} listed, ${o.read} read, ${o.opened} opened, ${o.held} held, ${o.failed.length} could not be read.`; } catch (e) { msg = `News Shirt could not be read: ${String(e.message || e)}`; }
       return send(res, 200, overview(msg));
     }
+    // Everything a story holds, as one file, so a piece he wants kept can be copied out whole.
+    const sj = /^\/admin\/story\/([a-z0-9-]+)\.json$/.exec(path);
+    if (sj && req.method === "GET") { const j = records.getJob(sj[1]); res.writeHead(j ? 200 : 404, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); return res.end(JSON.stringify(j || { error: "No such story." }, null, 2)); }
     const m = /^\/admin\/story\/([a-z0-9-]+)(\/step)?$/.exec(path);
     if (m && !m[2] && req.method === "GET") { const html = story(m[1]); return html ? send(res, 200, html) : send(res, 404, shell("Not found", "<p>No such story.</p>")); }
     if (m && m[2] && req.method === "POST") {
