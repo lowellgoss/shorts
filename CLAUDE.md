@@ -88,7 +88,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 ## A one-off to remove
 
-- `develop` in `web/page.js` and `/admin/develop/<story>` in `web/admin.js` [Dec 11]: opens a pitch from a test set as a story at the treatment. With it, the three test stories on the USPS record.
+- `develop` in `web/page.js` and `/admin/develop/<story>` in `web/admin.js` [Dec 11]: opens a pitch from a test set as a story at the treatment. With it, the three test stories on the USPS record. Two of the three are kept pieces (below) and are not to be removed with it.
 
 - The pitch test [Dec 11]: `pitchTest` in `web/page.js`, its two routes in `web/admin.js` (`/admin/pitchtest/<story>`, `/admin/pitchtest.json`), `saveTest` and `tests` in `web/records.js`, and its test. It runs the pitch stage alone with the writers given only what was reported and said; a second arm (`?arm=mix`) puts each writer on a different model; a fourth (`?arm=rate`) has the head writer react to a funnel's pitches blind, without the record; a third (`?arm=funnel`) has every writer pitch on the cheapest quick model of three makers (`CHEAP` in `web/page.js`); `funnelmid` does the same on the middle model of each (`MID`) and `funneltop` on the largest (`TOP`); `set` runs the pitch stage under chosen settings on any of those; and `funnel2` is the cheap set again on the texts as they now stand; the rating can be pointed at any of them with `&of=`. Remove once he has ruled on what the writers are given.
 
@@ -129,6 +129,8 @@ The agreed flow, roles, company and the director's approach, and every role inte
 - The head writer picks without the record [Dec 11]: at the pick it is handed the story's headline and summary and the pitches. The record comes back at the ruling. Built; not yet run on a story.
 - The pitch step no longer asks what is true in the pitch [Dec 11].
 
+- Two scripts are kept [Dec 11, on his word]: The Tip Screen and Twenty Dollars of Scarf, in `docs/kept/`, and whole as the test stories `48-769871f408-setgenxweird-witnesssol1` and `48-769871f408-setgenxweird-insistersol2` on the volume (`/admin/story/<id>.json`). They are first drafts: the read, the revision and the ruling have not been run.
+- The screen is to be built, not tried by hand on the bench first [Dec 11: "I'd rather continue with the build"].
 - No children in a piece [Dec 11]. It is a line on the sheet of facts, so every role is told. The postal piece, ruled to shoot with a child of six in it, cannot be shot as written.
 - A piece carries no label saying it is made up, and real public figures are not held out of the first tests [Dec 10].
 - The eye: a shared text for the screen roles, in his words (the place is part of the person; know what the colors are saying; any frame should stand as a photograph). Each cinematographer proposes the colors and works them out with the set designer, so each offer is a way of shooting and a place; the director picks; costume works to the chosen look [Dec 10].

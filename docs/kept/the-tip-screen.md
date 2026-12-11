@@ -1,0 +1,70 @@
+# The Tip Screen
+
+Kept on Lowell's word, Dec 11, 2026: "I think the second and third are funny, cute, a little heartwarming. I like both." and "I want to save the two good scripts." This is the second.
+
+A first-draft script. The read, the script's revision and the head writer's ruling have not been run on it. The whole state of the piece, word for word, is the test story `48-769871f408-setgenxweird-witnesssol1` on the volume, read at `/admin/story/48-769871f408-setgenxweird-witnesssol1.json`. In this file, speech that is cut off is shown with trailing dots where the script has a dash; nothing else is changed.
+
+## Where it came from
+
+- Story: USPS bars mail carriers from taking cash holiday gifts (run 48, `769871f408`).
+- Pitch: the witness, on GPT 6.2 Sol, given the story only. He gave it a smile in a blind rating.
+- Settings it was pitched and written under: Audience Gen X (version 1), Tone Weird (version 1).
+- From the treatment on: the page's own stages. Treatment, revision and script by the witness on Opus 5.5; casting and the director's note on Fable 5.2; notes from the insister, the format thief and the connector.
+- Cost from pitch to script: $0.66.
+
+## The pitch
+
+A mail carrier stops on a front porch to get a signature. The homeowner insists she take a $28 travel mug, so the carrier, who has a whole route left, gives up trying to hand it back and offers to pay for it. The homeowner pulls out the card reader from her craft-fair kit and runs the sale, right down to turning the screen around for a tip. We stay with the carrier, still holding out the package that needs signing.
+
+## The cast
+
+- The mail carrier: the plain one, to lane.
+- The homeowner: the booster, to lane.
+
+The casting director on the hit: it lands on the gift rule that makes a carrier buy her own thank-you, carried by the homeowner's craft-fair sales reflex. "If the smile after No Tip plays as greed rather than a checkout reflex stalling, the hit slides off the rule and onto her as a kind of person. The booster's sincerity is what holds it in place, so she must mean the Merry Christmas."
+
+## The director's note on the treatment
+
+Cut the carrier's look at us in beat 8. It lands exactly on the turn, and it tells the feed she knows this is funny, which kills the scene at the moment it has to be believed. It also makes the camera a person on a porch that should have no one on it but these two. Have her look at the screen, then the mug, then down the street at the houses she still has to do. That look is already set up in beat 4, and it is why she taps No Tip and moves on.
+
+Shoot the turn twice, in the order it should land. First the tall two-shot in profile: the swivel is seen as a gesture, with the mug in her other hand and the package under her arm. Then from over the carrier's shoulder, where we belong: the reader low in the frame, its screen facing us and big enough to read on a phone in one viewing, the homeowner's sincere smile stacked directly above it. The tall frame holds the tip options and the smile in one picture, so let nothing else move while it sits there. Get a clean insert of the screen and of her finger on No Tip for the editors.
+
+I will protect the homeowner's total sincerity, the absence of score, the smile that holds a half second too long, and the walk down the steps carrying the mug she bought.
+
+## The script (28 seconds, by the writer's count)
+
+A front porch on a gray December afternoon, snow at the edges of the steps. Handheld, natural light, street sounds. The MAIL CARRIER, a package under one arm and her scanner in hand, holds out a glazed travel mug with a red bow. The HOMEOWNER, in a holiday sweater, keeps both hands behind her back, smiling and shaking her head.
+
+THE HOMEOWNER: Nope. It's yours, Denise.
+
+The mug tips in the carrier's hand. A price sticker on its bottom reads $28.
+
+THE MAIL CARRIER: It's just, the rule says I either...
+
+The homeowner keeps shaking her head, still smiling. The carrier exhales.
+
+THE MAIL CARRIER: Okay. I'll pay for...
+
+THE HOMEOWNER: Oh, perfect!
+
+In one motion the homeowner pulls a square card reader from her sweater pocket and wakes it. A small hand-lettered sign is taped to it: CLAY BY CAROL. The carrier taps her card one-handed. Chirp.
+
+Profile two-shot. The homeowner swivels the reader to face the carrier. The carrier's scanner is still held out toward the homeowner. Two screens face each other across the porch.
+
+Over the carrier's shoulder: the reader reads 18%  20%  25%  Custom  No Tip. The homeowner's sincere smile sits right above it. Nobody moves.
+
+The carrier looks at the screen. At the mug. Then down the street at a long row of houses with snowy porches.
+
+Close on her finger tapping No Tip. Beep. The homeowner's smile holds a half second too long.
+
+The carrier turns her own scanner around with the exact same swivel.
+
+THE MAIL CARRIER: Sign here.
+
+The homeowner signs with her finger and takes the package.
+
+THE HOMEOWNER: Merry Christmas!
+
+THE MAIL CARRIER: Thank you.
+
+The carrier goes down the snowy steps toward the next house, holding the mug she bought.
