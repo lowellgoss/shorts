@@ -10,7 +10,7 @@ It is a test: can a chain of specialized stages, like News Shirt's, make a good 
 
 ## What is built
 
-The framework [Dec 10]. It can read News Shirt, keep state, count spending against a cap, and take a story through the page one stage at a time. All 33 of the page's texts are in place as first drafts [Dec 10], so the page can run. The screen is not built, so no short can be made. In production it has read News Shirt once [Dec 10]: 146 listed, 146 read, none failed, 136 stories opened. Five stories have been taken through the whole page [Dec 10 and 11], and the head writer ruled to shoot all five, one of them after one more pass. $19.45 spent of the $20 cap [Dec 11, 3:05 pm], so nothing more can be run until he raises it; $2.28 to $2.93 a story. The other 131 wait at Pitch. No bucket has been touched.
+The framework [Dec 10]. It can read News Shirt, keep state, count spending against a cap, and take a story through the page one stage at a time. All 33 of the page's texts are in place as first drafts [Dec 10], so the page can run. The screen is not built, so no short can be made. In production it has read News Shirt once [Dec 10]: 146 listed, 146 read, none failed, 136 stories opened. Five stories have been taken through the whole page [Dec 10 and 11], and the head writer ruled to shoot all five, one of them after one more pass. $19.45 spent of the $50 cap [Dec 11, 10:45 pm]; $2.28 to $2.93 a story. The other 131 wait at Pitch. No bucket has been touched.
 
 | Part | What it does | File |
 |---|---|---|
@@ -94,14 +94,14 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 ## Open, his to rule on
 
-- `SPEND_CAP_USD` is 20 and `ADMIN_KEY` is set, both by him [Dec 10].
+- `SPEND_CAP_USD` is 50 [his, Dec 11] and `ADMIN_KEY` is set, both by him.
 - A Custom Start Command of `node web/server.js` in Railway's settings, if it is not there already.
 - Craft tests wait until every step has a text and he has reviewed the texts by hand [Dec 10].
 - The forms of the answers and the counts, in `web/page.js`.
 
 - `RECORDS_KEY` holds the same value as News Shirt's, which was pasted into a chat on Dec 9. To be replaced on both services at some point.
 - The stance's question about fact was changed for a piece in which a player speaks invented words as a real public figure. He has read that wording and likes it ("truthy, not truth"; stretch and exaggeration are fine) [Dec 10]. A lawyer has not read it. The platforms' own rules on generated video of real people have not been checked, and are to be before anything is posted.
-- The look and background of each of the eight players, and putting age, gender and look on the player sheets (his texts).
+- The look and background of each of the eight players: eight descriptions were put to him in chat [Dec 11, 8:10 pm], not ruled on. Putting age, look and voice on the player sheets (his texts) waits on that.
 - The four cinematographer formations (advertising, documentary, studio drama, live and broadcast) are a first proposal.
 - From five runs [Dec 11]. The head writer has never killed a piece: five of five shot. Its reaction at the pick was "a laugh" four times of four and at the ruling "a smile" five times of five. Writers gave the same piece under the same or near-same title in four of five stories. First picks by writer: connector 2, witness 2, format thief 1, insister 0. Writers still place the camera in scripts, though only the director is now given the frame.
 - Re-reading the record saved far less than the session estimated: the service keeps it only for calls whose answer form is also the same, so each stage with its own form pays to send it again. The judging model is 60% of the cost in a quarter of the calls.
@@ -132,8 +132,8 @@ The agreed flow, roles, company and the director's approach, and every role inte
 - Two scripts are kept [Dec 11, on his word]: The Tip Screen and Twenty Dollars of Scarf, in `docs/kept/`, and whole as the test stories `48-769871f408-setgenxweird-witnesssol1` and `48-769871f408-setgenxweird-insistersol2` on the volume (`/admin/story/<id>.json`). They are first drafts: the read, the revision and the ruling have not been run.
 - The length is 15 to 30 seconds [his, Dec 11].
 - The eight players' ages [his, Dec 11]: literalist a woman, early 20s; aggrieved a man, mid 20s; proceduralist a woman, late 20s; authority a man, early 30s; plain one a woman, mid 30s; booster a man, early 40s; professional voice a woman, early 50s; convert a man, mid 60s. No lane sits on the face one would guess for it, nor on its mirror: the audience may predict the situation, not the person. Not yet on the player sheets.
-- The spend cap is to be $50 [his, Dec 11]. The service still read $20 at 7:36 pm.
-- The two kept scripts go through the rest of the page (the read, the revision, the ruling) before the screen [Dec 11]. Not run: the cap is spent.
+- The spend cap is $50 [his, Dec 11], read at the status address at 10:45 pm.
+- The two kept scripts go through the rest of the page (the read, the revision, the ruling) before the screen [Dec 11]. Not run yet.
 - The screen is to be built, not tried by hand on the bench first [Dec 11: "I'd rather continue with the build"].
 - No children in a piece [Dec 11]. It is a line on the sheet of facts, so every role is told. The postal piece, ruled to shoot with a child of six in it, cannot be shot as written.
 - A piece carries no label saying it is made up, and real public figures are not held out of the first tests [Dec 10].

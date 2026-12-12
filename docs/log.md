@@ -411,3 +411,9 @@ Ruled, his: the literalist a woman in her early 20s; the aggrieved a man in his 
 
 Not done: nothing is written on the player sheets in `prompts/company/`, which are his texts. Each player's look and background are not set. Nothing was run.
 
+## Dec 11, 2026, 10:45 pm: the cap is $50; the players' looks put to him
+
+Lowell at 8:08 pm said yes to drafts of the eight players as people. The session put eight descriptions to him in chat (look, what the person reads as, voice; backgrounds proposed, his to change) and asked whether they are the eight and whether a paragraph headed "The person" may go on each player sheet. Not ruled on. Nothing was written to `prompts/company/`.
+
+Lowell at 10:44 pm: "Cap updated to $50. Deployed." Read at the status address at 10:45 pm: a cap of $50, $19.45 spent, 364 calls, 11 of 11 variables set. Nothing was run.
+
