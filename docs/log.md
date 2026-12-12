@@ -417,3 +417,25 @@ Lowell at 8:08 pm said yes to drafts of the eight players as people. The session
 
 Lowell at 10:44 pm: "Cap updated to $50. Deployed." Read at the status address at 10:45 pm: a cap of $50, $19.45 spent, 364 calls, 11 of 11 variables set. Nothing was run.
 
+## Dec 11, 2026, 10:50 pm: the two kept scripts finish the page; both ruled to shoot
+
+Lowell at 10:45 pm said yes to running the read, the revision and the ruling on the two kept scripts. Run through Admin in the pane, one piece after the other, six presses.
+
+Measured: 12 calls, $1.62 (The Tip Screen $0.98, Twenty Dollars of Scarf $0.64). Each stage took 16 to 54 seconds. $21.07 spent of $50, 376 calls. No call failed.
+
+The Tip Screen: the cold reader followed it and smiled twice; it did not know what the look down the street meant. The director said the two screens could not be read edge-on and reordered the turn. The plain one said turning the scanner is her job, not a comeback; the booster said the smile should renew at No Tip. The revision took all four and put a man with a gift bag two houses down. The head writer: shoot, a smile, surprised and saw something true; the stance holds. 29 seconds.
+
+Twenty Dollars of Scarf: the cold reader did not know twenty of what until the second line. The director said a wound scarf cannot unravel to a stub and the ending could not be shot as written. The literalist said her sum did not come to twenty; the plain one said he would not price the scarf to her face. The revision took all four: he now says dollars and trails off, the scarf has one long tail with a stripe a day, the sum is by the day. The head writer: shoot, a smile, surprised and saw something true; the stance holds; one note of timing left for the shoot. 29 seconds.
+
+Both revised scripts are in `docs/kept/`. Both stories are at "ready for the screen".
+
+Seen and not acted on:
+- The head writer has now ruled to shoot seven of seven, and "a smile" at the ruling seven times of seven.
+- Both scripts are at 29 seconds of a 30 second limit.
+- Both still set the camera (profile two-shot, over the shoulder, one tall unbroken frame), here on the director's own notes.
+- One cut-off line of speech in The Tip Screen ends in an em dash.
+- The ruling wrote both pieces into the company's history as parts played to lane, though they are test stories.
+- The parts do not fit the eight as ruled at 7:38 pm. The Tip Screen's homeowner, Carol, is cast as the booster, who is now a man in his early 40s. The Scarf's carrier is written as a man and cast as the plain one, who is now a woman; its knitter is written as a retired woman and cast as the literalist, who is now in her early 20s. The session had told him at 7:37 pm that both scripts still cast; that was wrong about Carol and about the Scarf's carrier.
+
+Not seen: his reading of the revised scripts.
+

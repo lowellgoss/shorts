@@ -64,3 +64,40 @@ He goes down the steps, ears red. From behind his shoulder: she sits small on th
 THE KNITTER: Your birthday is a separate occasion.
 
 He touches the stub at his throat and keeps walking to the truck.
+
+
+## After the read, the revision and the ruling (Dec 11, 2026, 10:49 pm)
+
+The read: the cold reader followed it but did not know twenty of what until the second line, and found the sums loose. The director: a scarf wound round the neck cannot unravel to a stub, so lay it once over the neck with one long tail; and the ending as written could not be shot, so he walks toward the lens with her small on the porch behind. The literalist: her sum did not come to twenty. The plain one: he would never price the scarf to her face; he mentions the rule to be decent and lets it trail.
+
+The ruling: shoot. A smile; surprised, saw something true. The stance holds. One note left for the shoot: let "Sunday and Monday, then" finish before her hand moves. $0.64 for the three stages.
+
+The script as revised, 29 seconds:
+
+A front porch, gray December afternoon, one tall unbroken frame. The mail carrier stands full length on the top step, arms slightly out. A striped knitted scarf lies once over the back of his neck: a short end on one shoulder, one long tail down the middle of his front to below his knees, one stripe of color for each day. Below him the knitter has pins in her mouth, a tape measure round her neck and a small notebook open in one hand. His mail truck idles at the curb behind him.
+
+THE MAIL CARRIER: It's lovely. We're not really meant to take anything over twenty dollars, or... anyway.
+
+He smiles, waiting for her to wave it off. She nods once, as if he has confirmed a measurement, and takes the pins out of her mouth.
+
+THE KNITTER: Twenty dollars. Sunday and Monday, then.
+
+She finds the bottom end of the scarf and pulls. Rows unravel. The hem rises off his knees and yarn pools at his boots.
+
+THE KNITTER: Friday.
+
+He shifts his weight toward the curb. Without looking up from the notebook, she gives the yarn a small tug. He settles back, arms out.
+
+THE KNITTER: Thursday. Wednesday. Tuesday was a long one.
+
+One long pull. A fat stripe goes and the hem jumps from his chest to his collar.
+
+Two short stripes are left. She ties them off in a stub that barely meets at his throat and pats it once. He looks down at it. Silence, held.
+
+THE MAIL CARRIER: Thank you. Really, I...
+
+He comes down the path toward us, large in the frame, ears red, the stub at his throat. Small on the porch above his shoulder, she sits beside a big ball of yarn, already casting on.
+
+THE KNITTER: Your birthday is a separate occasion.
+
+He does not turn. His hand goes to the stub, and he walks out past us toward the idling truck.

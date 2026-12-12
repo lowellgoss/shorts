@@ -68,3 +68,50 @@ THE HOMEOWNER: Merry Christmas!
 THE MAIL CARRIER: Thank you.
 
 The carrier goes down the snowy steps toward the next house, holding the mug she bought.
+
+
+## After the read, the revision and the ruling (Dec 11, 2026, 10:47 pm)
+
+The read: the cold reader followed it and smiled at "Oh, perfect!" and at the tip options under the smile; it could not tell what the look down the street meant, and filled in the cut-off rule from what it already knew. The director: the two screens were edge-on to the lens and could not be read, so reorder the turn and solve the carrier's hands. The plain one: turning the scanner is her job, not getting the homeowner back. The booster: the smile should renew at No Tip, not sting.
+
+The ruling: shoot. A smile; surprised, saw something true. The stance holds. $0.98 for the three stages.
+
+The script as revised, 29 seconds:
+
+A front porch on a gray December afternoon, snow at the edges of the steps. Handheld, natural light, street sounds only. The MAIL CARRIER has a package tucked under her right arm and her scanner held out in her right hand, screen toward the HOMEOWNER. Her left hand holds out a glazed travel mug with a red bow. The homeowner, in a holiday sweater, keeps both hands behind her back, smiling and shaking her head.
+
+THE HOMEOWNER: Nope. It's yours, Denise.
+
+The mug tips in the carrier's hand. A price sticker on its bottom reads $28.
+
+THE MAIL CARRIER: Carol, anything over twenty, I have to give it back or pay for...
+
+The homeowner keeps shaking her head, still smiling. The carrier exhales.
+
+THE MAIL CARRIER: Okay. I'll pay for it.
+
+THE HOMEOWNER: Oh, perfect!
+
+In one easy motion the homeowner pulls a square card reader from her sweater pocket and wakes it, screen toward herself. A small hand-lettered sign is taped to it: CLAY BY CAROL. With the mug still in her left hand, the carrier slides a card from behind her badge and taps it on the back of the reader. Chirp.
+
+Profile two-shot. The homeowner swivels the reader around to face the carrier. The carrier's scanner is still held out toward the homeowner.
+
+Over the carrier's shoulder: the reader fills the bottom of the frame. 18%  20%  25%  Custom  No Tip. The homeowner's warm, sincere smile sits right above it.
+
+Back to profile. Two screens held out across the porch, each toward the other woman. Nobody moves.
+
+The carrier looks down the street. Two houses down, a man in a parka stands on his porch, waving, holding up a gift bag.
+
+Close on the reader: her left hand, mug and bow still in it, reaches over and taps No Tip with one finger. Beep.
+
+The homeowner's smile brightens, as if the sale just went through beautifully. The carrier turns her scanner around to face her, the way she does at every door.
+
+THE MAIL CARRIER: Sign here.
+
+The homeowner signs with her finger and takes the package.
+
+THE HOMEOWNER: Merry Christmas!
+
+The carrier goes down the snowy steps toward the waving man, holding the mug she bought.
+
+(The cut-off line is shown with trailing dots where the script has a dash.)
