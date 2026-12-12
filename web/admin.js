@@ -185,6 +185,16 @@ ${SETTINGS.parts.map(part).join("")}`);
       let msg; try { const o = await records.sync(); msg = `Read News Shirt: ${o.listed} listed, ${o.read} read, ${o.opened} opened, ${o.held} held, ${o.failed.length} could not be read.`; } catch (e) { msg = `News Shirt could not be read: ${String(e.message || e)}`; }
       return send(res, 200, overview(msg));
     }
+    // What the picture and sound accounts have left, asked of each service with its own key. Reads only; no value
+    // of a key is shown. The model makers give no balance to an ordinary key, so those are not here.
+    if (path === "/admin/accounts.json" && req.method === "GET") {
+      const ask = async (url, headers) => { try { const r = await fetch(url, { headers, signal: AbortSignal.timeout(15000) }); const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) { /* not JSON */ } return { status: r.status, body: j || t.slice(0, 300) }; } catch (e) { return { error: String(e.message || e) }; } };
+      const out = {
+        runway: cfg.runway ? await ask("https://api.dev.runwayml.com/v1/organization", { authorization: `Bearer ${cfg.runway}`, "x-runway-version": "2024-11-06" }) : { error: "RUNWAY_API_KEY is not set" },
+        elevenlabs: cfg.elevenlabs ? await ask("https://api.elevenlabs.io/v1/user/subscription", { "xi-api-key": cfg.elevenlabs }) : { error: "ELEVENLABS_API_KEY is not set" },
+      };
+      res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); return res.end(JSON.stringify(out, null, 2));
+    }
     // Everything a story holds, as one file, so a piece he wants kept can be copied out whole.
     const sj = /^\/admin\/story\/([a-z0-9-]+)\.json$/.exec(path);
     if (sj && req.method === "GET") { const j = records.getJob(sj[1]); res.writeHead(j ? 200 : 404, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); return res.end(JSON.stringify(j || { error: "No such story." }, null, 2)); }

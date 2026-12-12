@@ -13,6 +13,8 @@ function config(env = process.env) {
     // Other makers of models, for the writers' wider funnel (Dec 11, 2026). Either name is read for Google's.
     openai: env.OPENAI_API_KEY || "",
     gemini: env.GEMINI_API_KEY || env.GOOGLE_API_KEY || env.GOOGLE_GENERATIVE_AI_API_KEY || "",
+    // The picture and sound services. Read for the screen, and for the check of what each account has left.
+    runway: env.RUNWAY_API_KEY || "", elevenlabs: env.ELEVENLABS_API_KEY || "",
     recordsKey: env.RECORDS_KEY || "",
     newsShirt: (env.NEWS_SHIRT_ORIGIN || "https://www.smalltalk.pics").replace(/\/+$/, ""),
     adminKey: env.ADMIN_KEY || "",
