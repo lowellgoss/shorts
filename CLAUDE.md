@@ -101,7 +101,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 - `RECORDS_KEY` holds the same value as News Shirt's, which was pasted into a chat on Dec 9. To be replaced on both services at some point.
 - The stance's question about fact was changed for a piece in which a player speaks invented words as a real public figure. He has read that wording and likes it ("truthy, not truth"; stretch and exaggeration are fine) [Dec 10]. A lawyer has not read it. The platforms' own rules on generated video of real people have not been checked, and are to be before anything is posted.
-- The age, gender and look of each of the eight players.
+- The look and background of each of the eight players, and putting age, gender and look on the player sheets (his texts).
 - The four cinematographer formations (advertising, documentary, studio drama, live and broadcast) are a first proposal.
 - From five runs [Dec 11]. The head writer has never killed a piece: five of five shot. Its reaction at the pick was "a laugh" four times of four and at the ruling "a smile" five times of five. Writers gave the same piece under the same or near-same title in four of five stories. First picks by writer: connector 2, witness 2, format thief 1, insister 0. Writers still place the camera in scripts, though only the director is now given the frame.
 - Re-reading the record saved far less than the session estimated: the service keeps it only for calls whose answer form is also the same, so each stage with its own form pays to send it again. The judging model is 60% of the cost in a quarter of the calls.
@@ -117,7 +117,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 - A base beside a set [Dec 11]: the USPS story on GPT 6.2 Sol alone, everything Off against Gen X and Weird, 8 pitches each for 8 cents. His blind ratings: base a smile 1, a flicker 4, nothing 3; set a smile 2, a flicker 4, nothing 2. One pitch apart in eight, too few to call. The head writer gave the same answer on 4 of 16 and was higher on the rest (2 laughs, 10 smiles, no nothing), though its order follows his. Across 90 pitches on two stories he has given no laugh and 9 smiles.
 - Three scripts from his smiles [Dec 11]: Just for the Photo, The Tip Screen and Twenty Dollars of Scarf (USPS), each opened as a test story at the treatment and taken to a script by the page's own stages, $2.16 in all. They sit at The read in Admin beside the real stories (`test: true`). The read, the revision and the ruling were not run. His reaction [Dec 11, evening]: the second and third (The Tip Screen, Twenty Dollars of Scarf) are "funny, cute, a little heartwarming. I like both." He did not name the first. These are the first pieces from the line he has said he likes; both were pitched under Gen X and Weird, and both are two people on a porch.
 - The shape taken out of the house text is still asked for elsewhere: the writers' limit on who speaks to the camera, the insister's and the witness's methods, `step_pitch` ("what one of them is wrong about or stuck with") and the Wrong line of `step_treatment`.
-- Put to him Dec 11 and not ruled on: the eight players' age, gender and look; ElevenLabs for voices; the screen drafts used as first drafts; a model cap of $60; Runway credits of 1,000 for tests, 600 for the company, 3,000 for the first short.
+- Put to him Dec 11 and not ruled on: ElevenLabs for voices; the screen drafts used as first drafts; a model cap of $60; Runway credits of 1,000 for tests, 600 for the company, 3,000 for the first short.
 - Where voices come from (needs tests).
 
 ## Decided
@@ -131,6 +131,8 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 - Two scripts are kept [Dec 11, on his word]: The Tip Screen and Twenty Dollars of Scarf, in `docs/kept/`, and whole as the test stories `48-769871f408-setgenxweird-witnesssol1` and `48-769871f408-setgenxweird-insistersol2` on the volume (`/admin/story/<id>.json`). They are first drafts: the read, the revision and the ruling have not been run.
 - The length is 15 to 30 seconds [his, Dec 11].
+- The eight players' ages [his, Dec 11]: literalist a woman, early 20s; aggrieved a man, mid 20s; proceduralist a woman, late 20s; authority a man, early 30s; plain one a woman, mid 30s; booster a man, early 40s; professional voice a woman, early 50s; convert a man, mid 60s. No lane sits on the face one would guess for it, nor on its mirror: the audience may predict the situation, not the person. Not yet on the player sheets.
+- The spend cap is to be $50 [his, Dec 11]. The service still read $20 at 7:36 pm.
 - The two kept scripts go through the rest of the page (the read, the revision, the ruling) before the screen [Dec 11]. Not run: the cap is spent.
 - The screen is to be built, not tried by hand on the bench first [Dec 11: "I'd rather continue with the build"].
 - No children in a piece [Dec 11]. It is a line on the sheet of facts, so every role is told. The postal piece, ruled to shoot with a child of six in it, cannot be shot as written.

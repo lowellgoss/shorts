@@ -398,3 +398,16 @@ Built: Admin can ask the Runway and ElevenLabs accounts what they have left (`/a
 Read from Runway's pricing page that day: a credit is one cent. Kling 4 is 15.7 credits a second at 720p and 23.5 at 1080p with sound always included; Gen-4.5 is 12 a second; Seedance 2.5 is 30 a second at 720p; a Gen-4 still is 5 or 8 credits; Eleven v4 speech is 5 credits a thousand characters; Eleven music is about a third of a credit a second. Runway's models page says Kling 4 and Seedance 2.5 take image references and run to 30 seconds, that Seedance 2.5 and Wan 3 take sound as a reference, and that custom voices work with the ElevenLabs models through Runway's Voices API. It does not say which model holds a face across shots or how a given line is put in a player's mouth; those are for the tests.
 
 Proposed to him, not ruled on: the eight players' age, gender and look; ElevenLabs for the voices, each player's voice made once; the 14 screen drafts used as first drafts on his go, with the new step texts; a model cap of $60; Runway credits of 1,000 for the tests, 600 for the company and 3,000 for the first short.
+
+## Dec 11, 2026, 7:38 pm: the cap, and the eight players' ages
+
+Lowell at 7:32 pm asked what to lift the spend cap to, "$30? $50?" The session said $50: the cap counts everything since the start, so $30 leaves $10.55 and $50 leaves $30.55. Lowell at 7:33 pm: "Set limit to $50". The session cannot set a Railway variable. Read at the status address at 7:34 and 7:36 pm: the cap still $20, $19.45 spent, 364 calls. Not seen: a cap of $50.
+
+Lowell at 7:33 pm, on the players as proposed at 7:03 pm: "The players are a little stereotypical. Audiences need to see themselves. What's the line between expectation and the flip?" The session's answer: the audience should be able to predict the situation and not the person. Its first eight had put each lane on the face one would guess for it, which tells the joke twice, makes a lane an identity, and shows the viewer a type. The mirror image is the same fault, since the audience then sees the casting. The test put to him for a player's still: can the lane be guessed from the picture, and can it be seen that casting was trying to surprise. Neither should be so.
+
+Lowell at 7:37 pm, on a second list: "The players are still pretty old. half are over 50. 6 of 8 are over 40". (By the session's count five were over 40.) A third list was put to him. Lowell at 7:38 pm: "Let's go with you new list".
+
+Ruled, his: the literalist a woman in her early 20s; the aggrieved a man in his mid 20s; the proceduralist a woman in her late 20s; the authority a man in his early 30s; the plain one a woman in her mid 30s; the booster a man in his early 40s; the professional voice a woman in her early 50s; the convert a man in his mid 60s. Four women, four men; five under 40, two over 50. Said to him with it: with two players over 50, a piece needing two older people together has one casting.
+
+Not done: nothing is written on the player sheets in `prompts/company/`, which are his texts. Each player's look and background are not set. Nothing was run.
+
