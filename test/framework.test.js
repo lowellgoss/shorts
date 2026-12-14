@@ -427,3 +427,34 @@ test("the bench's ear: a sample is sent as sound to a model that takes it, typed
   assert.throws(() => bench.setPicks({ nope: 1 }), /players/);
   assert.equal(bench.setPicks({ players: [{ player: "The plain one", voices: ["Maya"] }], set_aside: [] }).players.length, 1);
 });
+
+test("productions: a story ruled to shoot is a production, and what was made is shown under it only where it was filed", () => {
+  const { makeProductions } = require("../web/productions.js");
+  const store = makeStore(tmp("productions"));
+  const job = { id: "s1", headline: "A headline", state: "ready for the screen", pitches: [{ key: "witness.1", title: "The Piece", pitch: "What happens." }],
+    attempts: [{ pitch: "witness.1", cast: [{ role: "The carrier", player: "plain_one", why: "w" }], script: { place: "A porch.", seconds: 29 }, ruling: { ruling: "shoot" } }] };
+  const records = { jobs: () => [job, { id: "s2", headline: "Still at pitch", state: "open" }] };
+  const file = (name) => ({ name, type: name.endsWith("mp4") ? "video/mp4" : name.endsWith("mp3") ? "audio/mpeg" : "image/png" });
+  const entries = [
+    { id: "v1", label: "a take", files: [file("0.mp4")], production: ["s1"], kind: "video" },
+    { id: "c1", label: "a costume", files: [file("0.png")] },
+    { id: "x1", label: "a stray test", files: [file("0.png")] },
+    { id: "vs1", label: "voice sample: Maya", files: [file("0.mp3")] },
+  ];
+  const runway = { entries: () => entries, file: () => null, cap: () => 1500 };
+  const bench = { heard: () => ({ Claudia: { id: "vs9", file: "0.mp3", accent: "general American" } }), samples: () => entries.filter((e) => e.id === "vs1") };
+  const prompts = { get: () => "Lane.\n\nThe person. A woman in her mid 30s.\n" };
+  const pr = makeProductions({ records, runway, bench, prompts, store });
+  assert.deepEqual(pr.list().map((x) => x.title), ["The Piece"]);
+  assert.throws(() => pr.file({ c1: { kind: "hat", productions: ["s1"] } }), /kind/);
+  pr.file({ c1: { kind: "costume", productions: ["s1", "s9"] } });
+  const v = pr.view("s1");
+  assert.deepEqual(v.videos.map((e) => e.id), ["v1"], "filed by the call itself");
+  assert.deepEqual(v.costumes.map((e) => e.id), ["c1"], "filed by hand");
+  assert.equal(v.cast[0].voice, "Claudia"); assert.equal(v.cast[0].person, "A woman in her mid 30s.");
+  assert.deepEqual(pr.unfiled().map((e) => e.id), ["x1"], "a voice sample is not shown among the tests");
+  const html = pr.html({ p: "s1", tab: "cast", account: { gone: 10 } });
+  assert.ok(html.includes("The Piece") && html.includes("Claudia") && !html.includes("Maya"));
+  for (const [k] of pr.TABS) assert.ok(pr.html({ p: "s1", tab: k }).includes(`tab=${k}`));
+  assert.ok(pr.html({ p: "tests" }).includes("a stray test")); assert.ok(pr.html({ p: "company" }).includes("plain one"));
+});

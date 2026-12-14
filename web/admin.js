@@ -11,16 +11,16 @@ const STAGE_NAMES = {
   script_revision: "Script, revised", ruling: "The head writer's ruling", screen: "Ready for the screen",
 };
 
-function makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings, runway, bench }) {
+function makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings, runway, bench, productions }) {
   const token = () => crypto.createHash("sha256").update(`shorts-admin:${cfg.adminKey}`).digest("hex");
   const same = (a, b) => a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
   const cookieOf = (req) => Object.fromEntries(String(req.headers.cookie || "").split(";").map((p) => p.trim().split("=")).filter((p) => p.length === 2));
   const signedIn = (req) => !!cfg.adminKey && same(String(cookieOf(req).shorts_admin || ""), token());
   const working = new Map(); // story id -> the stage being run now. In memory: a restart forgets it, and the step with it.
 
-  const shell = (title, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>${esc(title)}</title>
+  const shell = (title, body, wide = false) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>${esc(title)}</title>
 <style>
-  body { margin: 0 auto; max-width: 980px; padding: 24px 20px 80px; font: 15px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #fafaf8; }
+  body { margin: 0 auto; max-width: ${wide ? 1280 : 980}px; padding: 24px 20px 80px; font: 15px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #fafaf8; }
   h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 17px; margin: 32px 0 8px; border-bottom: 1px solid #ddd; padding-bottom: 4px; } h3 { font-size: 15px; margin: 20px 0 6px; }
   nav a { margin-right: 16px; } a { color: #0b57d0; } table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid #e6e6e2; vertical-align: top; }
   th { font-weight: 600; font-size: 13px; color: #555; } .dim { color: #777; } .warn { color: #a14a00; } .ok { color: #1a6b2f; }
@@ -28,7 +28,7 @@ function makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings, 
   dl { margin: 0; } dt { font-weight: 600; font-size: 13px; color: #555; margin-top: 8px; } dd { margin: 0 0 0 0; white-space: pre-wrap; } ol, ul { margin: 4px 0; padding-left: 22px; }
   .card { background: #fff; border: 1px solid #e2e2dc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; } input[type=password] { font: inherit; padding: 6px 8px; width: 280px; } input[type=text], select { font: inherit; padding: 5px 8px; } textarea { font: inherit; width: 100%; box-sizing: border-box; padding: 8px; min-height: 130px; } details { margin: 6px 0; } summary { cursor: pointer; }
 </style></head><body>
-<nav><a href="/admin">Shorts</a><a href="/admin/texts">Texts</a><a href="/admin/settings">Settings</a><a href="/admin/bench">Bench</a><a href="/admin/triage">Triage</a><a href="/" target="_blank">The feed</a></nav>
+<nav><a href="/admin">Shorts</a><a href="/admin/texts">Texts</a><a href="/admin/settings">Settings</a><a href="/admin/bench">Productions</a><a href="/admin/triage">Triage</a><a href="/" target="_blank">The feed</a></nav>
 ${body}</body></html>`;
 
   // Anything the line has made, shown plainly: names as labels, lists as lists.
@@ -208,24 +208,13 @@ ${SETTINGS.parts.map(part).join("")}`);
     // sent as it is written, counted against the credit cap, followed to its end, and what it made is kept on the
     // volume. Signed in only. See runway.js.
     if (path === "/admin/bench" && req.method === "GET") {
-      const es = runway.entries().filter((e) => (e.files || []).some((f) => f.name)).reverse();
-      const media = (e, f) => { const u = `/admin/bench/file/${e.id}/${f.name}`; return /^image\//.test(f.type) ? `<a href="${u}"><img src="${u}" loading="lazy" style="max-height:420px;max-width:100%"></a>` : /^video\//.test(f.type) ? `<video src="${u}" controls preload="metadata" style="max-height:420px;max-width:100%"></video>` : `<audio src="${u}" controls preload="metadata"></audio>`; };
-      const st = runway.status();
-      const acct = await runway.gone();
-      const heard = bench.heard(), picks = bench.picks();
-      const voice = (n) => { const h = heard[n] || {}; return `<td style="width:33%"><b>${esc(n)}</b>${h.file ? `<br><audio src="/admin/bench/file/${h.id}/${h.file}" controls preload="none" style="width:100%"></audio>` : ""}<br><span class="dim">${h.error ? esc(h.error) : esc([h.sounds_like, h.apparent_age, h.accent].filter(Boolean).join(", "))}${h.quality ? `<br>${esc(h.quality)}` : ""}</span></td>`; };
-      // The company: each player's plate beside the voice he picked. A plate is the newest still labeled for
-      // that player; the voice and its sample come from the company file and the samples.
-      const company = require("./company.json").players;
-      const ORDER = ["literalist", "aggrieved", "proceduralist", "authority", "plain_one", "booster", "professional_voice", "convert"];
-      const all = runway.entries();
-      // The approved plate is the one the company file names; before one is named, the newest still for the player.
-      const plateOf = (id) => { const named = (company[id] || {}).plate; return (named && all.find((e) => e.id === named.entry && (e.files || []).some((f) => f.name))) || all.filter((e) => e.label === `company plate: ${id}` && (e.files || []).some((f) => f.name)).pop(); };
-      const personOf = (id) => { const t = prompts.get(`company/${id}`) || ""; const m = /The person\. ([^\n]+)/.exec(t); return m ? m[1] : ""; };
-      const anyPlate = ORDER.some((id) => plateOf(id));
-      const troupe = anyPlate ? `<h2>The company</h2><p class="dim">Each player's plate, the still every later shot is built from, beside the voice picked for them. The voice sample says one test line.</p><div style="display:flex;flex-wrap:wrap;gap:10px">${ORDER.map((id) => { const e = plateOf(id), v = (company[id] || {}).voice || "", h = heard[v] || {}; return `<div class="card" style="width:215px;margin:0;box-sizing:border-box"><h3 style="margin-top:0">${esc(id.replace(/_/g, " "))}</h3>${e ? `<a href="/admin/bench/file/${e.id}/${e.files[0].name}"><img src="/admin/bench/file/${e.id}/${e.files[0].name}" loading="lazy" style="width:100%"></a>` : `<p class="warn">No plate yet.</p>`}<p style="margin:6px 0"><b>Voice: ${esc(v || "none")}</b></p>${h.file ? `<audio src="/admin/bench/file/${h.id}/${h.file}" controls preload="none" style="width:100%"></audio>` : ""}<p class="dim" style="font-size:13px">${esc(personOf(id))}</p></div>`; }).join("")}</div>` : "";
-      const voices = picks ? `<h2>Voices, by player</h2><p class="dim">Every sample says the same line. The words under a name are what a model that takes sound said it heard; the build session cannot hear. Set ${esc(String(picks.at).slice(0, 16).replace("T", " "))}.</p>${picks.players.map((p) => `<div class="card"><h3>${esc(p.player)}</h3><p class="dim">${esc(p.described || "")}</p><table><tr>${p.voices.map(voice).join("")}</tr></table></div>`).join("")}${(picks.set_aside || []).length ? `<details><summary>Set aside (${picks.set_aside.length})</summary><ul>${picks.set_aside.map((x) => `<li><b>${esc(x.name)}</b>: ${esc(x.why)}</li>`).join("")}</ul></details>` : ""}<h2>Everything made</h2>` : "";
-      return send(res, 200, shell("The bench", `<h1>The bench</h1><p class="dim">Tests of the tools, newest first. ${acct.gone === null ? "The account could not be read" : `${acct.gone} credits gone from the account`} of a cap of ${st.cap_credits} (the ledger's own count, which runs high when calls overlap, is ${st.counted_credits}). Whole record: <a href="/admin/bench.json">bench.json</a>.</p>${troupe}${voices}${es.map((e) => `<div class="card"><h3>${esc(e.label)}</h3><p class="dim">${esc(e.model || e.path)} · ${Number.isFinite(e.credits) ? `${e.credits} credits` : `about ${e.estimate} credits`}${e.seconds ? ` · ${e.seconds} s to make` : ""} · ${esc(String(e.at).slice(0, 16).replace("T", " "))}</p>${e.files.filter((f) => f.name).map((f) => media(e, f)).join(" ")}</div>`).join("") || "<p>Nothing has been made yet.</p>"}`));
+      const q = new URL(req.url, "http://x").searchParams;
+      return send(res, 200, shell("Productions", productions.html({ p: q.get("p") || "", tab: q.get("tab") || "", account: await runway.gone() }), true));
+    }
+    // Filing what was made under a production and a kind (see productions.js).
+    if (path === "/admin/bench/filed" && req.method === "POST") {
+      try { const m = productions.file(JSON.parse(await textOf(req, 2e5))); res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify({ ok: true, filed: Object.keys(m).length })); }
+      catch (e) { res.writeHead(400, { "content-type": "application/json" }); return res.end(JSON.stringify({ error: String(e.message || e) })); }
     }
     if (path === "/admin/bench.json" && req.method === "GET") {
       const g = await runway.gone();

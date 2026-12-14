@@ -20,6 +20,7 @@ const { makeRunway } = require("./runway.js");
 const { makeBench } = require("./bench.js");
 const { makeFeed } = require("./feed.js");
 const { makeAdmin } = require("./admin.js");
+const { makeProductions } = require("./productions.js");
 
 const STARTED = new Date().toISOString();
 
@@ -36,7 +37,8 @@ function makeApp(env = process.env, { fetchImpl = fetch } = {}) {
   const bucket = makeBucket({ cfg });
   const feed = makeFeed({ store });
   const runway = makeRunway({ cfg, store, fetchImpl });
-  const admin = makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings, runway, bench: makeBench({ runway, model, store }) });
+  const bench = makeBench({ runway, model, store });
+  const admin = makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings, runway, bench, productions: makeProductions({ records, runway, bench, prompts, store }) });
 
   // Counts only. No value, no path, no story's words.
   function status() {

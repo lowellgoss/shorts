@@ -84,10 +84,10 @@ function makeRunway({ cfg, store, fetchImpl = fetch, wait = (ms) => new Promise(
   }
 
   // A call that can spend. It is refused before it leaves if it would pass the cap by either count.
-  async function run({ label, path: p, body, estimate, method = "POST" }) {
+  async function run({ label, path: p, body, estimate, method = "POST", production, kind }) {
     p = clean(p); method = String(method).toUpperCase();
     const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-    const base = { id, at: new Date().toISOString(), label: String(label || "").slice(0, 120), path: p, method, model: (body && body.model) || "", estimate: Number(estimate) };
+    const base = { id, at: new Date().toISOString(), label: String(label || "").slice(0, 120), path: p, method, model: (body && body.model) || "", estimate: Number(estimate), ...(production ? { production: [].concat(production).map(String) } : {}), ...(kind ? { kind: String(kind) } : {}) };
     if (!allowed(p)) throw new Error(`Not a call this line makes: ${p}`);
     if (!Number.isFinite(base.estimate) || base.estimate < 0) throw new Error("Say what the call is expected to cost, in credits.");
     if (!cap()) { note({ ...base, status: "refused", why: "No cap is set." }); throw new Error("No cap is set for Runway, so nothing may be spent."); }
