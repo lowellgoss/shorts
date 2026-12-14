@@ -1,0 +1,13 @@
+{
+  "note": "Facts about the eight players that code owns. The voice is one of Runway's named voices, picked by Lowell by ear on Dec 14, 2026 from samples of all 49. A player's age, look and lane are his texts, in prompts/company/.",
+  "players": {
+    "literalist": { "voice": "Miriam" },
+    "aggrieved": { "voice": "Noah" },
+    "proceduralist": { "voice": "Leslie" },
+    "authority": { "voice": "Bernard" },
+    "plain_one": { "voice": "Claudia" },
+    "booster": { "voice": "Vincent" },
+    "professional_voice": { "voice": "Serene" },
+    "convert": { "voice": "Clint" }
+  }
+}

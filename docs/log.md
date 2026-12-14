@@ -505,3 +505,11 @@ Where it is not to be trusted, as the session reads it: it called 43 of 49 a "yo
 
 Put forward, three a player, from what was heard: literalist Miriam, Kiana, Wanda; aggrieved Billy, Mark, Noah; proceduralist Myrna, Katie, Leslie; authority Elias, Bernard, Jack; plain one Maya, Maggie, Claudia; booster Clint, Brodie, Vincent; professional voice Eleanor, Sandra, Serene; convert Frank, Malachi, James. Kylie and Rusty, in the first proposal, are out: one heard as Australian, one as a character voice. Not ruled on.
 
+## Dec 14, 2026, 2:47 pm: the eight voices, his picks by ear
+
+Lowell, after listening on the Bench: "Literalist - Miriam. Aggrieved - Noah. Proceduralist - Leslie. Authority - Bernard. Plain - Claudia. Booster - Vincent. Professional - Serene. Convert - Clint".
+
+Ruled, his: the literalist is Miriam; the aggrieved Noah; the proceduralist Leslie; the authority Bernard; the plain one Claudia; the booster Vincent; the professional voice Serene; the convert Clint. Seven are from the three put forward for that player; Clint was put forward for the booster and he gave it to the convert. Of the session's eight first picks he took one (Miriam).
+
+Done: the picks are in `web/company.json`, a file of facts code owns. Nothing reads it yet. Nothing was run. Not seen: any of these voices on a take.
+
