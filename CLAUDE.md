@@ -27,6 +27,7 @@ The framework [Dec 10]. It can read News Shirt, keep state, count spending again
 | Admin | By stage, at `/admin`, opened with `ADMIN_KEY`. Read News Shirt, take one step on a story, see everything a story has made, see which texts exist, take every kept record as one file (`/admin/records.json`), and take the ledger of counted calls (`/admin/ledger.json`). Triage is a page that says nothing can reach it yet | `web/admin.js` |
 | The feed | `/`: finished shorts, one to a screen. Empty | `web/feed.js` |
 | The bucket | The way in and a check that it answers. Nothing is written to it | `web/bucket.js` |
+| Runway | The way in to the pictures, video and voices [Dec 14]. A call that can spend says what it should cost and is refused at the credit cap, by the ledger or by what the account says has gone. A task is followed to its end and what it made is copied to the volume. `RUNWAY_CAP_CREDITS`, 1,000 unless set | `web/runway.js` |
 
 Nothing runs by itself: News Shirt is read when he asks in Admin, and a story moves one stage when he asks. There is no clock.
 
@@ -80,13 +81,15 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 ## How to work on it
 
-- One Node server. One dependency, the S3 client for the bucket. `npm test` runs the tests (15, about a second; run in the workspace on Node 22); they use stand-ins for News Shirt and the model, in `testkit/`.
+- One Node server. One dependency, the S3 client for the bucket. `npm test` runs the tests (16, about a second; run in the workspace on Node 22); they use stand-ins for News Shirt and the model, in `testkit/`.
 - Every push to `main` redeploys the service. So does changing a variable.
 - A "Deploy Crashed" notice on a deploy is most likely the old deployment being stopped, not the new one failing (News Shirt, Nov 22). Three things stop it: the server leaves with code 0 when told to stop (in `web/server.js`, Dec 10); a Custom Start Command of `node web/server.js` in Railway; `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` set to 10. To tell which deployment is serving, read `built` in `/api/status`.
 - Status, no sign-in, counts only: `/api/status`.
 - The build session cannot see Railway or server logs. It can reach smalltalk.pics and shorts.smalltalk.pics from its own network [allowed by him, Dec 10], so it reads the status addresses itself. It holds no key. It can work Admin through the browser pane of the Claude app when he is signed in there; it presses what reads or checks, and asks before any step that spends.
 
 ## A one-off to remove
+
+- The bench [Dec 14]: `/admin/bench`, `/admin/bench.json`, `/admin/bench/run`, `/admin/bench/ask`, `/admin/bench/follow/<id>` and `/admin/bench/file/...` in `web/admin.js`. Sends a Runway call as written, for the tests of the tools. Remove when the screen's stages make their own calls; `web/runway.js` stays.
 
 - `develop` in `web/page.js` and `/admin/develop/<story>` in `web/admin.js` [Dec 11]: opens a pitch from a test set as a story at the treatment. With it, the three test stories on the USPS record. Two of the three are kept pieces (below) and are not to be removed with it.
 
@@ -101,7 +104,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 - `RECORDS_KEY` holds the same value as News Shirt's, which was pasted into a chat on Dec 9. To be replaced on both services at some point.
 - The stance's question about fact was changed for a piece in which a player speaks invented words as a real public figure. He has read that wording and likes it ("truthy, not truth"; stretch and exaggeration are fine) [Dec 10]. A lawyer has not read it. The platforms' own rules on generated video of real people have not been checked, and are to be before anything is posted.
-- The look and background of each of the eight players: eight descriptions were put to him in chat [Dec 11, 8:10 pm], not ruled on. Putting age, look and voice on the player sheets (his texts) waits on that.
+- From the first tests of the tools [Dec 14], his to rule on: whether the players' voices are Runway's named voices (the only kind that can be put on a take after it is shot) or made ones (50 credits each, speech only); `gpt_image_2` for the plates; a reference for clothes, since a postal uniform came out as a police one twice. His own look and listen at `/admin/bench` has not happened.
 - The four cinematographer formations (advertising, documentary, studio drama, live and broadcast) are a first proposal.
 - From five runs [Dec 11]. The head writer has never killed a piece: seven of seven shot by Dec 11, 10:50 pm (five of five at this count). Its reaction at the pick was "a laugh" four times of four and at the ruling "a smile" five times of five. Writers gave the same piece under the same or near-same title in four of five stories. First picks by writer: connector 2, witness 2, format thief 1, insister 0. Writers still place the camera in scripts, though only the director is now given the frame.
 - Re-reading the record saved far less than the session estimated: the service keeps it only for calls whose answer form is also the same, so each stage with its own form pays to send it again. The judging model is 60% of the cost in a quarter of the calls.
@@ -117,8 +120,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 - A base beside a set [Dec 11]: the USPS story on GPT 6.2 Sol alone, everything Off against Gen X and Weird, 8 pitches each for 8 cents. His blind ratings: base a smile 1, a flicker 4, nothing 3; set a smile 2, a flicker 4, nothing 2. One pitch apart in eight, too few to call. The head writer gave the same answer on 4 of 16 and was higher on the rest (2 laughs, 10 smiles, no nothing), though its order follows his. Across 90 pitches on two stories he has given no laugh and 9 smiles.
 - Three scripts from his smiles [Dec 11]: Just for the Photo, The Tip Screen and Twenty Dollars of Scarf (USPS), each opened as a test story at the treatment and taken to a script by the page's own stages, $2.16 in all. They sit at The read in Admin beside the real stories (`test: true`). The read, the revision and the ruling were not run. His reaction [Dec 11, evening]: the second and third (The Tip Screen, Twenty Dollars of Scarf) are "funny, cute, a little heartwarming. I like both." He did not name the first. These are the first pieces from the line he has said he likes; both were pitched under Gen X and Weird, and both are two people on a porch.
 - The shape taken out of the house text is still asked for elsewhere: the writers' limit on who speaks to the camera, the insister's and the witness's methods, `step_pitch` ("what one of them is wrong about or stuck with") and the Wrong line of `step_treatment`.
-- Put to him Dec 11 and not ruled on: ElevenLabs for voices; the screen drafts used as first drafts; a model cap of $60; Runway credits of 1,000 for tests, 600 for the company, 3,000 for the first short.
-- Where voices come from (needs tests).
+- Put to him Dec 11 and not ruled on: the screen drafts used as first drafts; Runway credits of 600 for the company and 3,000 for the first short.
 
 ## Decided
 
@@ -131,8 +133,10 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 - Two scripts are kept [Dec 11, on his word]: The Tip Screen and Twenty Dollars of Scarf, in `docs/kept/`, and whole as the test stories `48-769871f408-setgenxweird-witnesssol1` and `48-769871f408-setgenxweird-insistersol2` on the volume (`/admin/story/<id>.json`). Both went through the read, the revision and the ruling [Dec 11, 10:50 pm, $1.62]: both ruled to shoot, a smile each, the stance holds, 29 seconds each; the revised scripts are in `docs/kept/` and both stories are ready for the screen. Their casts stand as the eight now are [his, Dec 14]: the homeowner is the booster, a man; the Scarf's carrier is the plain one, a woman; the knitter is the literalist, in her early 20s. The scripts are not edited by hand; the director's plan carries the names and pronouns.
 - A part bends to the player, never the player to the part [his, Dec 14]: the company is cast as it is, and a role becomes whoever plays it. Photoreal video cannot ask the audience to take a young player as an old one.
+- The voices are ElevenLabs', each player's made once [his yes, Dec 14]. Runway carries those models and its Voices API, so the project's own ElevenLabs key is not needed for it.
+- The tests of the tools run under a cap of 1,000 Runway credits [his yes, Dec 14]. 316 gone by 2:05 pm.
 - The length is 15 to 30 seconds [his, Dec 11].
-- The eight players' ages [his, Dec 11]: literalist a woman, early 20s; aggrieved a man, mid 20s; proceduralist a woman, late 20s; authority a man, early 30s; plain one a woman, mid 30s; booster a man, early 40s; professional voice a woman, early 50s; convert a man, mid 60s. No lane sits on the face one would guess for it, nor on its mirror: the audience may predict the situation, not the person. Not yet on the player sheets.
+- The eight players' ages [his, Dec 11]: literalist a woman, early 20s; aggrieved a man, mid 20s; proceduralist a woman, late 20s; authority a man, early 30s; plain one a woman, mid 30s; booster a man, early 40s; professional voice a woman, early 50s; convert a man, mid 60s. No lane sits on the face one would guess for it, nor on its mirror: the audience may predict the situation, not the person. On the player sheets since Dec 14, with look and voice, as "The person" [his yes, Dec 14].
 - The spend cap is $50 [his, Dec 11], read at the status address at 10:45 pm.
 - The two kept scripts go through the rest of the page (the read, the revision, the ruling) before the screen [Dec 11]. Done that night.
 - The screen is to be built, not tried by hand on the bench first [Dec 11: "I'd rather continue with the build"].
