@@ -1,6 +1,6 @@
 # screen/sound
 
-From his interview of Dec 10. Draft 1. Ruled: a sound break comes only where the script or the editor calls for one, so the break part is about how to make one, not whether to add one. The screen is not built, so no code asks for this text yet. First draft, Dec 10, 2026. Not read by any code while it sits in drafts. His to cut and correct; it moves up to `prompts/` only on his OK. Everything above the line of dashes is a note for people and is not sent to a model.
+From his interview of Dec 10. Draft 1. Ruled: a sound break comes only where the script or the editor calls for one, so the break part is about how to make one, not whether to add one. First draft, Dec 10, 2026. His to cut and correct; Everything above the line of dashes is a note for people and is not sent to a model. In place since Dec 14, 2026, on his word ("I think these are pretty good. Let's move forward with them").
 
 ---
 

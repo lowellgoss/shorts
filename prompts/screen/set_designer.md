@@ -1,6 +1,6 @@
 # screen/set_designer
 
-No interview of its own. Drafted from the same statements as the costume designer, and from his remark that sketch sets look budget and film sets look real. The screen is not built, so no code asks for this text yet. First draft, Dec 10, 2026. Not read by any code while it sits in drafts. His to cut and correct; it moves up to `prompts/` only on his OK. Everything above the line of dashes is a note for people and is not sent to a model.
+No interview of its own. Drafted from the same statements as the costume designer, and from his remark that sketch sets look budget and film sets look real. First draft, Dec 10, 2026. His to cut and correct; Everything above the line of dashes is a note for people and is not sent to a model. In place since Dec 14, 2026, on his word ("I think these are pretty good. Let's move forward with them").
 
 ---
 

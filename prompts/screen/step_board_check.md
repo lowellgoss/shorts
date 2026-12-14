@@ -1,6 +1,6 @@
 # screen/step_board_check
 
-What continuity is asked for before the shoot: the first frames, seen together. First draft, Dec 14, 2026, written by the build session with no interview behind it. Not read by any code while it sits in drafts. His to cut and correct; it moves up to `prompts/screen/` only on his OK. Everything above the line of dashes is a note for people and is not sent to a model.
+What continuity is asked for before the shoot: the first frames, seen together. First draft, Dec 14, 2026, written by the build session with no interview behind it. His to cut and correct; Everything above the line of dashes is a note for people and is not sent to a model. In place since Dec 14, 2026, on his word ("I think these are pretty good. Let's move forward with them").
 
 ---
 

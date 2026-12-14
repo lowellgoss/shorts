@@ -1,6 +1,6 @@
 # screen/editor_detail
 
-One of the three editors: the one who cuts for the detail and the frame. The formation is new. The screen is not built, so no code asks for this text yet. First draft, Dec 10, 2026. Not read by any code while it sits in drafts. His to cut and correct; it moves up to `prompts/` only on his OK. Everything above the line of dashes is a note for people and is not sent to a model.
+One of the three editors: the one who cuts for the detail and the frame. The formation is new. First draft, Dec 10, 2026. His to cut and correct; Everything above the line of dashes is a note for people and is not sent to a model. In place since Dec 14, 2026, on his word ("I think these are pretty good. Let's move forward with them").
 
 ---
 

@@ -683,3 +683,11 @@ Lowell, reading the doc. 6:48 pm, on the eye's "who they are and what they are u
 6:49 pm, on the last line of `step_plan` ("the piece as you would cut it today, shot by shot"): "Should this be in the Director's instructions or reserved for the Editor?" The session: the animatic needs an order before anything is shot, so the director gives one, but the draft made the director the first editor and the build handed that order to the editors. 6:51 pm: "1. Agreed. Please change. 2. Agreed."
 
 Changed, in the drafts and in his doc: `step_plan` now ends "Last, an order for the animatic: which shot you expect to be on for each line, so the piece can be seen before it is shot. The editors will make their own." The editors are no longer handed the planned order (`web/screen.js`), and `step_edit` no longer says they have it. 19 tests pass. Seen in the pane's context, not read: he has made two edits of his own in the doc; they are to be read back into the files before anything moves up.
+
+## Dec 14, 2026, 6:55 pm: the screen's 30 texts moved up
+
+Lowell, 6:53 pm: "Ok. I think these are pretty good. Let's move forward with them."
+
+Read from his doc before the move: he had changed the eye himself, to "tells us who they are and where they stand, before they speak" (the first of the three wordings offered). That is in the file as he wrote it. He did not change the set designer's "what they are up against", and it was left.
+
+Moved: all 30 from `prompts/drafts/screen/` to `prompts/screen/`, each note for people saying when and on what word. With the real texts, no text the screen asks for is missing. 19 tests pass. Nothing was run: no production has been taken onto the screen.
