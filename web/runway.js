@@ -89,7 +89,9 @@ function makeRunway({ cfg, store, fetchImpl = fetch, wait = (ms) => new Promise(
     if (!r.ok) { note({ ...base, status: "turned away", http: r.status, answer: r.body }); return { id, ok: false, status: r.status, answer: r.body }; }
     // A generation answers with a task to follow. A voice or a saved player answers with the thing itself.
     const isTask = !/^(voices|avatars)(\/|$)/.test(p) && r.body && typeof r.body.id === "string";
-    const e = note({ ...base, status: isTask ? "started" : "made", task: isTask ? r.body.id : "", answer: isTask ? undefined : r.body, balance_before: before.now });
+    // Runway says what it expects a call to cost when it takes one. That figure is kept in place of the caller's.
+    const said = r.body && r.body.estimatedCost && Number.isFinite(r.body.estimatedCost.credits) ? r.body.estimatedCost.credits : null;
+    const e = note({ ...base, estimate: said === null ? base.estimate : said, asked_at: base.estimate, status: isTask ? "started" : "made", task: isTask ? r.body.id : "", answer: isTask ? undefined : r.body, balance_before: before.now });
     if (isTask) follow(e).catch((err) => note({ id, status: "lost", why: String(err.message || err).slice(0, 300) }));
     else settle(id, before.now).catch(() => {});
     return { id, ok: true, task: e.task, answer: r.body };
