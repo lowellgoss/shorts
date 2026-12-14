@@ -473,3 +473,11 @@ Not tested: the same player across two different shots in different clothes and 
 
 What this means for the plan, as the session reads it, not ruled on: the players' voices may be better taken from Runway's named voices than made, since only those can be put on a take after it is shot; plates want `gpt_image_2`, not `gen4_image`; clothes need a reference of their own.
 
+## Dec 14, 2026, 2:02 pm: three changes to the plan, on his yes
+
+Put to him at 2:05 pm from the tests: take each player's voice from Runway's named voices, not a made one; make the plates on `gpt_image_2`; add a still of the costume as a reference beside the player. Lowell: "1. Yes 2. Yes 3. Yes", and "Where can I see and hear the material developed?"
+
+Ruled, his: the players' voices are Runway's named voices, one a player (this replaces "each player's voice made once" of 1:30 pm); the plates are made on `gpt_image_2`; a costume still goes in as a reference with the player.
+
+Answered: Admin, the Bench tab (`/admin/bench`), signed in. Read through the pane: the page lists what was made, with the clips and the sound playable. Not seen: which of the named voices fits which player, which is his to hear; his own look and listen.
+
