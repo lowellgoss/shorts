@@ -101,3 +101,38 @@ He comes down the path toward us, large in the frame, ears red, the stub at his 
 THE KNITTER: Your birthday is a separate occasion.
 
 He does not turn. His hand goes to the stub, and he walks out past us toward the idling truck.
+
+
+## With the place and the opening (Dec 14, 2026, 4:40 pm)
+
+One pass by its writer after the script's form gained a place and an opening, then one cold read. The writer left the carrier neither a man nor a woman. 29 seconds. The cold reader put everyone where the page has them, and said it had to fill in which side of the door the chair is on and whether the carrier is a man or a woman.
+
+The place: The small wooden front porch of a one-story house on a residential street, a gray December afternoon. Behind the porch is the house's front door, closed, with a painted wooden porch chair to one side of it and a wicker basket on the boards beside the chair. A porch railing runs along both sides. At the front edge of the porch, three wooden steps go down to a straight concrete path that runs across a bare, frosted lawn to the curb. A white mail truck sits at the curb at the end of the path, engine idling, its driver's door open. The only way in and out is the path between the steps and the truck.
+
+The opening: The mail carrier stands on the porch at the top of the steps, back to the street and the idling truck, facing the front door, arms held slightly out from the sides like someone at a fitting. A striped hand-knitted scarf lies once over the back of the carrier's neck: a short end on one shoulder and one long tail hanging down the front to below the knees, one stripe of color for each day. The mail bag hangs at the carrier's hip. The knitter stands on the porch an arm's length away, between the carrier and the front door, facing the carrier. She has pins held in her mouth, a tape measure around her neck and a small open notebook in one hand. The porch chair is empty behind her; the basket beside it holds a large ball of the same yarn and a pair of knitting needles.
+
+THE MAIL CARRIER: It's lovely. We're not really meant to take anything over twenty dollars, or... anyway.
+
+The mail carrier smiles, waiting for the knitter to wave it off. The knitter nods once, as if a measurement has been confirmed, and takes the pins out of her mouth.
+
+THE KNITTER: Twenty dollars. Sunday and Monday, then.
+
+The knitter bends, takes the bottom end of the scarf at the carrier's knees and pulls. Rows unravel. The hem rises off the carrier's knees and loose yarn pools on the porch boards at the carrier's boots.
+
+THE KNITTER: Friday.
+
+The mail carrier shifts weight back toward the top step and the truck. Without looking up from the notebook, the knitter gives the yarn a small tug. The carrier settles back in place, arms out.
+
+THE KNITTER: Thursday. Wednesday. Tuesday was a long one.
+
+One long pull. A fat stripe unravels and the hem jumps from the carrier's chest up to the collar.
+
+Two short stripes are left. The knitter steps in close, ties them off in a stub that barely meets at the carrier's throat, and pats it once. The mail carrier looks down at it. Silence, held.
+
+THE MAIL CARRIER: Thank you. Really, I...
+
+The mail carrier turns, goes down the three steps and walks along the path toward the curb, ears red, the stub at the throat. Behind, on the porch, the knitter sits down in the porch chair by the door, lifts the big ball of yarn and the needles from the basket, and starts casting on.
+
+THE KNITTER: Your birthday is a separate occasion.
+
+The mail carrier does not turn. A hand goes up to the stub, and the carrier keeps walking down the path to the idling truck.

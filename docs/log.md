@@ -583,3 +583,18 @@ Lowell at 4:24 pm, asked whether the session should draft the changes to the tex
 
 Drafted, in `prompts/drafts/staging/`, read by no code: the script step with three paragraphs added (set the scene so it could be walked into, with what is on each side and where each person is, faces and holds; a move says from where and to where; where the camera stands is not the writer's to say); the script revision with one paragraph added (where the reader put someone wrong or filled it in, the place is not on the page); the cold read with one question added, Placed. Proposed with them, not built: two fields at the head of the script's form, the place and the opening, and one field on the cold read, placed. Put to him in chat. Nothing in `prompts/` or in the forms was changed. Nothing was run.
 
+## Dec 14, 2026, 4:40 pm: the script carries the place; tried on the two kept scripts
+
+Lowell at 4:27 pm, on the three drafted texts and the form changes: "Let's go with them and try them".
+
+Done: the three texts are in use as drafted, each with a dated note above the dashes: the script step (three paragraphs added; "Use few words" is now "Use few words in the lines"), the script revision (one paragraph), the cold read (one question, Placed). The script's form opens with two fields, the place and the opening; the cold read has a field, placed. The drafts folder for them is gone. 17 tests pass.
+
+Tried: a one-off, `restage` in `web/page.js` and `/admin/restage/<story>`, gave each kept script one pass by its own writer to gain a place and an opening, with a note to change no line of speech and no beat that did not need it, and then one cold read. 4 calls, $0.71. $21.99 spent of $50. Both stories stay at ready for the screen; the script before the pass is kept beside the new one.
+
+What came back:
+- The Tip Screen. The place: a small brick house's porch, the front door open behind it on a lit hallway, four steps down to the walk and the street, a neighbor's porch in view two houses down to her left. The opening: she is at the top of the steps with her back to the street, facing the open door; he is just outside his doorway, an arm's length off, facing her. Every hand is accounted for. The writer, handed the booster as he now is, made the homeowner Carl and the sign CLAY BY CARL without being asked; it also gave her "a USPS winter jacket and cap". 29 seconds.
+- Twenty Dollars of Scarf. The place: a one-story house's wooden porch, the door closed behind it, a chair and a basket of yarn beside the door, three steps and a path to the curb where the truck idles. The opening: the carrier at the top of the steps, back to the truck, facing the door; the knitter between the carrier and the door. The writer left the carrier neither a man nor a woman. 29 seconds.
+- The cold reader, asked where it put everyone, gave back both scenes as written, and said where it had filled in: on the first, which way "left" is once she has turned round, and which way the scanner faced; on the second, which side of the door the chair is on and whether the carrier is a man or a woman. Those are the gaps a shoot would have filled its own way.
+
+Seen and not acted on: both are still at 29 seconds of 30; the cut-off line in The Tip Screen still ends in a dash; the writer changed the names on its own where the ruling of 12:56 pm left that to the director's plan. Not seen: his reading of the two; a shot made from either.
+
