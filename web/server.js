@@ -16,6 +16,7 @@ const { makeRecords } = require("./records.js");
 const { makePage } = require("./page.js");
 const { makeSettings } = require("./settings.js");
 const { makeBucket } = require("./bucket.js");
+const { makeRunway } = require("./runway.js");
 const { makeFeed } = require("./feed.js");
 const { makeAdmin } = require("./admin.js");
 
@@ -33,7 +34,8 @@ function makeApp(env = process.env, { fetchImpl = fetch } = {}) {
   const page = makePage({ cfg, prompts, model, records, settings });
   const bucket = makeBucket({ cfg });
   const feed = makeFeed({ store });
-  const admin = makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings });
+  const runway = makeRunway({ cfg, store, fetchImpl });
+  const admin = makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings, runway });
 
   // Counts only. No value, no path, no story's words.
   function status() {
@@ -53,6 +55,7 @@ function makeApp(env = process.env, { fetchImpl = fetch } = {}) {
       stories: { opened: jobs.length, held: jobs.filter((j) => j.held).length, by_stage: by },
       settings: settings.status(),
       spend: cost.summary(),
+      runway: runway.status(),
     };
   }
 
@@ -70,7 +73,7 @@ function makeApp(env = process.env, { fetchImpl = fetch } = {}) {
       res.end("Something went wrong.\n");
     }
   }
-  return { cfg, store, cost, prompts, model, records, settings, page, bucket, feed, admin, status, handle };
+  return { cfg, store, cost, prompts, model, records, settings, page, bucket, feed, runway, admin, status, handle };
 }
 
 function start() {

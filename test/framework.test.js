@@ -351,3 +351,43 @@ test("settings: Off adds nothing, a chosen option reaches only the roles it is m
   on.a.settings.set({ tone: "" }); on.a.settings.retire("tone", "dry");
   assert.strictEqual(on.a.settings.options("tone").length, 0);
 });
+
+test("Runway: a call that can spend is counted, refused at the cap, followed to its end, and what it made is kept", async () => {
+  const { makeRunway } = require("../web/runway.js");
+  const { makeStore } = require("../web/store.js");
+  const store = makeStore(tmp("runway"));
+  let balance = 8000; const seen = [];
+  const fetchImpl = async (url, opts = {}) => {
+    seen.push({ url, method: opts.method || "GET", auth: (opts.headers || {}).authorization });
+    const text = (code, body) => ({ status: code, ok: code < 300, text: async () => JSON.stringify(body), headers: { get: () => "application/json" } });
+    if (url.endsWith("/v1/organization")) return text(200, { creditBalance: balance });
+    if (url.endsWith("/v1/text_to_image")) { const b = JSON.parse(opts.body); if (!b.promptText) return text(400, { error: "promptText is required" }); return text(200, { id: "task-1" }); }
+    if (url.endsWith("/v1/tasks/task-1")) { balance -= 8; return text(200, { id: "task-1", status: "SUCCEEDED", output: ["https://files.example/a.png?sig=1"] }); }
+    if (url.startsWith("https://files.example/")) return { ok: true, status: 200, headers: { get: () => "image/png" }, arrayBuffer: async () => new Uint8Array([1, 2, 3, 4]).buffer };
+    return text(404, { error: "no" });
+  };
+  const rw = makeRunway({ cfg: { runway: "the-runway-key", capCredits: 20 }, store, fetchImpl, wait: async () => {} });
+
+  await assert.rejects(() => rw.run({ label: "x", path: "organization/delete_everything", body: {}, estimate: 1 }), /Not a call/);
+  await assert.rejects(() => rw.run({ label: "x", path: "text_to_image", body: {} }), /expected to cost/);
+  await assert.rejects(() => rw.ask("POST", "text_to_image", {}), /can spend/);
+
+  const away = await rw.run({ label: "no prompt", path: "text_to_image", body: { model: "gen4_image" }, estimate: 8 });
+  assert.equal(away.ok, false);
+  assert.equal(rw.counted(), 0, "a call Runway turned away is not counted");
+
+  const r = await rw.run({ label: "a still", path: "/v1/text_to_image", body: { model: "gen4_image", promptText: "a porch" }, estimate: 8 });
+  assert.equal(r.ok, true);
+  for (let i = 0; i < 20 && !rw.entries().find((e) => e.id === r.id && e.credits !== undefined); i++) await new Promise((x) => setTimeout(x, 5));
+  const e = rw.entries().find((x) => x.id === r.id);
+  assert.equal(e.status, "succeeded");
+  assert.equal(e.credits, 8, "what the account says it cost");
+  assert.equal(e.files[0].name, "0.png");
+  assert.ok(rw.file(r.id, "0.png"));
+  assert.equal(rw.file("../x", "0.png"), null);
+
+  await assert.rejects(() => rw.run({ label: "too much", path: "text_to_video", body: { model: "kling_4" }, estimate: 13 }), /cap of 20/);
+  assert.ok(seen.every((c) => c.url.startsWith("https://files.example/") || c.auth === "Bearer the-runway-key"));
+  const none = makeRunway({ cfg: { runway: "k", capCredits: 0 }, store: makeStore(tmp("runway0")), fetchImpl });
+  await assert.rejects(() => none.run({ label: "x", path: "text_to_image", body: {}, estimate: 1 }), /No cap/);
+});

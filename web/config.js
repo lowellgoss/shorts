@@ -15,6 +15,9 @@ function config(env = process.env) {
     gemini: env.GEMINI_API_KEY || env.GOOGLE_API_KEY || env.GOOGLE_GENERATIVE_AI_API_KEY || "",
     // The picture and sound services. Read for the screen, and for the check of what each account has left.
     runway: env.RUNWAY_API_KEY || "", elevenlabs: env.ELEVENLABS_API_KEY || "",
+    // Credits the line may spend at Runway in all (a credit is one cent). 1,000 is his cap for the tests of the
+    // tools (Lowell, Dec 14, 2026); RUNWAY_CAP_CREDITS changes it.
+    capCredits: env.RUNWAY_CAP_CREDITS === undefined || env.RUNWAY_CAP_CREDITS === "" ? 1000 : Number(env.RUNWAY_CAP_CREDITS) || 0,
     recordsKey: env.RECORDS_KEY || "",
     newsShirt: (env.NEWS_SHIRT_ORIGIN || "https://www.smalltalk.pics").replace(/\/+$/, ""),
     adminKey: env.ADMIN_KEY || "",

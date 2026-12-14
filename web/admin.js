@@ -11,7 +11,7 @@ const STAGE_NAMES = {
   script_revision: "Script, revised", ruling: "The head writer's ruling", screen: "Ready for the screen",
 };
 
-function makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings }) {
+function makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings, runway }) {
   const token = () => crypto.createHash("sha256").update(`shorts-admin:${cfg.adminKey}`).digest("hex");
   const same = (a, b) => a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
   const cookieOf = (req) => Object.fromEntries(String(req.headers.cookie || "").split(";").map((p) => p.trim().split("=")).filter((p) => p.length === 2));
@@ -134,6 +134,8 @@ ${SETTINGS.parts.map(part).join("")}`);
   const go = (res, to) => { res.writeHead(303, { location: to }); res.end(); };
   const bodyOf = (req) => new Promise((resolve) => { let b = ""; req.on("data", (c) => { b += c; if (b.length > 1e5) req.destroy(); }); req.on("end", () => resolve(Object.fromEntries(new URLSearchParams(b)))); req.on("error", () => resolve({})); });
 
+  const textOf = (req, max) => new Promise((resolve, reject) => { let t = ""; req.on("data", (c) => { t += c; if (t.length > max) { req.destroy(); reject(new Error("too large")); } }); req.on("end", () => resolve(t)); req.on("error", reject); });
+
   async function handle(req, res, path) {
     if (path === "/admin/login" && req.method === "GET") return send(res, 200, login());
     if (path === "/admin/login" && req.method === "POST") {
@@ -194,6 +196,29 @@ ${SETTINGS.parts.map(part).join("")}`);
         elevenlabs: cfg.elevenlabs ? await ask("https://api.elevenlabs.io/v1/user/subscription", { "xi-api-key": cfg.elevenlabs }) : { error: "ELEVENLABS_API_KEY is not set" },
       };
       res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); return res.end(JSON.stringify(out, null, 2));
+    }
+    // The bench (a one-off, Dec 14, 2026): the tests of the tools before the screen is built. A call to Runway is
+    // sent as it is written, counted against the credit cap, followed to its end, and what it made is kept on the
+    // volume. Signed in only. See runway.js.
+    if (path === "/admin/bench.json" && req.method === "GET") {
+      const g = await runway.gone();
+      res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
+      return res.end(JSON.stringify({ ...runway.status(), account: g, entries: runway.entries() }, null, 2));
+    }
+    if ((path === "/admin/bench/run" || path === "/admin/bench/ask") && req.method === "POST") {
+      const out = (code, o) => { res.writeHead(code, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); res.end(JSON.stringify(o, null, 2)); };
+      let b; try { b = JSON.parse(await textOf(req, 6e6)); } catch (e) { return out(400, { error: "The call must be sent as JSON." }); }
+      try { return out(200, path.endsWith("/run") ? await runway.run(b) : await runway.ask(b.method, b.path, b.body)); }
+      catch (e) { return out(400, { error: String(e.message || e) }); }
+    }
+    const bf = /^\/admin\/bench\/follow\/([a-z0-9]+)$/.exec(path);
+    if (bf && req.method === "POST") { res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify({ following: runway.refollow(bf[1]) })); }
+    const bfile = /^\/admin\/bench\/file\/([a-z0-9]+)\/(\d+\.[a-z0-9]{2,4})$/.exec(path);
+    if (bfile && req.method === "GET") {
+      const f = runway.file(bfile[1], bfile[2]); if (!f) return send(res, 404, shell("Not found", "<p>No such file.</p>"));
+      const types = { png: "image/png", jpg: "image/jpeg", webp: "image/webp", mp4: "video/mp4", webm: "video/webm", mp3: "audio/mpeg", wav: "audio/wav", m4a: "audio/mp4" };
+      const buf = require("fs").readFileSync(f);
+      res.writeHead(200, { "content-type": types[f.split(".").pop()] || "application/octet-stream", "content-length": buf.length, "cache-control": "private, max-age=3600" }); return res.end(buf);
     }
     // Everything a story holds, as one file, so a piece he wants kept can be copied out whole.
     const sj = /^\/admin\/story\/([a-z0-9-]+)\.json$/.exec(path);
