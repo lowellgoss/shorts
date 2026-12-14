@@ -439,3 +439,13 @@ Seen and not acted on:
 
 Not seen: his reading of the revised scripts.
 
+## Dec 14, 2026, 12:56 pm: the two kept pieces are cast as the eight now stand
+
+Lowell at 12:52 pm, on the parts that no longer fit the eight: "What about casting them anyway despite not exact fits? What would a troupe do?" The session's answer: a troupe casts anyway and the part bends to the player. On a stage the audience accepts a young player as an old one; photoreal video has no such agreement, so the bending goes one way and the role becomes whoever the player is. Its recommendation: cast both as the eight stand, change nothing in the scripts by hand, and let the director's plan carry the names and pronouns, since it is the first screen step and is handed the player sheets. It put one question, whether the knitter is young or played by the older woman, and said it would hold the second in reserve.
+
+Lowell at 12:56 pm: "I agree with the recommendation. Go"
+
+Ruled, his: the cast of both pieces stands. The Tip Screen's homeowner is the booster as he is, a man in his early 40s; the name and the sign change at the director's plan. The Scarf's carrier is the plain one as she is. The knitter is the literalist as she is, in her early 20s. The scripts in `docs/kept/` are not edited.
+
+Said to him and not tested: that some of what he liked in the Scarf may have come from an older knitter. Not seen until there is a picture. Nothing was run.
+
