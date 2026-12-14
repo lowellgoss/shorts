@@ -11,7 +11,7 @@ const STAGE_NAMES = {
   script_revision: "Script, revised", ruling: "The head writer's ruling", screen: "Ready for the screen",
 };
 
-function makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings, runway }) {
+function makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings, runway, bench }) {
   const token = () => crypto.createHash("sha256").update(`shorts-admin:${cfg.adminKey}`).digest("hex");
   const same = (a, b) => a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
   const cookieOf = (req) => Object.fromEntries(String(req.headers.cookie || "").split(";").map((p) => p.trim().split("=")).filter((p) => p.length === 2));
@@ -204,7 +204,10 @@ ${SETTINGS.parts.map(part).join("")}`);
       const es = runway.entries().filter((e) => (e.files || []).some((f) => f.name)).reverse();
       const media = (e, f) => { const u = `/admin/bench/file/${e.id}/${f.name}`; return /^image\//.test(f.type) ? `<a href="${u}"><img src="${u}" loading="lazy" style="max-height:420px;max-width:100%"></a>` : /^video\//.test(f.type) ? `<video src="${u}" controls preload="metadata" style="max-height:420px;max-width:100%"></video>` : `<audio src="${u}" controls preload="metadata"></audio>`; };
       const st = runway.status();
-      return send(res, 200, shell("The bench", `<h1>The bench</h1><p class="dim">Tests of the tools, newest first. ${st.counted_credits} credits counted of a cap of ${st.cap_credits}. Whole record: <a href="/admin/bench.json">bench.json</a>.</p>${es.map((e) => `<div class="card"><h3>${esc(e.label)}</h3><p class="dim">${esc(e.model || e.path)} · ${Number.isFinite(e.credits) ? `${e.credits} credits` : `about ${e.estimate} credits`}${e.seconds ? ` · ${e.seconds} s to make` : ""} · ${esc(String(e.at).slice(0, 16).replace("T", " "))}</p>${e.files.filter((f) => f.name).map((f) => media(e, f)).join(" ")}</div>`).join("") || "<p>Nothing has been made yet.</p>"}`));
+      const heard = bench.heard(), picks = bench.picks();
+      const voice = (n) => { const h = heard[n] || {}; return `<td style="width:50%"><b>${esc(n)}</b>${h.file ? `<br><audio src="/admin/bench/file/${h.id}/${h.file}" controls preload="none" style="width:100%"></audio>` : ""}<br><span class="dim">${h.error ? esc(h.error) : esc([h.sounds_like, h.apparent_age, h.accent].filter(Boolean).join(", "))}${h.quality ? `<br>${esc(h.quality)}` : ""}</span></td>`; };
+      const voices = picks ? `<h2>Voices, by player</h2><p class="dim">Every sample says the same line. The words under a name are what a model that takes sound said it heard; the build session cannot hear. Set ${esc(String(picks.at).slice(0, 16).replace("T", " "))}.</p>${picks.players.map((p) => `<div class="card"><h3>${esc(p.player)}</h3><p class="dim">${esc(p.described || "")}</p><table><tr>${p.voices.map(voice).join("")}</tr></table></div>`).join("")}${(picks.set_aside || []).length ? `<details><summary>Set aside (${picks.set_aside.length})</summary><ul>${picks.set_aside.map((x) => `<li><b>${esc(x.name)}</b>: ${esc(x.why)}</li>`).join("")}</ul></details>` : ""}<h2>Everything made</h2>` : "";
+      return send(res, 200, shell("The bench", `<h1>The bench</h1><p class="dim">Tests of the tools, newest first. ${st.counted_credits} credits counted of a cap of ${st.cap_credits}. Whole record: <a href="/admin/bench.json">bench.json</a>.</p>${voices}${es.map((e) => `<div class="card"><h3>${esc(e.label)}</h3><p class="dim">${esc(e.model || e.path)} · ${Number.isFinite(e.credits) ? `${e.credits} credits` : `about ${e.estimate} credits`}${e.seconds ? ` · ${e.seconds} s to make` : ""} · ${esc(String(e.at).slice(0, 16).replace("T", " "))}</p>${e.files.filter((f) => f.name).map((f) => media(e, f)).join(" ")}</div>`).join("") || "<p>Nothing has been made yet.</p>"}`));
     }
     if (path === "/admin/bench.json" && req.method === "GET") {
       const g = await runway.gone();
@@ -216,6 +219,13 @@ ${SETTINGS.parts.map(part).join("")}`);
       let b; try { b = JSON.parse(await textOf(req, 6e6)); } catch (e) { return out(400, { error: "The call must be sent as JSON." }); }
       try { return out(200, path.endsWith("/run") ? await runway.run(b) : await runway.ask(b.method, b.path, b.body)); }
       catch (e) { return out(400, { error: String(e.message || e) }); }
+    }
+    // The bench's ear and the voices put forward for each player (see bench.js).
+    if (path === "/admin/bench/listen" && req.method === "POST") { res.writeHead(202, { "content-type": "application/json" }); return res.end(JSON.stringify(await bench.listen())); }
+    if (path === "/admin/bench/heard.json" && req.method === "GET") { res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); return res.end(JSON.stringify({ working: bench.working(), samples: bench.samples().length, heard: bench.heard(), picks: bench.picks() }, null, 2)); }
+    if (path === "/admin/bench/picks" && req.method === "POST") {
+      try { const p = bench.setPicks(JSON.parse(await textOf(req, 2e5))); res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify({ ok: true, players: p.players.length })); }
+      catch (e) { res.writeHead(400, { "content-type": "application/json" }); return res.end(JSON.stringify({ error: String(e.message || e) })); }
     }
     const bf = /^\/admin\/bench\/follow\/([a-z0-9]+)$/.exec(path);
     if (bf && req.method === "POST") { res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify({ following: runway.refollow(bf[1]) })); }

@@ -36,10 +36,10 @@ function makeModel({ cfg, cost, fetchImpl = fetch }) {
     },
     google: {
       key: () => cfg.gemini, keyName: "GEMINI_API_KEY",
-      request: ({ model, system, same, user, schema, maxTokens }) => ({
+      request: ({ model, system, same, user, schema, maxTokens, audio }) => ({
         url: `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
         headers: { "x-goog-api-key": cfg.gemini },
-        body: { systemInstruction: { parts: [{ text: [same, system].filter(Boolean).join("\n\n") }] }, contents: [{ role: "user", parts: [{ text: user || "Go on." }] }], // The maker's page shows responseFormat.text for this; the service refused its mime type value on Dec 11, 2026,
+        body: { systemInstruction: { parts: [{ text: [same, system].filter(Boolean).join("\n\n") }] }, contents: [{ role: "user", parts: [...(audio ? [{ inlineData: { mimeType: audio.mime, data: audio.data } }] : []), { text: user || "Go on." }] }], // The maker's page shows responseFormat.text for this; the service refused its mime type value on Dec 11, 2026,
         // so the older pair of fields is used.
         generationConfig: { maxOutputTokens: maxTokens, responseMimeType: "application/json", responseJsonSchema: schema } },
       }),
@@ -53,9 +53,11 @@ function makeModel({ cfg, cost, fetchImpl = fetch }) {
 
   // `same` is material that is identical from one call to the next (a story's record). It comes before the role's
   // own text. The role is given exactly the same words either way.
-  async function ask({ model, system, user, same = "", schema, maxTokens = 2000, label = "call", job = null, timeoutMs = 180000 }) {
+  // `audio` is a recording to listen to ({ mime, data in base64 }). Only Google's models are sent sound here.
+  async function ask({ model, system, user, same = "", schema, maxTokens = 2000, label = "call", job = null, timeoutMs = 180000, audio = null }) {
     if (!schema) throw new Error(`${label}: every model answer is typed; no schema was given`);
     const way = WAYS[makerOf(model)];
+    if (audio && makerOf(model) !== "google") throw new Error(`${label}: sound can only be sent to one of Google's models here`);
     if (!way.key()) throw new Error(`${way.keyName} is not set`);
     const may = cost.allow(model);
     if (!may.ok) { const e = new Error(may.why); e.refused = true; throw e; }
@@ -63,7 +65,7 @@ function makeModel({ cfg, cost, fetchImpl = fetch }) {
     const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), timeoutMs);
     let data;
     try {
-      const r = way.request({ model, system, same, user, schema, maxTokens });
+      const r = way.request({ model, system, same, user, schema, maxTokens, audio });
       const res = await fetchImpl(r.url, { method: "POST", signal: ctl.signal, headers: { "content-type": "application/json", ...r.headers }, body: JSON.stringify(r.body) });
       if (!res.ok) throw new Error(`${label}: the model service answered ${res.status}: ${(await res.text()).slice(0, 300)}`);
       data = await res.json();

@@ -391,3 +391,26 @@ test("Runway: a call that can spend is counted, refused at the cap, followed to 
   const none = makeRunway({ cfg: { runway: "k", capCredits: 0 }, store: makeStore(tmp("runway0")), fetchImpl });
   await assert.rejects(() => none.run({ label: "x", path: "text_to_image", body: {}, estimate: 1 }), /No cap/);
 });
+
+test("the bench's ear: a sample is sent as sound to a model that takes it, typed, and what it heard is kept", async () => {
+  const { makeBench } = require("../web/bench.js");
+  const { makeModel } = require("../web/model.js");
+  const store = makeStore(tmp("ear"));
+  const f = path.join(store.dir, "a.mp3"); fs.writeFileSync(f, Buffer.from([1, 2, 3]));
+  const sent = [];
+  const fetchImpl = async (url, opts) => { sent.push({ url, body: JSON.parse(opts.body) }); return json(200, { candidates: [{ content: { parts: [{ text: JSON.stringify({ sounds_like: "a woman", apparent_age: "thirties", accent: "general American", american: true, character_voice: false, quality: "Warm and even." }) }] }, finishReason: "STOP" }], usageMetadata: { promptTokenCount: 200, candidatesTokenCount: 40 } }); };
+  const cost = makeCost({ store, prices, capUsd: 5 });
+  const model = makeModel({ cfg: { gemini: "g" }, cost, fetchImpl });
+  const runway = { entries: () => [{ id: "abc1", label: "voice sample: Maya", files: [{ name: "0.mp3" }] }, { id: "abc2", label: "a still", files: [{ name: "0.png" }] }], file: () => f };
+  const bench = makeBench({ runway, model, store });
+  assert.equal((await bench.listen()).started, true);
+  for (let i = 0; i < 50 && bench.working(); i++) await new Promise((x) => setTimeout(x, 5));
+  assert.equal(sent.length, 1, "only the voice sample is listened to");
+  assert.equal(sent[0].body.contents[0].parts[0].inlineData.mimeType, "audio/mp3");
+  assert.ok(sent[0].body.generationConfig.responseJsonSchema);
+  assert.equal(bench.heard().Maya.accent, "general American");
+  assert.equal(cost.entries().length, 1);
+  await assert.rejects(() => model.ask({ model: "claude-opus-5-5", system: "x", user: "y", schema: {}, audio: { mime: "audio/mp3", data: "AA==" } }), /sound can only be sent/);
+  assert.throws(() => bench.setPicks({ nope: 1 }), /players/);
+  assert.equal(bench.setPicks({ players: [{ player: "The plain one", voices: ["Maya"] }], set_aside: [] }).players.length, 1);
+});
