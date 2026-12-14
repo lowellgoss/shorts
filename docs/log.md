@@ -659,3 +659,9 @@ Measured: 19 tests pass. The new one takes a stand-in script through every stage
 Not done, and why: a bundled ffmpeg was to be added as a package so the service can cut and join; the session's own permission check refused the install, so it was not added. Whether the service has ffmpeg is read at the status address after the deploy.
 
 Not known: whether Runway takes a first frame for `kling_4` as `frames: [{ uri, position: "first" }]`, a sound effect as written, or a part of a take for a new voice; Runway's API page did not give the fields to the session. No way to make music through Runway's API was found. Not seen: any of it against a real model or Runway.
+
+## Dec 14, 2026, 6:50 pm: the screen is deployed; ffmpeg is not on the service
+
+Read at the status address after the deploy: 15 screen stages built (the entry above says sixteen; it is fifteen that run and two that are his, triage and publish), 3 of the screen's 33 texts in place (`house`, `director`, `stance`; the 30 of its own are drafts), `cutter_answers` false, no production on the screen, 1,180 of 1,500 Runway credits counted, $21.99 of $50 spent. Nothing was run.
+
+So the service has no ffmpeg. Railpack's own pages say the service variable `RAILPACK_DEPLOY_APT_PACKAGES`, set to `ffmpeg`, adds it to the running image. Setting a variable is his.
