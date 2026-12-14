@@ -481,3 +481,13 @@ Ruled, his: the players' voices are Runway's named voices, one a player (this re
 
 Answered: Admin, the Bench tab (`/admin/bench`), signed in. Read through the pane: the page lists what was made, with the clips and the sound playable. Not seen: which of the named voices fits which player, which is his to hear; his own look and listen.
 
+## Dec 14, 2026, 2:20 pm: his listen; a sample of every named voice
+
+Lowell at 2:07 pm, on the Bench, item by item: the first Kling take, "She does" (say the line); the two-player take, "Yes. Very exaggerated"; the take with its voice changed, "Match is ok. Not amazing"; the made voice not being the route, "Agreed"; the plates, "Ok". And: "They sound pretty real. Not perfect, but still impressive. Please propose a voice per player."
+
+Done: a sample of each of Runway's 49 named voices saying one line ("Okay. I'll pay for it. Anything over twenty dollars, I have to give back."), `eleven_v4`, 49 calls, 49 answered, 49 credits. 365 credits gone of the 1,000. All 49 are on the Bench, each under its name.
+
+Tried and not relied on: the session measured each sample's pitch in the browser to sort the voices, twice. The figures disagree with the one voice that has a published description (Vincent, called a deep male voice elsewhere, measured among the highest) and with the names, so they are not used.
+
+Proposed to him, from the names and six descriptions published by a third party, not from sound, two a player for him to hear: literalist Kylie or Kiana; aggrieved Noah or Brodie; proceduralist Katie or Lara; authority James or Elias; plain one Maya or Rachel; booster Vincent or Clint; professional voice Eleanor or Sandra; convert Rusty or Bernard. Not ruled on. Not seen: what any of them sounds like, by the session.
+

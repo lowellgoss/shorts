@@ -104,7 +104,8 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 - `RECORDS_KEY` holds the same value as News Shirt's, which was pasted into a chat on Dec 9. To be replaced on both services at some point.
 - The stance's question about fact was changed for a piece in which a player speaks invented words as a real public figure. He has read that wording and likes it ("truthy, not truth"; stretch and exaggeration are fine) [Dec 10]. A lawyer has not read it. The platforms' own rules on generated video of real people have not been checked, and are to be before anything is posted.
-- Which of Runway's named voices is which player's: his to hear and pick. His own look and listen at `/admin/bench` has not been reported.
+- Which of Runway's 49 named voices is which player's: a sample of each is on the Bench [Dec 14], and two a player were proposed from the names alone, since the session cannot hear. His to pick by ear.
+- From his listen [Dec 14]: the Kling takes say the written lines and "sound pretty real. Not perfect, but still impressive"; the two-player take is "very exaggerated"; a voice laid over a take afterwards matches the mouth "ok. Not amazing".
 - The four cinematographer formations (advertising, documentary, studio drama, live and broadcast) are a first proposal.
 - From five runs [Dec 11]. The head writer has never killed a piece: seven of seven shot by Dec 11, 10:50 pm (five of five at this count). Its reaction at the pick was "a laugh" four times of four and at the ruling "a smile" five times of five. Writers gave the same piece under the same or near-same title in four of five stories. First picks by writer: connector 2, witness 2, format thief 1, insister 0. Writers still place the camera in scripts, though only the director is now given the frame.
 - Re-reading the record saved far less than the session estimated: the service keeps it only for calls whose answer form is also the same, so each stage with its own form pays to send it again. The judging model is 60% of the cost in a quarter of the calls.
@@ -135,7 +136,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 - A part bends to the player, never the player to the part [his, Dec 14]: the company is cast as it is, and a role becomes whoever plays it. Photoreal video cannot ask the audience to take a young player as an old one.
 - Each player's voice is one of Runway's named voices [his yes, Dec 14, 2:02 pm, replacing a made voice]: only those can be put on a take after it is shot, which is what keeps a voice the same from shot to shot. The project's own ElevenLabs key is not needed for it.
 - The plates are made on `gpt_image_2`, and a still of the costume goes in as a reference beside the player [his yes, Dec 14]: `gen4_image` did not keep the direction and added a mark nobody asked for, and a postal uniform came out as a police one twice.
-- The tests of the tools run under a cap of 1,000 Runway credits [his yes, Dec 14]. 316 gone by 2:05 pm.
+- The tests of the tools run under a cap of 1,000 Runway credits [his yes, Dec 14]. 365 gone by 2:20 pm.
 - The length is 15 to 30 seconds [his, Dec 11].
 - The eight players' ages [his, Dec 11]: literalist a woman, early 20s; aggrieved a man, mid 20s; proceduralist a woman, late 20s; authority a man, early 30s; plain one a woman, mid 30s; booster a man, early 40s; professional voice a woman, early 50s; convert a man, mid 60s. No lane sits on the face one would guess for it, nor on its mirror: the audience may predict the situation, not the person. On the player sheets since Dec 14, with look and voice, as "The person" [his yes, Dec 14].
 - The spend cap is $50 [his, Dec 11], read at the status address at 10:45 pm.
