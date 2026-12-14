@@ -599,7 +599,7 @@ What came back:
 Seen and not acted on: both are still at 29 seconds of 30; the cut-off line in The Tip Screen still ends in a dash; the writer changed the names on its own where the ruling of 12:56 pm left that to the director's plan. Not seen: his reading of the two; a shot made from either.
 
 
-## Dec 14, 2026, 5:15 pm: the cap at 1,500, and the opening exchange shot again from the new script
+## Dec 14, 2026, 4:55 pm: the cap at 1,500, and the opening exchange shot again from the new script
 
 Lowell asked where the cap was ("Where is Cap Credits?", with a screenshot of the service's variables: `RUNWAY_CAP_CREDITS` was not among them, because the code used 1,000 when it was not set). He added it at 1,500 and deployed. The status address read `cap_credits: 1500`, 863 counted, at 4:43 pm.
 
