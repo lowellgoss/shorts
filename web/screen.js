@@ -174,7 +174,7 @@ function makeScreen({ cfg, store, prompts, model, records, runway, media, bucket
 
   const STAGES = {
     // The director reads the script and says how it is to be shot: where everyone is, which side of the frame each
-    // is on, the shots, and the order the piece is planned in.
+    // is on, the shots, and an order for the animatic. That order is not handed to the editors (his, Dec 14).
     plan: {
       needs: () => ["house", "director", "screen/eye", "screen/step_plan"],
       run: async (job) => {
@@ -356,7 +356,7 @@ function makeScreen({ cfg, store, prompts, model, records, runway, media, bucket
         const footage = takes.map((t) => { const sh = s.plan.shots.find((x) => x.id === t.shot); return { take: t.take, shot: t.shot, shows: sh.shows, size: sh.size, who: sh.who, seconds: t.seconds, holds: t.check.holds, faults: t.check.faults, usable: t.check.usable, heard: t.log.heard }; });
         await each(SCREEN.editors, SCREEN.at_once, async (m) => {
           const E = s.edits[m] = s.edits[m] || {};
-          if (!E.edit) { E.edit = await ask(job, `editor_${m}`, { texts: ["house", "screen/editor", `screen/editor_${m}`, "screen/step_edit"], schema: FORMS.edit, user: material(["The script, its lines numbered", numbered(script)], ["The director's plan", planFor(s)], ["The order the piece was planned in", s.plan.sequence], ["The takes", footage]) }); save(job); }
+          if (!E.edit) { E.edit = await ask(job, `editor_${m}`, { texts: ["house", "screen/editor", `screen/editor_${m}`, "screen/step_edit"], schema: FORMS.edit, user: material(["The script, its lines numbered", numbered(script)], ["The director's plan", planFor(s)], ["The takes", footage]) }); save(job); }
           if (!E.name) {
             const parts = []; let at = 0, i = 0;
             for (const c of E.edit.cut || []) {

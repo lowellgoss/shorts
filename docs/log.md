@@ -675,3 +675,11 @@ Lowell, 6:37 pm, to the three things asked: "1. Please show me the texts. 2. Don
 Done: the 30 screen texts are in a doc of his, word for word, each marked as from the interviews of Dec 10 or new on Dec 14, grouped by role: "Shirt to Short: the screen's texts" (https://claude.ai/artifact/5Z7TzEEc1fKiSkMgEsS6od). His edits there are to go into the files as written. Nothing was moved up.
 
 Read at the status address at 6:45 pm: the service started at 6:39 pm, `cutter_answers` true, the Runway cap 3,500. Both of his changes are serving: ffmpeg answers on the service, and 2,320 credits are left under the cap.
+
+## Dec 14, 2026, 6:52 pm: his first two notes on the screen's texts
+
+Lowell, reading the doc. 6:48 pm, on the eye's "who they are and what they are up against": "Is it always adversarial?" The session offered three wordings and noted the set designer's text has the same phrase; the eye is his wording and was not touched. Not yet ruled.
+
+6:49 pm, on the last line of `step_plan` ("the piece as you would cut it today, shot by shot"): "Should this be in the Director's instructions or reserved for the Editor?" The session: the animatic needs an order before anything is shot, so the director gives one, but the draft made the director the first editor and the build handed that order to the editors. 6:51 pm: "1. Agreed. Please change. 2. Agreed."
+
+Changed, in the drafts and in his doc: `step_plan` now ends "Last, an order for the animatic: which shot you expect to be on for each line, so the piece can be seen before it is shot. The editors will make their own." The editors are no longer handed the planned order (`web/screen.js`), and `step_edit` no longer says they have it. 19 tests pass. Seen in the pane's context, not read: he has made two edits of his own in the doc; they are to be read back into the files before anything moves up.

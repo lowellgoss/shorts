@@ -14,4 +14,4 @@ Name the few things the scene cannot be played without, each as the particular o
 
 Then the shots. Shoot more than the planned piece needs, since the editors can only find what was shot: the wide in which the turn lands, each face that speaks, each face that listens, and any detail that matters. For each shot say what the audience gets from it, who is in the frame, where the camera stands and what is behind the people from there, which lines of the script it covers by their numbers, and how it is to be played. Speak the direction as you would to the players: what each of them wants, who they are playing to and where that person is, in or out of the frame, and where their eyes stay.
 
-Last, the order: the piece as you would cut it today, shot by shot, with the lines each one carries.
+Last, an order for the animatic: which shot you expect to be on for each line, so the piece can be seen before it is shot. The editors will make their own.
