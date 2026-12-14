@@ -175,13 +175,21 @@ ${SETTINGS.parts.map(part).join("")}`);
       if (!working.has(key)) { working.set(key, "pitch test"); page.pitchTest(pt[1], arm, order, q.get("of") || "funnel", arm === "set" ? { on: q.get("on") || "funnelmid", picks: { audience: q.get("audience") || "", tone: q.get("tone") || "" } } : null).catch((e) => records.saveTest(`pitch-${arm}-error-${pt[1]}`, { id: pt[1], arm, error: String(e.message || e) })).finally(() => working.delete(key)); }
       res.writeHead(202, { "content-type": "application/json" }); return res.end(JSON.stringify({ started: pt[1] }));
     }
-    // A script given one pass to gain a place and an opening, then read cold (a one-off; see restage in page.js).
-    const rs = /^\/admin\/restage\/([a-z0-9-]+)$/.exec(path);
-    if (rs && req.method === "POST") {
-      const key = `restage:${rs[1]}`;
-      if (!working.has(key)) { working.set(key, "restage"); page.restage(rs[1]).catch((e) => records.saveTest(`restage-error-${rs[1]}`, { id: rs[1], error: String(e.message || e) })).finally(() => working.delete(key)); }
-      res.writeHead(202, { "content-type": "application/json" }); return res.end(JSON.stringify({ started: rs[1] }));
+    // A one-off (Dec 14, 2026, his word: "Go back to the scripts we had"): a kept script that was given the pass for
+    // place and opening is put back as it was. What the pass wrote is kept beside it, out of the line's way.
+    const us = /^\/admin\/unstage\/([a-z0-9-]+)$/.exec(path);
+    if (us && req.method === "POST") {
+      const job = records.getJob(us[1]), a = job && job.attempts[job.attempts.length - 1];
+      const out = (o) => { res.writeHead(200, { "content-type": "application/json" }); res.end(JSON.stringify(o)); };
+      if (!a || !a.script_before_restage) return out({ id: us[1], undone: false, why: "No restaged script on this story." });
+      const before = a.script_before_restage, same = (x) => x && JSON.stringify(x) === JSON.stringify(before);
+      a.restage_undone = { at: new Date().toISOString(), script: a.script_3, restaged: a.restaged };
+      if (same(a.script_2) || same(a.script)) delete a.script_3; else a.script_3 = before;
+      delete a.script_before_restage; delete a.restaged;
+      records.saveJob(job);
+      return out({ id: us[1], undone: true, script_is: a.script_3 ? "script_3" : a.script_2 ? "script_2" : "script" });
     }
+
     // A pitch from a test set, opened as a story of its own at the treatment (a one-off; see develop in page.js).
     const dv = /^\/admin\/develop\/([a-z0-9-]+)$/.exec(path);
     if (dv && req.method === "POST") {
