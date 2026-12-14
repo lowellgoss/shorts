@@ -641,7 +641,7 @@ What the session got wrong: his ruling of Dec 11 was to build the screen and not
 
 Put back: `prompts/step_script.md`, `prompts/step_script_revision.md` and `prompts/step_cold_read.md` are as they were before 4:40 pm; the script's form no longer has a place and an opening and the cold reader's no longer says where it put everyone; `restage` is removed; `docs/kept/` holds the scripts as ruled on Dec 11. `/admin/unstage/<story>` puts each kept story's script back on the volume and keeps what the pass wrote beside it.
 
-## Dec 14, 2026, 6:40 pm: the screen built, stage by stage; nothing run
+## Dec 14, 2026, 5:49 pm: the screen built, stage by stage; nothing run
 
 On his word of 5:34 pm ("Build out the roles and pipeline. Please build the entire pipeline we've specced."). No model was asked and no credit spent.
 
@@ -660,8 +660,18 @@ Not done, and why: a bundled ffmpeg was to be added as a package so the service 
 
 Not known: whether Runway takes a first frame for `kling_4` as `frames: [{ uri, position: "first" }]`, a sound effect as written, or a part of a take for a new voice; Runway's API page did not give the fields to the session. No way to make music through Runway's API was found. Not seen: any of it against a real model or Runway.
 
-## Dec 14, 2026, 6:50 pm: the screen is deployed; ffmpeg is not on the service
+## Dec 14, 2026, 5:52 pm: the screen is deployed; ffmpeg is not on the service
 
 Read at the status address after the deploy: 15 screen stages built (the entry above says sixteen; it is fifteen that run and two that are his, triage and publish), 3 of the screen's 33 texts in place (`house`, `director`, `stance`; the 30 of its own are drafts), `cutter_answers` false, no production on the screen, 1,180 of 1,500 Runway credits counted, $21.99 of $50 spent. Nothing was run.
 
 So the service has no ffmpeg. Railpack's own pages say the service variable `RAILPACK_DEPLOY_APT_PACKAGES`, set to `ffmpeg`, adds it to the running image. Setting a variable is his.
+
+## Dec 14, 2026, 6:45 pm: the screen's texts put in front of him; two settings said done, not yet seen
+
+The two entries above were first written with the times 6:40 pm and 6:50 pm. The service's own start times put them at 5:49 pm and 5:52 pm, and the headings now say so.
+
+Lowell, 6:37 pm, to the three things asked: "1. Please show me the texts. 2. Done. 3. Set to 3500." (2 is the variable for ffmpeg; 3 is the Runway cap.)
+
+Done: the 30 screen texts are in a doc of his, word for word, each marked as from the interviews of Dec 10 or new on Dec 14, grouped by role: "Shirt to Short: the screen's texts" (https://claude.ai/artifact/5Z7TzEEc1fKiSkMgEsS6od). His edits there are to go into the files as written. Nothing was moved up.
+
+Read at the status address at 6:45 pm: the service last started at 5:51 pm, `cutter_answers` false, the Runway cap 1,500. So neither change is serving yet; Railway holds a changed variable until it is deployed.
