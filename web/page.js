@@ -41,8 +41,10 @@ const FORMS = {
   treatment: obj({ who: str, where: str, wrong: str, turn: str, end: str, beats: arr(str) }),
   casting: obj({ cast: arr(obj({ role: str, player: { type: "string", enum: COMPANY }, to_lane: bool, why: str })), nobody_fits: bool, why: str, hit: obj({ lands_on: str, on_a_position: bool, why: str }) }),
   note: obj({ note: str }),
-  script: obj({ lines: arr(obj({ kind: { type: "string", enum: ["action", "speech"] }, who: str, text: str })), seconds: { type: "integer" } }),
-  cold_read: obj({ understood: str, lost: str, joke: str }),
+  // A script opens with the place and where everyone is as it begins, and the cold reader says where it put
+  // everyone (Lowell, Dec 14, 2026: the script carries the action, the placement and the setting).
+  script: obj({ place: str, opening: str, lines: arr(obj({ kind: { type: "string", enum: ["action", "speech"] }, who: str, text: str })), seconds: { type: "integer" } }),
+  cold_read: obj({ understood: str, placed: str, lost: str, joke: str }),
   ruling: obj({ ruling: { type: "string", enum: ["shoot", "again", "kill"] }, reaction: REACTION, why: str, stance: obj({ who_takes_the_hit: str, what_for: str, taken_as_fact: bool, holds: bool, why: str }) }),
 };
 
@@ -318,6 +320,21 @@ function makePage({ cfg, prompts, model, records, settings = null }) {
     records.saveJob(made);
     return made;
   }
+  // A one-off (Dec 14, 2026): a script written before the form carried the place is given one pass to gain a
+  // place and an opening, and a cold reader then says where it put everyone. The story stays where it is on the
+  // line. The writer is handed the script step's text as well, since that is where setting a scene is taught.
+  const RESTAGE_NOTE = "The script's form now opens with the place and with where everyone is as it begins. Your script was written before that. Give it again in the new form: set the place and the opening, and where someone moves say from where and to where. Change no line of speech and no beat that does not need it.";
+  async function restage(id) {
+    const job = records.getJob(id), record = job && records.getRecord(job.run, job.story);
+    if (!job || !record) throw new Error("No such story, or its record is not on the disk.");
+    const a = now(job), before = latestScript(a);
+    if (!before) throw new Error("This story has no script yet.");
+    const script = await ask(job, author(job), { model: maker, system: sys([...writerTexts(author(job), "step_script"), "step_script_revision"]), record, user: material(["Your treatment", latestTreatment(a)], ["Your script", before], ["The cast", castWithSheets(a)], ["The head writer's note", RESTAGE_NOTE]), schema: FORMS.script, maxTokens: 8000 });
+    const cold = await ask(job, "cold_reader", { model: judge, system: sys(["cold_reader", "step_cold_read"]), user: material(["The script", script]), schema: FORMS.cold_read, maxTokens: 8000 });
+    a.script_before_restage = before; a.script_3 = script; a.restaged = { at: new Date().toISOString(), cold };
+    records.saveJob(job);
+    return { id, place: script.place, opening: script.opening, seconds: script.seconds, lines: script.lines, cold };
+  }
   async function pitchTest(id, arm = "story", order = [], of = "funnel", set = null) {
     const job = records.getJob(id), record = job && records.getRecord(job.run, job.story);
     if (!record) throw new Error("No such story, or its record is not on the disk.");
@@ -334,7 +351,7 @@ function makePage({ cfg, prompts, model, records, settings = null }) {
     return out;
   }
 
-  return { advance, allTexts, pitchTest, develop, STAGES, WRITERS, COMPANY, PAGE, FORMS };
+  return { advance, allTexts, pitchTest, develop, restage, STAGES, WRITERS, COMPANY, PAGE, FORMS };
 }
 
 module.exports = { makePage, WRITERS, COMPANY, PAGE, FORMS, FORMAT };

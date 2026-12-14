@@ -175,6 +175,13 @@ ${SETTINGS.parts.map(part).join("")}`);
       if (!working.has(key)) { working.set(key, "pitch test"); page.pitchTest(pt[1], arm, order, q.get("of") || "funnel", arm === "set" ? { on: q.get("on") || "funnelmid", picks: { audience: q.get("audience") || "", tone: q.get("tone") || "" } } : null).catch((e) => records.saveTest(`pitch-${arm}-error-${pt[1]}`, { id: pt[1], arm, error: String(e.message || e) })).finally(() => working.delete(key)); }
       res.writeHead(202, { "content-type": "application/json" }); return res.end(JSON.stringify({ started: pt[1] }));
     }
+    // A script given one pass to gain a place and an opening, then read cold (a one-off; see restage in page.js).
+    const rs = /^\/admin\/restage\/([a-z0-9-]+)$/.exec(path);
+    if (rs && req.method === "POST") {
+      const key = `restage:${rs[1]}`;
+      if (!working.has(key)) { working.set(key, "restage"); page.restage(rs[1]).catch((e) => records.saveTest(`restage-error-${rs[1]}`, { id: rs[1], error: String(e.message || e) })).finally(() => working.delete(key)); }
+      res.writeHead(202, { "content-type": "application/json" }); return res.end(JSON.stringify({ started: rs[1] }));
+    }
     // A pitch from a test set, opened as a story of its own at the treatment (a one-off; see develop in page.js).
     const dv = /^\/admin\/develop\/([a-z0-9-]+)$/.exec(path);
     if (dv && req.method === "POST") {
