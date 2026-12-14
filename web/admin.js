@@ -237,6 +237,12 @@ ${SETTINGS.parts.map(part).join("")}`);
       try { const p = bench.setPicks(JSON.parse(await textOf(req, 2e5))); res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify({ ok: true, players: p.players.length })); }
       catch (e) { res.writeHead(400, { "content-type": "application/json" }); return res.end(JSON.stringify({ error: String(e.message || e) })); }
     }
+    // A kept file sent up to Runway, to be used as a reference in a later call.
+    const bu = /^\/admin\/bench\/upload\/([a-z0-9]+)\/(\d+\.[a-z0-9]{2,4})$/.exec(path);
+    if (bu && req.method === "POST") {
+      try { const u = await runway.upload(bu[1], bu[2]); res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify(u)); }
+      catch (e) { res.writeHead(400, { "content-type": "application/json" }); return res.end(JSON.stringify({ error: String(e.message || e) })); }
+    }
     const bf = /^\/admin\/bench\/follow\/([a-z0-9]+)$/.exec(path);
     if (bf && req.method === "POST") { res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify({ following: runway.refollow(bf[1]) })); }
     const bfile = /^\/admin\/bench\/file\/([a-z0-9]+)\/(\d+\.[a-z0-9]{2,4})$/.exec(path);

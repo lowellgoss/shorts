@@ -361,6 +361,8 @@ test("Runway: a call that can spend is counted, refused at the cap, followed to 
     seen.push({ url, method: opts.method || "GET", auth: (opts.headers || {}).authorization });
     const text = (code, body) => ({ status: code, ok: code < 300, text: async () => JSON.stringify(body), headers: { get: () => "application/json" } });
     if (url.endsWith("/v1/organization")) return text(200, { creditBalance: balance });
+    if (url.endsWith("/v1/uploads")) return text(200, { uploadUrl: "https://upload.example/put", fields: { key: "k" }, runwayUri: "runway://abc" });
+    if (url === "https://upload.example/put") return { ok: true, status: 204, headers: { get: () => "" }, text: async () => "" };
     if (url.endsWith("/v1/text_to_image")) { const b = JSON.parse(opts.body); if (!b.promptText) return text(400, { error: "promptText is required" }); return text(200, { id: "task-1" }); }
     if (url.endsWith("/v1/tasks/task-1")) { balance -= 8; return text(200, { id: "task-1", status: "SUCCEEDED", output: ["https://files.example/a.png?sig=1"] }); }
     if (url.startsWith("https://files.example/")) return { ok: true, status: 200, headers: { get: () => "image/png" }, arrayBuffer: async () => new Uint8Array([1, 2, 3, 4]).buffer };
@@ -386,8 +388,11 @@ test("Runway: a call that can spend is counted, refused at the cap, followed to 
   assert.ok(rw.file(r.id, "0.png"));
   assert.equal(rw.file("../x", "0.png"), null);
 
+  const up = await rw.upload(r.id, "0.png");
+  assert.equal(up.uri, "runway://abc");
+  assert.ok(seen.some((c) => c.url === "https://upload.example/put" && !c.auth), "the file goes to the address handed back, without the key");
   await assert.rejects(() => rw.run({ label: "too much", path: "text_to_video", body: { model: "kling_4" }, estimate: 13 }), /cap of 20/);
-  assert.ok(seen.every((c) => c.url.startsWith("https://files.example/") || c.auth === "Bearer the-runway-key"));
+  assert.ok(seen.every((c) => c.url.startsWith("https://files.example/") || c.url.startsWith("https://upload.example/") || c.auth === "Bearer the-runway-key"));
   const none = makeRunway({ cfg: { runway: "k", capCredits: 0 }, store: makeStore(tmp("runway0")), fetchImpl });
   await assert.rejects(() => none.run({ label: "x", path: "text_to_image", body: {}, estimate: 1 }), /No cap/);
 });

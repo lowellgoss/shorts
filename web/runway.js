@@ -141,9 +141,23 @@ function makeRunway({ cfg, store, fetchImpl = fetch, wait = (ms) => new Promise(
     const f = path.join(store.dir, "runway/files", id, name);
     return fs.existsSync(f) ? f : null;
   };
+  // A file kept on the volume, sent up to Runway so a call can use it as a reference. Runway keeps it a day.
+  // Costs nothing. The second request goes to the address Runway hands back and carries no key.
+  async function upload(id, name) {
+    const f = file(id, name); if (!f) throw new Error("No such file on the volume.");
+    const r = await raw("POST", "uploads", { filename: `${id}-${name}`, type: "ephemeral" });
+    if (!r.ok || !r.body.uploadUrl) throw new Error(`Runway would not take an upload: ${r.status} ${JSON.stringify(r.body).slice(0, 200)}`);
+    const form = new FormData();
+    for (const [k, v] of Object.entries(r.body.fields || {})) form.append(k, v);
+    form.append("file", new Blob([fs.readFileSync(f)]), `${id}-${name}`);
+    const up = await fetchImpl(r.body.uploadUrl, { method: "POST", body: form, signal: AbortSignal.timeout(120000) });
+    if (!(up.status >= 200 && up.status < 300)) throw new Error(`The upload was not taken: ${up.status}`);
+    return { uri: r.body.runwayUri };
+  }
+
   const status = () => { const es = entries(); return { cap_credits: cap(), counted_credits: Math.round(counted() * 10) / 10, calls: es.length, running: es.filter((e) => e.status === "started").length }; };
 
-  return { ask, run, refollow, entries, balance, gone, status, file, counted, cap };
+  return { ask, run, refollow, upload, entries, balance, gone, status, file, counted, cap };
 }
 
 module.exports = { makeRunway, BASE, VERSION };
