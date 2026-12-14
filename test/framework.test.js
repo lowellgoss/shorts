@@ -191,7 +191,7 @@ test("the service: status shows counts and no values; Admin opens only with the 
     assert.match(over.body, /0 of 33 are in place/);
     const sync = await call("/admin/sync", { method: "POST", headers: { cookie } });
     assert.match(sync.body, /News Shirt could not be read/);
-    assert.match((await call("/admin/triage", { headers: { cookie } })).body, /animatic is not built/);
+    assert.match((await call("/admin/triage", { headers: { cookie } })).body, /Nothing is waiting/);
     assert.match((await call("/admin/texts", { headers: { cookie } })).body, /step_ruling\.md/);
   });
   const closed = app({ ADMIN_KEY: "" }, async () => { throw new Error("x"); });
@@ -457,4 +457,106 @@ test("productions: a story ruled to shoot is a production, and what was made is 
   assert.ok(html.includes("The Piece") && html.includes("Claudia") && !html.includes("Maya"));
   for (const [k] of pr.TABS) assert.ok(pr.html({ p: "s1", tab: k }).includes(`tab=${k}`));
   assert.ok(pr.html({ p: "tests" }).includes("a stray test")); assert.ok(pr.html({ p: "company" }).includes("plain one"));
+});
+
+test("the screen: a script ruled to shoot goes stage by stage to a finished short, stops for his triage, and pays for nothing twice", async (t) => {
+  const { makeScreen, SCREEN } = require("../web/screen.js");
+  const { makeMedia } = require("../web/media.js");
+  const { execFileSync } = require("node:child_process");
+  const media = makeMedia();
+  if (!(await media.available())) return t.skip("ffmpeg is not on this machine");
+  const dir = tmp("screen"), store = makeStore(dir), fx = path.join(dir, "fx"); fs.mkdirSync(fx, { recursive: true });
+  const ff = (...a) => execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...a]);
+  ff("-f", "lavfi", "-i", "color=c=gray:size=544x960", "-frames:v", "1", path.join(fx, "still.png"));
+  ff("-f", "lavfi", "-i", "sine=frequency=300", "-t", "1", path.join(fx, "said.mp3"));
+  const clip = (sec) => { const f = path.join(fx, `clip${sec}.mp4`); if (!fs.existsSync(f)) ff("-f", "lavfi", "-i", "testsrc=size=360x640:rate=30", "-f", "lavfi", "-i", "sine=frequency=500", "-t", String(sec), "-pix_fmt", "yuv420p", f); return f; };
+  // A stand-in for Runway: each call makes a small real file, and every call is written down.
+  const entries = [], ran = [];
+  const runway = {
+    entries: () => entries, cap: () => 5000, counted: () => 0,
+    file: (id, name) => path.join(dir, "runway/files", id, name),
+    upload: async (id, name) => ({ uri: `runway://${id}/${name}` }), uploadFile: async (f) => ({ uri: `runway://local/${path.basename(f)}` }),
+    done: async (id) => entries.find((e) => e.id === id),
+    run: async (spec) => {
+      const id = `e${entries.length + 1}`, p = spec.path; ran.push(spec);
+      const [src, name, type] = p === "text_to_image" ? [path.join(fx, "still.png"), "0.png", "image/png"] : p === "text_to_video" ? [clip(spec.body.duration), "0.mp4", "video/mp4"] : p === "speech_to_speech" ? [clip(1), "0.mp4", "video/mp4"] : [path.join(fx, "said.mp3"), "0.mp3", "audio/mpeg"];
+      fs.mkdirSync(path.join(dir, "runway/files", id), { recursive: true }); fs.copyFileSync(src, path.join(dir, "runway/files", id, name));
+      entries.push({ id, status: "succeeded", label: spec.label, production: [spec.production], kind: spec.kind, files: [{ name, type }] });
+      return { id, ok: true };
+    },
+  };
+  // A stand-in for the roles: each answers in the form it was asked for.
+  const asked = []; let boardChecks = 0, pictureChecks = 0;
+  const model = { ask: async (o) => {
+    const P = o.schema.properties, has = (k) => k in P; asked.push({ label: o.label, by: o.model, images: (o.images || []).length, audio: !!o.audio, user: o.user, system: o.system });
+    if (has("shots")) return { scene: "A sale on a porch.", floor: "A porch, the door behind him, the street behind her.", line: "From the walk side.", people: [{ role: "The carrier", called: ["CARRIER"], where: "top of the steps", side: "left" }, { role: "The homeowner", called: ["homeowner"], where: "the doorway", side: "right" }],
+      props: [{ name: "mug", what: "A travel mug." }], shots: [{ id: "A", shows: "both", size: "wide", who: ["The carrier", "The homeowner"], camera: "the walk", direction: "They face each other.", covers: [1, 2, 3, 99], listening: false }, { id: "B", shows: "her face", size: "close", who: ["The carrier"], camera: "his shoulder", direction: "She listens.", covers: [2, 3], listening: true }, { id: "A", shows: "twice", size: "wide", who: [], camera: "", direction: "", covers: [1], listening: false }],
+      sequence: [{ shot: "A", lines: [1, 2] }, { shot: "B", lines: [3] }, { shot: "Z", lines: [1] }], note: "" };
+    if (has("playing_at")) return { playing_at: "ordinary life", light: "gray day", camera: "still", colors: "brick and blue", edge: "none", why: "plain" };
+    if (has("place")) return { place: "A porch.", details: ["a planter"], colors: "brick", photograph: "A brick porch in winter." };
+    if (has("pick")) return { pick: P.pick.enum[1], why: "the best", note: "" };
+    if (has("costumes")) return { costumes: P.costumes.items.properties.role.enum.map((role) => ({ role, wears: "a blue jacket", colors: "blue" })) };
+    if (has("boards")) { boardChecks++; return { boards: [{ shot: "A", holds: true, fault: "" }, { shot: "B", holds: boardChecks > 1, fault: boardChecks > 1 ? "" : "She looks the wrong way." }], together: "One place." }; }
+    if (has("photograph")) return { photograph: "She stands frame left looking right." };
+    if (has("with_or_against")) return { music: true, what: "a small band", with_or_against: "with", turn: "", stop: "" };
+    if (has("usable")) { const bad = o.user.includes('"id": "B"') && ++pictureChecks === 1; return { holds: !bad, faults: bad ? "The mug is gone." : "", usable: "all of it" }; }
+    if (has("heard")) return { heard: [{ line: 2, text: "Next.", from: 0.2, to: 1.4 }] };
+    if (has("cut")) return { whose: "hers", cut: [{ take: "A.1", from: 0, to: 2, heard_take: "", heard_from: 0 }, { take: "B.2", from: 0.5, to: 99, heard_take: "A.1", heard_from: 1 }, { take: "nobody.7", from: 0, to: 1, heard_take: "", heard_from: 0 }], left_out: "", sound_wanted: "", missing: "" };
+    if (has("room")) return { room: "A quiet street in snow.", sounds: [{ what: "a card reader beeps", at: 1, seconds: 1 }, { what: "too late", at: 500, seconds: 1 }], break_called_for: "" };
+    if (has("prompt")) return { music: true, prompt: "a small band", from: 0, to: 3, why: "" };
+    if (has("publish")) return { publish: true, great: "the look", missed: "nothing", why: "it lands", stance: { who_takes_the_hit: "the price", what_for: "absurd", taken_as_fact: false, holds: true, why: "" } };
+    throw new Error(`no stand-in for ${Object.keys(P)}`);
+  } };
+  const job = { id: "s1", run: 1, story: "x", headline: "A headline", state: "ready for the screen", stage: "screen", held: "", pitches: [{ key: "w.1", title: "The Piece", pitch: "p" }],
+    attempts: [{ pitch: "w.1", treatment: { who: "w" }, cast: [{ role: "The carrier", player: "plain_one" }, { role: "The homeowner", player: "booster" }], script_2: { seconds: 6, lines: [{ kind: "action", who: "", text: "A porch." }, { kind: "speech", who: "CARRIER", text: "Next." }, { kind: "speech", who: "homeowner", text: "Perfect." }] } }] };
+  const jobs = { s1: job };
+  const records = { getJob: (id) => jobs[id], saveJob: (j) => { jobs[j.id] = j; }, getRecord: () => ({ post: { headline: "A headline" } }) };
+  let missing = ["screen/step_plan"];
+  const prompts = { get: (n) => `text of ${n}\n\nThe person. Someone.`, join: (ns) => ns.map((n) => `[${n}]`).join(""), missing: (ns) => ns.filter((n) => missing.includes(n)) };
+  const fed = [], put = [];
+  const screen = makeScreen({ cfg: { models: { maker: "maker", judge: "judge" } }, store, prompts, model, records, runway, media, bucket: { set: () => true, put: async (k) => { put.push(k); return k; } }, feed: { add: (x) => fed.push(x) } });
+  const step = async () => (await screen.advance("s1")).screen;
+
+  // A stage whose texts are not all in place does not run, and says which are missing.
+  let s = await step();
+  assert.match(s.blocked, /No text yet for: screen\/step_plan/); assert.equal(asked.length, 0); assert.equal(s.stage, "plan");
+  missing = [];
+  s = await step();
+  assert.equal(s.stage, "looks"); assert.deepEqual(s.plan.shots.map((x) => x.id), ["A", "B"], "a shot named twice is taken once");
+  assert.deepEqual(s.plan.shots[0].covers, [1, 2, 3], "a line the script does not have is dropped"); assert.equal(s.plan.sequence.length, 2, "an order that names no shot is dropped");
+  assert.equal(asked[0].by, "judge"); assert.ok(asked[0].system.includes("[director]") && asked[0].user.includes("9 wide by 16 high"), "the director is handed the sheet of facts");
+  s = await step(); assert.equal(s.stage, "look_pick"); assert.equal(Object.keys(s.looks).length, SCREEN.cinematographers.length);
+  assert.equal(ran.filter((r) => r.kind === "look").length, 4, "every offer is seen as a still");
+  s = await step(); assert.equal(s.stage, "dress"); assert.equal(s.look.by, "documentary"); assert.equal(asked[asked.length - 1].images, 4, "the director is shown the four stills");
+  s = await step(); assert.equal(s.stage, "boards"); assert.equal(ran.filter((r) => r.kind === "costume").length, 2); assert.equal(ran.filter((r) => r.kind === "prop").length, 1);
+  assert.ok(ran.find((r) => r.kind === "costume").body.referenceImages[0].uri.startsWith("runway://"), "a player is dressed from their plate");
+  s = await step(); assert.equal(s.stage, "music");
+  assert.equal(ran.filter((r) => r.kind === "board").length, 3, "the frame continuity turned down is made once more, and only that one");
+  assert.equal(s.boards.B.tries, 1); assert.equal(s.boards.B.check.holds, true); assert.equal(s.boards.A.tries, 0);
+  assert.equal(ran.find((r) => r.kind === "board" && r.label.includes("shot A")).body.referenceImages.length, 4, "the place, both players in costume and the thing");
+  s = await step(); assert.equal(s.stage, "voices");
+  s = await step(); assert.equal(s.stage, "animatic"); assert.deepEqual(ran.filter((r) => r.kind === "voice").map((r) => r.body.voice.presetId), ["Claudia", "Vincent"], "each line in its player's voice");
+  s = await step(); assert.equal(s.stage, "triage"); assert.ok(s.animatic.seconds > 3); assert.ok(s.animatic.shoot.credits > 0);
+  assert.ok(screen.fileFor("s1", "animatic.mp4"));
+  // Nothing is shot before his triage.
+  const before = ran.length; s = await step(); assert.equal(s.stage, "triage"); assert.match(s.blocked, /triage/); assert.equal(ran.length, before);
+  assert.throws(() => screen.triage("s1", "maybe"), /Shoot/);
+  screen.triage("s1", "shoot");
+  s = await step(); assert.equal(s.stage, "check"); assert.equal(ran.filter((r) => r.path === "text_to_video").length, 2);
+  const take = ran.find((r) => r.path === "text_to_video"); assert.equal(take.body.frames[0].position, "first"); assert.ok(take.body.promptText.includes('The carrier says: "Next."'));
+  s = await step(); assert.equal(s.stage, "shoot", "a shot whose only take does not hold is shot once more"); assert.equal(s.reshoot.B, "The mug is gone.");
+  s = await step(); assert.equal(s.stage, "check"); assert.equal(ran.filter((r) => r.path === "text_to_video").length, 3); assert.ok(ran[ran.length - 1].body.promptText.includes("The mug is gone."));
+  s = await step(); assert.equal(s.stage, "edits"); assert.ok(asked.some((a) => a.audio && a.by === "gemini-3.5-flash"), "a listener is sent the sound");
+  s = await step(); assert.equal(s.blocked, ""); assert.equal(s.stage, "cut_pick"); assert.equal(s.edits.witness.parts.length, 2, "a part from a take that does not exist is left out"); assert.equal(s.edits.witness.parts[1].sound_take, "A.1");
+  assert.ok(s.edits.witness.parts[1].to <= s.takes.B[1].seconds, "a part cannot run past the end of its take");
+  s = await step(); assert.equal(s.stage, "sound"); assert.equal(s.cut.by, "withheld");
+  s = await step(); assert.equal(s.stage, "finish"); assert.match(s.sound.music_not_made, /without it/);
+  assert.ok(ran.some((r) => r.path === "speech_to_speech" && r.body.voice.presetId === "Claudia"), "a heard line is said again in its player's voice");
+  assert.equal(ran.filter((r) => r.path === "sound_effect").length, 2, "the room and the one sound that falls inside the cut");
+  s = await step(); assert.equal(s.stage, "last_look"); assert.ok(screen.fileFor("s1", "final.mp4")); assert.ok(s.final.seconds > 1);
+  s = await step(); assert.equal(s.stage, "publish"); assert.equal(s.last_look.publish, true); assert.equal(fed.length, 0, "the director's yes does not publish");
+  const spent = ran.length; s = await step(); assert.equal(ran.length, spent); assert.match(s.blocked, /publish/);
+  await screen.publish("s1");
+  assert.equal(jobs.s1.state, "published"); assert.deepEqual(put, ["shorts/s1.mp4"]); assert.equal(fed[0].video, "/v/s1.mp4"); assert.equal(fed[0].title, "The Piece");
+  assert.ok(ran.every((r) => r.production === "s1" && r.kind && Number.isFinite(r.estimate)), "every call says its production, its kind and what it should cost");
 });

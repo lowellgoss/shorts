@@ -1,0 +1,9 @@
+# screen/step_cut_pick
+
+What the director is asked for when the cuts are in. First draft, Dec 14, 2026, written by the build session with no interview behind it. Not read by any code while it sits in drafts. His to cut and correct; it moves up to `prompts/screen/` only on his OK. Everything above the line of dashes is a note for people and is not sent to a model.
+
+---
+
+Each editor has made a piece from the same takes. You are shown frames from each in order, and told what each is made of and how long it runs.
+
+Watch each as a stranger would, once. Choose the one that is the best piece and say why. If the piece you chose still wants something from sound or music, say what.

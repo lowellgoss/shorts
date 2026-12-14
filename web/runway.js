@@ -16,7 +16,7 @@ const VERSION = "2024-11-06";
 // Calls that spend nothing: a place to send a file, and the account's own figures.
 const FREE = [/^uploads$/, /^organization(\/|$)/];
 // What may be asked for at all. Anything else is refused before it leaves.
-const ALLOWED = [/^text_to_image$/, /^text_to_video$/, /^image_to_video$/, /^video_to_video$/, /^text_to_speech$/, /^speech_to_speech$/, /^sound_effect$/, /^character_performance$/, /^avatar_videos$/, /^avatars(\/[A-Za-z0-9-]+)?$/, /^voices(\/[A-Za-z0-9-]+(\/preview)?)?$/, /^tasks\/[A-Za-z0-9-]+$/, /^uploads$/, /^organization(\/usage)?$/, /^models$/];
+const ALLOWED = [/^text_to_image$/, /^text_to_video$/, /^image_to_video$/, /^video_to_video$/, /^text_to_speech$/, /^speech_to_speech$/, /^sound_effect$/, /^text_to_music$/, /^music$/, /^generate_music$/, /^character_performance$/, /^avatar_videos$/, /^avatars(\/[A-Za-z0-9-]+)?$/, /^voices(\/[A-Za-z0-9-]+(\/preview)?)?$/, /^tasks\/[A-Za-z0-9-]+$/, /^uploads$/, /^organization(\/usage)?$/, /^models$/];
 const DONE = ["SUCCEEDED", "FAILED", "CANCELED", "CANCELLED"];
 const EXT = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "video/mp4": "mp4", "video/webm": "webm", "audio/mpeg": "mp3", "audio/wav": "wav", "audio/x-wav": "wav", "audio/mp4": "m4a" };
 
@@ -132,7 +132,13 @@ function makeRunway({ cfg, store, fetchImpl = fetch, wait = (ms) => new Promise(
   }
 
   // Follow a task to its end, copy what it made, and write down what the account says it cost.
+  const following = new Set();
   async function follow(e, { every = 5000, limit = 15 * 60000 } = {}) {
+    if (following.has(e.id)) return;
+    following.add(e.id);
+    try { await followOne(e, { every, limit }); } finally { following.delete(e.id); }
+  }
+  async function followOne(e, { every, limit }) {
     const t0 = Date.now();
     for (;;) {
       await wait(every);
@@ -176,9 +182,34 @@ function makeRunway({ cfg, store, fetchImpl = fetch, wait = (ms) => new Promise(
     return { uri: r.body.runwayUri };
   }
 
+  // Any file on the volume sent up the same way (a frame cut from a take, a piece of sound).
+  async function uploadFile(f, name) {
+    if (!fs.existsSync(f)) throw new Error("No such file on the volume.");
+    const r = await raw("POST", "uploads", { filename: name || path.basename(f), type: "ephemeral" });
+    if (!r.ok || !r.body.uploadUrl) throw new Error(`Runway would not take an upload: ${r.status} ${JSON.stringify(r.body).slice(0, 200)}`);
+    const form = new FormData();
+    for (const [k, v] of Object.entries(r.body.fields || {})) form.append(k, v);
+    form.append("file", new Blob([fs.readFileSync(f)]), name || path.basename(f));
+    const up = await fetchImpl(r.body.uploadUrl, { method: "POST", body: form, signal: AbortSignal.timeout(120000) });
+    if (!(up.status >= 200 && up.status < 300)) throw new Error(`The upload was not taken: ${up.status}`);
+    return { uri: r.body.runwayUri };
+  }
+  // Wait for a call to end, and hand back how it stands. A call whose follower was lost to a restart is picked up.
+  async function done(id, { every = 2000, limit = 16 * 60000 } = {}) {
+    const t0 = Date.now();
+    for (;;) {
+      const e = entries().find((x) => x.id === id);
+      if (!e) throw new Error("No such call.");
+      if (e.status !== "started") return e;
+      if (!following.has(id)) refollow(id);
+      if (Date.now() - t0 > limit) return e;
+      await wait(every);
+    }
+  }
+
   const status = () => { const es = entries(); return { cap_credits: cap(), counted_credits: Math.round(counted() * 10) / 10, calls: es.length, running: es.filter((e) => e.status === "started").length }; };
 
-  return { ask, run, refollow, upload, entries, balance, gone, status, file, counted, cap };
+  return { ask, run, refollow, upload, uploadFile, done, entries, balance, gone, status, file, counted, cap };
 }
 
 module.exports = { makeRunway, BASE, VERSION };

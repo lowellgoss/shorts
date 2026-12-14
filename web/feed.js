@@ -26,8 +26,23 @@ ${body}
 </script>
 </body></html>`;
   };
-  return { all, page };
+  // A finished short, put first. Publishing the same one again replaces it.
+  const add = (item) => store.writeJson("feed.json", [item, ...all().filter((x) => x.id !== item.id)]);
+  return { all, add, page };
 }
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-module.exports = { makeFeed, esc };
+// A file from the volume, sent whole or in the part a player asks for. Phones ask for video in parts.
+function serveFile(req, res, file, type, cache = "public, max-age=3600") {
+  const fs = require("fs"), size = fs.statSync(file).size, m = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range || ""));
+  if (m && (m[1] || m[2])) {
+    const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2])), end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+    if (start >= size || start > end) { res.writeHead(416, { "content-range": `bytes */${size}` }); return res.end(); }
+    res.writeHead(206, { "content-type": type, "content-length": end - start + 1, "content-range": `bytes ${start}-${end}/${size}`, "accept-ranges": "bytes", "cache-control": cache });
+    return fs.createReadStream(file, { start, end }).pipe(res);
+  }
+  res.writeHead(200, { "content-type": type, "content-length": size, "accept-ranges": "bytes", "cache-control": cache });
+  return fs.createReadStream(file).pipe(res);
+}
+
+module.exports = { makeFeed, esc, serveFile };

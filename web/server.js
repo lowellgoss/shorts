@@ -21,6 +21,9 @@ const { makeBench } = require("./bench.js");
 const { makeFeed } = require("./feed.js");
 const { makeAdmin } = require("./admin.js");
 const { makeProductions } = require("./productions.js");
+const { makeScreen } = require("./screen.js");
+const { makeMedia } = require("./media.js");
+const { serveFile } = require("./feed.js");
 
 const STARTED = new Date().toISOString();
 
@@ -38,7 +41,10 @@ function makeApp(env = process.env, { fetchImpl = fetch } = {}) {
   const feed = makeFeed({ store });
   const runway = makeRunway({ cfg, store, fetchImpl });
   const bench = makeBench({ runway, model, store });
-  const admin = makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings, runway, bench, productions: makeProductions({ records, runway, bench, prompts, store }) });
+  const media = makeMedia();
+  const screen = makeScreen({ cfg, store, prompts, model, records, runway, media, bucket, feed });
+  const admin = makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings, runway, bench, screen, productions: makeProductions({ records, runway, bench, prompts, store }) });
+  let cutter = null; media.available().then((ok) => { cutter = ok; });
 
   // Counts only. No value, no path, no story's words.
   function status() {
@@ -47,10 +53,11 @@ function makeApp(env = process.env, { fetchImpl = fetch } = {}) {
     const by = {}; for (const j of jobs) { const k = j.state === "open" ? j.stage : j.state; by[k] = (by[k] || 0) + 1; }
     return {
       service: "shorts",
-      built: "the framework: records, state, cost, the page's stages, Admin, the feed. The screen is not built.",
+      built: "the page and the screen, stage by stage; Admin; the feed. Nothing runs by itself.",
       started: STARTED,
       page_stages_built: Object.keys(page.STAGES).length,
-      screen_stages_built: 0,
+      screen_stages_built: Object.keys(screen.STAGES).length,
+      screen: { texts: { expected: screen.allTexts().length, in_place: screen.allTexts().length - prompts.missing(screen.allTexts()).length }, cutter_answers: cutter, by_stage: jobs.filter((j) => j.screen).reduce((a, j) => { a[j.screen.stage] = (a[j.screen.stage] || 0) + 1; return a; }, {}) },
       shorts_made: feed.all().length,
       variables: { expected: VARIABLES.length, set: set.length, missing, others_set: OTHER_VARIABLES.filter((n) => !!env[n]) },
       volume: { named_by: VOLUME_VARIABLE, mounted: !!env[VOLUME_VARIABLE] },
@@ -68,6 +75,9 @@ function makeApp(env = process.env, { fetchImpl = fetch } = {}) {
       if (p === "/api/status") { res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); return res.end(JSON.stringify(status(), null, 2)); }
       if (p === "/robots.txt") { res.writeHead(200, { "content-type": "text/plain; charset=utf-8" }); return res.end("User-agent: *\nDisallow: /\n"); }
       if (p === "/") { res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }); return res.end(feed.page()); }
+      // A published short and its poster, from the volume.
+      const v = /^\/v\/([a-z0-9-]+)\.(mp4|jpg)$/.exec(p);
+      if (v) { const j = records.getJob(v[1]), f = j && j.state === "published" ? screen.fileFor(v[1], v[2] === "mp4" ? "final.mp4" : "poster.jpg") : null; if (!f) { res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }); return res.end("Not found\n"); } return serveFile(req, res, f, v[2] === "mp4" ? "video/mp4" : "image/jpeg"); }
       if (p === "/admin" || p.startsWith("/admin/")) return await admin.handle(req, res, p);
       res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }); res.end("Not found\n");
     } catch (e) {
@@ -76,7 +86,7 @@ function makeApp(env = process.env, { fetchImpl = fetch } = {}) {
       res.end("Something went wrong.\n");
     }
   }
-  return { cfg, store, cost, prompts, model, records, settings, page, bucket, feed, runway, admin, status, handle };
+  return { cfg, store, cost, prompts, model, records, settings, page, bucket, feed, runway, screen, media, admin, status, handle };
 }
 
 function start() {

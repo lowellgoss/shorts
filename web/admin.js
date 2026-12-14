@@ -2,7 +2,7 @@
 // itself: News Shirt is read when he asks, and a story moves one stage when he asks.
 // It opens with the key in ADMIN_KEY. With no key set, nobody is let in.
 const crypto = require("crypto");
-const { esc } = require("./feed.js");
+const { esc, serveFile } = require("./feed.js");
 const { SETTINGS, TITLES, HANDED, labelOf } = require("./settings.js");
 
 const STAGE_NAMES = {
@@ -11,7 +11,7 @@ const STAGE_NAMES = {
   script_revision: "Script, revised", ruling: "The head writer's ruling", screen: "Ready for the screen",
 };
 
-function makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings, runway, bench, productions }) {
+function makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings, runway, bench, productions, screen }) {
   const token = () => crypto.createHash("sha256").update(`shorts-admin:${cfg.adminKey}`).digest("hex");
   const same = (a, b) => a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
   const cookieOf = (req) => Object.fromEntries(String(req.headers.cookie || "").split(";").map((p) => p.trim().split("=")).filter((p) => p.length === 2));
@@ -93,7 +93,7 @@ ${(j.attempts || []).map((a, i) => `<h2>Attempt ${i + 1}: ${esc(a.pitch)}</h2>${
   }
 
   function texts() {
-    const all = page.allTexts();
+    const all = [...new Set([...page.allTexts(), ...screen.allTexts()])];
     return shell("Texts", `<h1>Texts</h1>
 <p class="dim">Each is a file in <code>prompts/</code>, used word for word. A text is used only if its file is there. Drafts wait in <code>prompts/drafts/</code> and are never read.</p>
 <table><tr><th>Text</th><th>State</th><th>Length</th></tr>
@@ -125,8 +125,23 @@ ${msg ? `<p class="card">${esc(msg)}</p>` : ""}
 ${SETTINGS.parts.map(part).join("")}`);
   }
 
-  const triage = () => shell("Triage", `<h1>Triage</h1>
-<p>Nothing is waiting. Your triage sits at the animatic, and the animatic is not built yet, so no story can reach this screen.</p>`);
+  // His triage sits at the animatic: the piece as planned, in first frames and read lines, before anything is shot.
+  function triage() {
+    const waiting = records.jobs().filter((j) => j.state === "ready for the screen" && j.screen && j.screen.stage === "triage");
+    const one = (j) => {
+      const v = productions.view(j.id), s = j.screen, est = (s.animatic || {}).shoot || { shots: [], seconds: 0, credits: 0 };
+      const act = (verdict, label, note) => `<form method="post" action="/admin/screen/${esc(j.id)}/triage" style="margin:8px 0"><input type="hidden" name="verdict" value="${verdict}">${note ? `<p><textarea name="note" placeholder="${esc(note)}" style="min-height:60px"></textarea></p>` : ""}<button>${esc(label)}</button></form>`;
+      return `<div class="card"><h2 style="margin-top:0;border:0">${esc(v.title)}</h2><p class="dim">${esc(v.headline)}</p>
+<div style="display:flex;gap:20px;flex-wrap:wrap"><div style="flex:0 0 270px"><video src="/admin/screen/file/${esc(j.id)}/animatic.mp4" controls preload="metadata" style="width:100%"></video><p class="dim">The animatic, ${esc(String((s.animatic || {}).seconds || ""))} seconds.</p></div>
+<div style="flex:1;min-width:280px"><p><b>The look:</b> ${esc((s.look || {}).by || "")}. ${esc((s.look || {}).why || "")}</p><p><b>The scene:</b> ${esc(s.plan.scene)}</p><p><b>Where everyone is:</b> ${esc(s.plan.floor)}</p><p><b>The line:</b> ${esc(s.plan.line)}</p>
+<p><b>Continuity on the first frames:</b> ${esc(s.boards_together || "")}</p>
+<p><b>The shoot would be</b> ${est.shots.length} shots, ${est.seconds} seconds of film, about ${est.credits} Runway credits. ${runway.cap() - runway.counted() < est.credits ? `<span class="warn">That is more than the ${Math.max(0, Math.round(runway.cap() - runway.counted()))} credits left under the cap.</span>` : ""}</p>
+${act("shoot", "Shoot it")}<details><summary>Send it back</summary>${act("boards", "Back to the first frames, with this note", "What is wrong with the frames")}${act("plan", "Back to the director's plan, with this note", "What is wrong with the plan")}${act("kill", "Stop this production", "Why")}</details>
+<p><a href="/admin/bench?p=${encodeURIComponent(j.id)}&tab=sets">See the looks and the first frames</a></p></div></div>
+<table><tr><th>Shot</th><th>What it is for</th><th>Who</th><th>Lines</th><th>Continuity</th></tr>${s.plan.shots.map((sh) => `<tr><td>${esc(sh.id)}<br><span class="dim">${esc(sh.size)}</span></td><td>${esc(sh.shows)}<br><span class="dim">${esc(sh.camera)}</span></td><td>${esc(sh.who.join(", "))}</td><td>${esc(sh.covers.join(", "))}</td><td>${((s.boards || {})[sh.id] || {}).check ? (s.boards[sh.id].check.holds ? `<span class="ok">holds</span>` : `<span class="warn">${esc(s.boards[sh.id].check.fault)}</span>`) : ""}</td></tr>`).join("")}</table></div>`;
+    };
+    return shell("Triage", `<h1>Triage</h1><p class="dim">A production waits here when its animatic is made. Nothing is shot until you say so.</p>${waiting.map(one).join("") || "<p>Nothing is waiting.</p>"}`, true);
+  }
 
   const login = (msg = "") => shell("Sign in", `<h1>Shorts</h1>${cfg.adminKey ? `<form method="post" action="/admin/login"><p><input type="password" name="key" placeholder="The Admin key" autofocus> <button>Open</button></p></form>${msg ? `<p class="warn">${esc(msg)}</p>` : ""}` : `<p class="warn">No Admin key is set (ADMIN_KEY), so nobody is let in.</p>`}`);
 
@@ -215,9 +230,29 @@ ${SETTINGS.parts.map(part).join("")}`);
     // The bench (a one-off, Dec 14, 2026): the tests of the tools before the screen is built. A call to Runway is
     // sent as it is written, counted against the credit cap, followed to its end, and what it made is kept on the
     // volume. Signed in only. See runway.js.
+    // The screen: one step at a time on a production, his triage, and his word to publish (see screen.js).
+    const sx = /^\/admin\/screen\/([a-z0-9-]+)\/(step|triage|publish)$/.exec(path);
+    if (sx && req.method === "POST") {
+      const id = sx[1], key = `screen:${id}`, back = `/admin/bench?p=${encodeURIComponent(id)}`;
+      if (sx[2] === "step") {
+        const j = records.getJob(id);
+        if (j && !working.has(key)) { working.set(key, (j.screen || { stage: "plan" }).stage); screen.advance(id).catch((e) => console.error(`screen ${id}: ${e.stack || e}`)).finally(() => working.delete(key)); }
+        return go(res, back);
+      }
+      if (sx[2] === "triage") { const b = await bodyOf(req); try { screen.triage(id, String(b.verdict || ""), String(b.note || "").slice(0, 4000)); } catch (e) { return send(res, 400, shell("Triage", `<p class="warn">${esc(String(e.message || e))}</p>`)); } return go(res, b.verdict === "shoot" || b.verdict === "kill" ? back : "/admin/triage"); }
+      try { await screen.publish(id); } catch (e) { return send(res, 400, shell("Publish", `<p class="warn">${esc(String(e.message || e))}</p>`)); }
+      return go(res, back);
+    }
+    const scj = /^\/admin\/screen\/([a-z0-9-]+)\.json$/.exec(path);
+    if (scj && req.method === "GET") { const j = records.getJob(scj[1]); res.writeHead(j ? 200 : 404, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }); return res.end(JSON.stringify(j ? { id: j.id, state: j.state, working: working.get(`screen:${j.id}`) || "", screen: j.screen ? { ...j.screen, uris: undefined } : null } : { error: "No such story." }, null, 2)); }
+    const sf = /^\/admin\/screen\/file\/([a-z0-9-]+)\/([a-z0-9_]+\.(?:mp4|mp3|jpg))$/.exec(path);
+    if (sf && req.method === "GET") {
+      const f = screen.fileFor(sf[1], sf[2]); if (!f) return send(res, 404, shell("Not found", "<p>No such file.</p>"));
+      return serveFile(req, res, f, { mp4: "video/mp4", mp3: "audio/mpeg", jpg: "image/jpeg" }[f.split(".").pop()], "private, no-store");
+    }
     if (path === "/admin/bench" && req.method === "GET") {
       const q = new URL(req.url, "http://x").searchParams;
-      return send(res, 200, shell("Productions", productions.html({ p: q.get("p") || "", tab: q.get("tab") || "", account: await runway.gone() }), true));
+      return send(res, 200, shell("Productions", productions.html({ p: q.get("p") || "", tab: q.get("tab") || "", account: await runway.gone(), working: (id) => working.get(`screen:${id}`) || "" }), true));
     }
     // Filing what was made under a production and a kind (see productions.js).
     if (path === "/admin/bench/filed" && req.method === "POST") {
