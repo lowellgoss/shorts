@@ -523,3 +523,11 @@ Made: eight plates on `gpt_image_2` at 1088 by 1920, one a player, from the word
 
 Seen by the session on the page: all eight kept the direction (waist up, facing the lens, eyes open, mouth closed, gray backdrop), all eight read as photographs of people, and each matches its sheet on the marks that can be seen: the red hair and freckles, the wire glasses, the reading glasses pushed up, the white hair and rolled sleeves, the beard going gray. Nothing was added that was not asked for; the prompt now says no jewelry and no marks. The proceduralist may read a few years older than her late 20s. The session sees no lane in any face. Not seen: his look; any of these faces in a shot; any of the eight voices on a take.
 
+## Dec 14, 2026, 3:22 pm: the eight plates approved
+
+Lowell, on the eight plates shown beside their voices: "Let's go with these."
+
+Ruled, his: the eight plates stand as the company's faces. Each is named in `web/company.json` by its file on the volume, beside the player's voice, and the Bench shows the named one even if a newer still is made for that player. He said nothing against any voice beside its face.
+
+Not seen: any of the eight in a shot other than the two test players' earlier plates; a plate used as a reference from the volume (Runway's own address for each stops working within a day or two, so a later call will need the file sent again).
+

@@ -1,13 +1,61 @@
 {
-  "note": "Facts about the eight players that code owns. The voice is one of Runway's named voices, picked by Lowell by ear on Dec 14, 2026 from samples of all 49. A player's age, look and lane are his texts, in prompts/company/.",
+  "note": "Facts about the eight players that code owns. The voice is one of Runway's named voices, picked by Lowell by ear on Dec 14, 2026 from samples of all 49. The plate is the still every later shot of the player is built from, approved by him the same day; it names the file on the volume, under runway/files/<entry>/<file>. A player's age, look and lane are his texts, in prompts/company/.",
   "players": {
-    "literalist": { "voice": "Miriam" },
-    "aggrieved": { "voice": "Noah" },
-    "proceduralist": { "voice": "Leslie" },
-    "authority": { "voice": "Bernard" },
-    "plain_one": { "voice": "Claudia" },
-    "booster": { "voice": "Vincent" },
-    "professional_voice": { "voice": "Serene" },
-    "convert": { "voice": "Clint" }
+    "literalist": {
+      "voice": "Miriam",
+      "plate": {
+        "entry": "mxnp623zzo53",
+        "file": "0.png"
+      }
+    },
+    "aggrieved": {
+      "voice": "Noah",
+      "plate": {
+        "entry": "mxnp63737jds",
+        "file": "0.png"
+      }
+    },
+    "proceduralist": {
+      "voice": "Leslie",
+      "plate": {
+        "entry": "mxnp64am6x75",
+        "file": "0.png"
+      }
+    },
+    "authority": {
+      "voice": "Bernard",
+      "plate": {
+        "entry": "mxnp65ic1t6w",
+        "file": "0.png"
+      }
+    },
+    "plain_one": {
+      "voice": "Claudia",
+      "plate": {
+        "entry": "mxnp66t1hn4s",
+        "file": "0.png"
+      }
+    },
+    "booster": {
+      "voice": "Vincent",
+      "plate": {
+        "entry": "mxnp67yuq71l",
+        "file": "0.png"
+      }
+    },
+    "professional_voice": {
+      "voice": "Serene",
+      "plate": {
+        "entry": "mxnp691jvyb2",
+        "file": "0.png"
+      }
+    },
+    "convert": {
+      "voice": "Clint",
+      "plate": {
+        "entry": "mxnp6a0j3d9q",
+        "file": "0.png"
+      }
+    }
   }
 }

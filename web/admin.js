@@ -211,7 +211,8 @@ ${SETTINGS.parts.map(part).join("")}`);
       const company = require("./company.json").players;
       const ORDER = ["literalist", "aggrieved", "proceduralist", "authority", "plain_one", "booster", "professional_voice", "convert"];
       const all = runway.entries();
-      const plateOf = (id) => all.filter((e) => e.label === `company plate: ${id}` && (e.files || []).some((f) => f.name)).pop();
+      // The approved plate is the one the company file names; before one is named, the newest still for the player.
+      const plateOf = (id) => { const named = (company[id] || {}).plate; return (named && all.find((e) => e.id === named.entry && (e.files || []).some((f) => f.name))) || all.filter((e) => e.label === `company plate: ${id}` && (e.files || []).some((f) => f.name)).pop(); };
       const personOf = (id) => { const t = prompts.get(`company/${id}`) || ""; const m = /The person\. ([^\n]+)/.exec(t); return m ? m[1] : ""; };
       const anyPlate = ORDER.some((id) => plateOf(id));
       const troupe = anyPlate ? `<h2>The company</h2><p class="dim">Each player's plate, the still every later shot is built from, beside the voice picked for them. The voice sample says one test line.</p><div style="display:flex;flex-wrap:wrap;gap:10px">${ORDER.map((id) => { const e = plateOf(id), v = (company[id] || {}).voice || "", h = heard[v] || {}; return `<div class="card" style="width:215px;margin:0;box-sizing:border-box"><h3 style="margin-top:0">${esc(id.replace(/_/g, " "))}</h3>${e ? `<a href="/admin/bench/file/${e.id}/${e.files[0].name}"><img src="/admin/bench/file/${e.id}/${e.files[0].name}" loading="lazy" style="width:100%"></a>` : `<p class="warn">No plate yet.</p>`}<p style="margin:6px 0"><b>Voice: ${esc(v || "none")}</b></p>${h.file ? `<audio src="/admin/bench/file/${h.id}/${h.file}" controls preload="none" style="width:100%"></audio>` : ""}<p class="dim" style="font-size:13px">${esc(personOf(id))}</p></div>`; }).join("")}</div>` : "";
