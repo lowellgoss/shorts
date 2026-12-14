@@ -137,8 +137,9 @@ The agreed flow, roles, company and the director's approach, and every role inte
 - A part bends to the player, never the player to the part [his, Dec 14]: the company is cast as it is, and a role becomes whoever plays it. Photoreal video cannot ask the audience to take a young player as an old one.
 - Each player's voice is one of Runway's named voices [his yes, Dec 14, 2:02 pm, replacing a made voice]: only those can be put on a take after it is shot, which is what keeps a voice the same from shot to shot. The project's own ElevenLabs key is not needed for it.
 - The eight voices [his, by ear, Dec 14]: literalist Miriam, aggrieved Noah, proceduralist Leslie, authority Bernard, plain one Claudia, booster Vincent, professional voice Serene, convert Clint. In `web/company.json`; nothing reads it yet. Not yet heard on a take.
+- The eight plates are made [Dec 14, 160 credits] and shown on the Bench under The company, each beside its player's voice. His look at them has not been reported.
 - The plates are made on `gpt_image_2`, and a still of the costume goes in as a reference beside the player [his yes, Dec 14]: `gen4_image` did not keep the direction and added a mark nobody asked for, and a postal uniform came out as a police one twice.
-- The tests of the tools run under a cap of 1,000 Runway credits [his yes, Dec 14]. 365 gone by 2:20 pm.
+- The tests of the tools run under a cap of 1,000 Runway credits [his yes, Dec 14]. 525 gone by 3:12 pm.
 - The length is 15 to 30 seconds [his, Dec 11].
 - The eight players' ages [his, Dec 11]: literalist a woman, early 20s; aggrieved a man, mid 20s; proceduralist a woman, late 20s; authority a man, early 30s; plain one a woman, mid 30s; booster a man, early 40s; professional voice a woman, early 50s; convert a man, mid 60s. No lane sits on the face one would guess for it, nor on its mirror: the audience may predict the situation, not the person. On the player sheets since Dec 14, with look and voice, as "The person" [his yes, Dec 14].
 - The spend cap is $50 [his, Dec 11], read at the status address at 10:45 pm.

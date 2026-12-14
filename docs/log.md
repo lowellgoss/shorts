@@ -513,3 +513,13 @@ Ruled, his: the literalist is Miriam; the aggrieved Noah; the proceduralist Lesl
 
 Done: the picks are in `web/company.json`, a file of facts code owns. Nothing reads it yet. Nothing was run. Not seen: any of these voices on a take.
 
+## Dec 14, 2026, 3:12 pm: the eight plates, each beside its player's voice
+
+Lowell at 2:58 pm, asked whether to make the eight plates: "Yes. Please show each plate next to a player for the voice".
+
+Built: the Bench opens with The company: a card a player, in order of age, with the plate, the voice he picked and its sample to play, and the sheet's own line about the person. A plate is the newest still labeled for that player.
+
+Made: eight plates on `gpt_image_2` at 1088 by 1920, one a player, from the wording on the sheets with plain everyday clothes added by the session (costume is set a piece). 8 calls, 8 answered, 20 credits each as the API said beforehand, 160 in all; 67 to 211 seconds each, three at a time. 525 credits gone of the 1,000.
+
+Seen by the session on the page: all eight kept the direction (waist up, facing the lens, eyes open, mouth closed, gray backdrop), all eight read as photographs of people, and each matches its sheet on the marks that can be seen: the red hair and freckles, the wire glasses, the reading glasses pushed up, the white hair and rolled sleeves, the beard going gray. Nothing was added that was not asked for; the prompt now says no jewelry and no marks. The proceduralist may read a few years older than her late 20s. The session sees no lane in any face. Not seen: his look; any of these faces in a shot; any of the eight voices on a take.
+
