@@ -674,4 +674,4 @@ Lowell, 6:37 pm, to the three things asked: "1. Please show me the texts. 2. Don
 
 Done: the 30 screen texts are in a doc of his, word for word, each marked as from the interviews of Dec 10 or new on Dec 14, grouped by role: "Shirt to Short: the screen's texts" (https://claude.ai/artifact/5Z7TzEEc1fKiSkMgEsS6od). His edits there are to go into the files as written. Nothing was moved up.
 
-Read at the status address at 6:45 pm: the service last started at 5:51 pm, `cutter_answers` false, the Runway cap 1,500. So neither change is serving yet; Railway holds a changed variable until it is deployed.
+Read at the status address at 6:45 pm: the service started at 6:39 pm, `cutter_answers` true, the Runway cap 3,500. Both of his changes are serving: ffmpeg answers on the service, and 2,320 credits are left under the cap.
