@@ -449,3 +449,27 @@ Ruled, his: the cast of both pieces stands. The Tip Screen's homeowner is the bo
 
 Said to him and not tested: that some of what he liked in the Scarf may have come from an older knitter. Not seen until there is a picture. Nothing was run.
 
+## Dec 14, 2026, 2:05 pm: three yeses; the player sheets; the way in to Runway; the first tests of the tools
+
+Lowell at 1:30 pm, to three questions: "1. Yes 2. Yes 3. Yes". The questions were: the eight descriptions as written and "The person" added to the eight sheets; ElevenLabs for the voices, each player's voice made once; part 1 of the build, the tests of the tools, under a cap of 1,000 Runway credits.
+
+Done on the first: each sheet in `prompts/company/` now has a paragraph headed "The person" (age, look, voice) in the words put to him on Dec 11, after the player's name and before the lane. The note above the dashes says so. Nothing else in the sheets changed.
+
+Built: `web/runway.js`, the way in to Runway. A call that can spend must say what it is expected to cost and is refused before it leaves if the cap would be passed, by the sum of what was expected or by what the account says has gone since the cap was first used. A task is followed to its end, what it made is copied to the volume (Runway's addresses stop working in a day or two), and the account's balance before and after is written down. `RUNWAY_CAP_CREDITS` is the cap, 1,000 unless set. A one-off, the bench: Admin can send a call as written (`/admin/bench/run`, `/admin/bench/ask` for calls that spend nothing), read the record (`/admin/bench.json`), and see and play what was made (`/admin/bench`, in the navigation). One test added; 16 pass.
+
+Read from Runway's own pages before the tests: Kling 4 takes images of characters as `references` and clips as `referenceVideos`, frames and references ten at most, and always makes sound. Seedance 2.5 takes up to 30 images, 10 clips and 10 sounds. A voice is made through the Voices API by design from a description or by copying a sample, and is spoken with `eleven_v4` as `voice: {type: "custom", id}`. A task's addresses last 24 to 48 hours. A call stopped by moderation is said to be charged like any other. Not on those pages: how a given line is put in a mouth, and which model holds a face.
+
+Measured, 28 calls, 316 credits gone from the account of 8,000 (the ledger counts 331, since two calls are held at what was expected):
+- A still. `gen4_image`, 8 credits, 26 seconds: three made, none usable as a plate. It did not keep the direction (eyes shut, mouth open, a shirt pulled off the shoulders) and it put a forehead mark on the Indian American player that was not asked for. `gemini_image3_pro` and `gpt_image_2`, 20 credits each, 21 and 67 to 83 seconds: both kept the direction. Gemini's plain one read ten years too old; GPT's read her age. Ratios differ by model and the API names them when one is wrong.
+- A face in a shot. `kling_4`, 5 seconds at 720 by 1280, one plate as a reference: 79 credits, 88 seconds. The face held; it is plainly the woman of the plate. The mug and its bow, the porch and the snow were made as asked. The uniform came out as a police uniform with a patch.
+- Two players in one shot. `kling_4`, two plates as references: 79 credits, 103 seconds. Each face held and went to the right person. Asked for a uniform with no badge, it gave a badge again.
+- Sound. Both Kling clips carry sound with short bursts where a line would fall. The session cannot hear; whether the words are the ones written is his to listen for.
+- A voice by design: 50 credits, about two minutes to be ready. Speech in it with `eleven_v4`: 1 credit, 10 seconds.
+- A take's voice changed (`speech_to_speech`, `eleven_multilingual_sts_v2`): 2 credits, and it answers with the clip itself, the bursts in the same places, so the mouth should still fit. It takes only Runway's own named voices, not a made one. The sound of the street was gone from its answer.
+- Seedance 2.5 with a plate and a spoken line as references, 480 by 854: stopped by the maker's moderation in 20 seconds, charged nothing. Its sound reference must be two seconds or longer and goes in `referenceAudio`.
+- The API says what a call is expected to cost when it accepts one (`estimatedCost`), and each matched what the account then showed.
+
+Not tested: the same player across two different shots in different clothes and light; a costume held from a reference; Wan 3 with a sound reference; the avatar videos (a still made to speak a given sound); anything longer than 5 seconds; 1080p. Not seen by anyone yet: his own look at the stills and his own listen.
+
+What this means for the plan, as the session reads it, not ruled on: the players' voices may be better taken from Runway's named voices than made, since only those can be put on a take after it is shot; plates want `gpt_image_2`, not `gen4_image`; clothes need a reference of their own.
+

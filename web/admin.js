@@ -28,7 +28,7 @@ function makeAdmin({ cfg, records, page, prompts, cost, bucket, feed, settings, 
   dl { margin: 0; } dt { font-weight: 600; font-size: 13px; color: #555; margin-top: 8px; } dd { margin: 0 0 0 0; white-space: pre-wrap; } ol, ul { margin: 4px 0; padding-left: 22px; }
   .card { background: #fff; border: 1px solid #e2e2dc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; } input[type=password] { font: inherit; padding: 6px 8px; width: 280px; } input[type=text], select { font: inherit; padding: 5px 8px; } textarea { font: inherit; width: 100%; box-sizing: border-box; padding: 8px; min-height: 130px; } details { margin: 6px 0; } summary { cursor: pointer; }
 </style></head><body>
-<nav><a href="/admin">Shorts</a><a href="/admin/texts">Texts</a><a href="/admin/settings">Settings</a><a href="/admin/triage">Triage</a><a href="/" target="_blank">The feed</a></nav>
+<nav><a href="/admin">Shorts</a><a href="/admin/texts">Texts</a><a href="/admin/settings">Settings</a><a href="/admin/bench">Bench</a><a href="/admin/triage">Triage</a><a href="/" target="_blank">The feed</a></nav>
 ${body}</body></html>`;
 
   // Anything the line has made, shown plainly: names as labels, lists as lists.
@@ -200,6 +200,12 @@ ${SETTINGS.parts.map(part).join("")}`);
     // The bench (a one-off, Dec 14, 2026): the tests of the tools before the screen is built. A call to Runway is
     // sent as it is written, counted against the credit cap, followed to its end, and what it made is kept on the
     // volume. Signed in only. See runway.js.
+    if (path === "/admin/bench" && req.method === "GET") {
+      const es = runway.entries().filter((e) => (e.files || []).some((f) => f.name)).reverse();
+      const media = (e, f) => { const u = `/admin/bench/file/${e.id}/${f.name}`; return /^image\//.test(f.type) ? `<a href="${u}"><img src="${u}" loading="lazy" style="max-height:420px;max-width:100%"></a>` : /^video\//.test(f.type) ? `<video src="${u}" controls preload="metadata" style="max-height:420px;max-width:100%"></video>` : `<audio src="${u}" controls preload="metadata"></audio>`; };
+      const st = runway.status();
+      return send(res, 200, shell("The bench", `<h1>The bench</h1><p class="dim">Tests of the tools, newest first. ${st.counted_credits} credits counted of a cap of ${st.cap_credits}. Whole record: <a href="/admin/bench.json">bench.json</a>.</p>${es.map((e) => `<div class="card"><h3>${esc(e.label)}</h3><p class="dim">${esc(e.model || e.path)} · ${Number.isFinite(e.credits) ? `${e.credits} credits` : `about ${e.estimate} credits`}${e.seconds ? ` · ${e.seconds} s to make` : ""} · ${esc(String(e.at).slice(0, 16).replace("T", " "))}</p>${e.files.filter((f) => f.name).map((f) => media(e, f)).join(" ")}</div>`).join("") || "<p>Nothing has been made yet.</p>"}`));
+    }
     if (path === "/admin/bench.json" && req.method === "GET") {
       const g = await runway.gone();
       res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
