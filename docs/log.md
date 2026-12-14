@@ -598,3 +598,23 @@ What came back:
 
 Seen and not acted on: both are still at 29 seconds of 30; the cut-off line in The Tip Screen still ends in a dash; the writer changed the names on its own where the ruling of 12:56 pm left that to the director's plan. Not seen: his reading of the two; a shot made from either.
 
+
+## Dec 14, 2026, 5:15 pm: the cap at 1,500, and the opening exchange shot again from the new script
+
+Lowell asked where the cap was ("Where is Cap Credits?", with a screenshot of the service's variables: `RUNWAY_CAP_CREDITS` was not among them, because the code used 1,000 when it was not set). He added it at 1,500 and deployed. The status address read `cap_credits: 1500`, 863 counted, at 4:43 pm.
+
+Then the reshoot the session had proposed: The Tip Screen's opening exchange, from the script as restaged, with the place and the mug given as stills. A master and her single were proposed; the session added his single and one more still on its own (99 credits).
+
+Made, all on the Bench:
+- Stills on `gpt_image_2`, 20 credits each: the porch looking in at the open door (`mxnsvmmmp839`); the porch looking out at the street, from words (`mxnsvnrc93v9`); the mug with the red bow (`mxnsvofz3a9g`). The view out, made from the same words, was a different porch: wood where the first was concrete, a different planter. Made again with the first still as its reference (the fourth still of this entry), it came back the same porch from the door: the same concrete, mat, planter and railings.
+- Three takes on `kling_4`, 5 seconds, 720 by 1280, 79 credits each: the master (`mxnt1ou3b4lo`; both plates, the costume still, the porch still, the mug still), her single from the doorway looking out (`mxnt1poruo3p`; her plate, the costume, the view out, the mug), his single from the steps looking in (`mxnt1qr1db5a`; his plate, the porch still). 93 to 114 seconds each.
+
+Seen by the session in frames (four a take):
+- The blocking is as written in all three. She is outside at the top of the steps with the street behind her; he is on the mat outside his open door with the hallway behind him. The fault he found in the 3:40 pm single is gone.
+- The place holds: the brick, the door, the hall light, the planter, the snow, the houses across the street. The mug with the bow is the same mug in the master and in her single. Her jacket and his plaid shirt are the same in each take they are in. No sleeve patch.
+- A shoulder of the other player came into the edge of both singles without being asked for, which reads as a scene and not a person alone.
+- Not as asked: the master was asked for a profile from the side of the porch and came back from the walk, facing the door, her back three quarters to the camera. He was asked for a cardigan and wears the plaid shirt of his plate in both his takes. In his single he was asked to look right of the lens and looks left, as she does in hers: the two singles would not cut against each other.
+
+Runway: 317 credits for this entry (4 stills, 3 takes); 1,180 counted of 1,500 at the status address, 101 calls, none running.
+
+Not seen or heard by the session: any sound, so whether the lines were said as written, by whom, and how the voices are; the motion between the four frames of each take. Not done: the named voices put over these takes; Aleph 2 on the master.
