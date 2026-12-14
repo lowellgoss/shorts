@@ -548,3 +548,24 @@ Found and mended: the credit ledger charged a call with its neighbor's cost when
 
 Not tested, and left for the build: a take longer than 5 seconds, 1080p, two players each with a costume, a second voice in a two-player take.
 
+## Dec 14, 2026, 4:15 pm: a scene, not a person alone; the test he asked for
+
+Lowell at 3:47 pm, on the two takes of the plain one: "How do we get the actors to interact. Claudia seems to be following direction but looks alone. When doing coverage I think this is key. Do the shots look like one person going through the motions or a scene happening?" The session agreed from the frames: the singles read as one person going through the motions, the earlier two-player take as a scene; and said part of it was its own direction, which had described one person and "someone just off screen". It put five ways to him.
+
+Lowell at 3:53 pm, to those five: on shooting the scene and taking the shots from it, "Is there a concept like happens in animation where there's a scene and several virtual cameras can be placed in 3d space to get coverage as the scene plays out?"; on keeping the partner in the frame, "I hate this restriction. Should we write into the stage direction that the actor plays to the other characters, but not be forced to show them in the shot?"; on the other voice heard from off screen, "This works sometimes, but may not be the fix for all shots"; on cutting to the listener, "Yes, but we want to provide the editor with options". And: "Let's shoot a test".
+
+Ruled, his: a player is directed to play to the other characters whether or not they are in the shot; showing the partner is a choice, never a requirement. The shoot gives the editors options.
+
+Made, 2 calls, 158 credits; 863 gone of the 1,000:
+- The master: both players on the porch in one 5 second take, both plates and the costume still as references, the exchange written as an exchange (who looks at whom, who waits for whom). 79 credits, 114 seconds.
+- A directed single: the plain one alone in the shot, told that the man stands just left of the camera, where her eyes are to stay, what she hears him say, and that she answers him. 79 credits, 136 seconds.
+
+Seen by the session in frames:
+- The master reads as two people in one moment: they face each other, she looks at him, down, and back, and he watches her.
+- The single no longer reads as alone: her eyes hold on a point past the left of the lens at eye level, her mouth is moving, and she is not looking at the mug. This is his second point, borne out in one take.
+- The two do not match each other. The mug is a steel tumbler in the master and a paper cup in the single; the porch and street are different places; the master put a patch back on her sleeve, the single did not; a ring appeared in the single. Each shot was made alone from the same words, and words did not hold the place or the things.
+
+Not done: the same master seen from a second camera. Runway's Aleph 2 takes a clip and makes another angle on it; it costs 28 credits a second, 140 for the 5 second master, and 137 were left under the cap, so it was not run. The older Aleph is withdrawn. Not seen or heard by the session: the lines, the playing, whether the off-screen voice is there.
+
+Mended before the run: the credit ledger now counts calls that shared a moment as a group, by the account's balance before the first and after the last. It reads 863, the same as the account.
+
