@@ -10,7 +10,7 @@ It is a test: can a chain of specialized stages, like News Shirt's, make a good 
 
 ## What is built
 
-The framework [Dec 10]. It can read News Shirt, keep state, count spending against a cap, and take a story through the page one stage at a time. All 33 of the page's texts are in place as first drafts [Dec 10], so the page can run. The screen is not built, so no short can be made. In production it has read News Shirt once [Dec 10]: 146 listed, 146 read, none failed, 136 stories opened. Five stories have been taken through the whole page [Dec 10 and 11], and the head writer ruled to shoot all five, one of them after one more pass. $21.07 spent of the $50 cap [Dec 11, 10:50 pm]; $2.28 to $2.93 a story. The other 131 wait at Pitch. No bucket has been touched.
+The framework [Dec 10]. It can read News Shirt, keep state, count spending against a cap, and take a story through the page one stage at a time. All 33 of the page's texts are in place as first drafts [Dec 10], so the page can run. The screen is not built, so no short can be made. In production it has read News Shirt once [Dec 10]: 146 listed, 146 read, none failed, 136 stories opened. Five stories have been taken through the whole page [Dec 10 and 11], and the head writer ruled to shoot all five, one of them after one more pass. $21.28 spent of the $50 cap [Dec 14, 2:55 pm]; $2.28 to $2.93 a story. The other 131 wait at Pitch. No bucket has been touched.
 
 | Part | What it does | File |
 |---|---|---|
@@ -81,13 +81,15 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 ## How to work on it
 
-- One Node server. One dependency, the S3 client for the bucket. `npm test` runs the tests (16, about a second; run in the workspace on Node 22); they use stand-ins for News Shirt and the model, in `testkit/`.
+- One Node server. One dependency, the S3 client for the bucket. `npm test` runs the tests (17, about a second; run in the workspace on Node 22); they use stand-ins for News Shirt and the model, in `testkit/`.
 - Every push to `main` redeploys the service. So does changing a variable.
 - A "Deploy Crashed" notice on a deploy is most likely the old deployment being stopped, not the new one failing (News Shirt, Nov 22). Three things stop it: the server leaves with code 0 when told to stop (in `web/server.js`, Dec 10); a Custom Start Command of `node web/server.js` in Railway; `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` set to 10. To tell which deployment is serving, read `built` in `/api/status`.
 - Status, no sign-in, counts only: `/api/status`.
 - The build session cannot see Railway or server logs. It can reach smalltalk.pics and shorts.smalltalk.pics from its own network [allowed by him, Dec 10], so it reads the status addresses itself. It holds no key. It can work Admin through the browser pane of the Claude app when he is signed in there; it presses what reads or checks, and asks before any step that spends.
 
 ## A one-off to remove
+
+- The bench's ear [Dec 14]: `web/bench.js` and `/admin/bench/listen`, `/admin/bench/heard.json`, `/admin/bench/picks`. A model that takes sound describes each voice sample. The `audio` field of the model call stays if the screen's judges are to listen.
 
 - The bench [Dec 14]: `/admin/bench`, `/admin/bench.json`, `/admin/bench/run`, `/admin/bench/ask`, `/admin/bench/follow/<id>` and `/admin/bench/file/...` in `web/admin.js`. Sends a Runway call as written, for the tests of the tools. Remove when the screen's stages make their own calls; `web/runway.js` stays.
 
@@ -104,7 +106,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 - `RECORDS_KEY` holds the same value as News Shirt's, which was pasted into a chat on Dec 9. To be replaced on both services at some point.
 - The stance's question about fact was changed for a piece in which a player speaks invented words as a real public figure. He has read that wording and likes it ("truthy, not truth"; stretch and exaggeration are fine) [Dec 10]. A lawyer has not read it. The platforms' own rules on generated video of real people have not been checked, and are to be before anything is posted.
-- Which of Runway's 49 named voices is which player's: a sample of each is on the Bench [Dec 14], and two a player were proposed from the names alone, since the session cannot hear. His to pick by ear.
+- Which of Runway's 49 named voices is which player's: a sample of each is on the Bench, three are put forward a player side by side [Dec 14], chosen from what a sound-taking model said it heard, with the British, other non-American and cartoon voices set aside. The listener's ages are worthless and it missed at least one odd voice. His to pick by ear.
 - From his listen [Dec 14]: the Kling takes say the written lines and "sound pretty real. Not perfect, but still impressive"; the two-player take is "very exaggerated"; a voice laid over a take afterwards matches the mouth "ok. Not amazing".
 - The four cinematographer formations (advertising, documentary, studio drama, live and broadcast) are a first proposal.
 - From five runs [Dec 11]. The head writer has never killed a piece: seven of seven shot by Dec 11, 10:50 pm (five of five at this count). Its reaction at the pick was "a laugh" four times of four and at the ruling "a smile" five times of five. Writers gave the same piece under the same or near-same title in four of five stories. First picks by writer: connector 2, witness 2, format thief 1, insister 0. Writers still place the camera in scripts, though only the director is now given the frame.

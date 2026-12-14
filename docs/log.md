@@ -491,3 +491,17 @@ Tried and not relied on: the session measured each sample's pitch in the browser
 
 Proposed to him, from the names and six descriptions published by a third party, not from sound, two a player for him to hear: literalist Kylie or Kiana; aggrieved Noah or Brodie; proceduralist Katie or Lara; authority James or Elias; plain one Maya or Rachel; booster Vincent or Clint; professional voice Eleanor or Sandra; convert Rusty or Bernard. Not ruled on. Not seen: what any of them sounds like, by the session.
 
+## Dec 14, 2026, 2:55 pm: the voices side by side, with the British and the cartoon ones set aside
+
+Lowell at 2:31 pm: "Where do I hear the voice?" (the Bench, the first 49 cards). At 2:34 pm: "Can you organize the picks side by side for easy compare? Can you eliminate the british voices and the cartoon voices".
+
+Built: the session cannot hear, so `web/bench.js` asks a model that takes sound (`gemini-3.5-flash`) to describe each sample: who it sounds like, apparent age, accent, whether American, whether a put-on character voice, and its quality in a sentence. The model call can now carry a recording, to Google's models only. The Bench has a section, Voices by player, with the voices put forward for each player in one row, each with its player and what was heard, and a list of what was set aside and why. The picks are a list the session sets (`/admin/bench/picks`); what was heard is at `/admin/bench/heard.json`. One test added; 17 pass.
+
+Measured: 49 samples listened to, 49 answered, about four seconds each, $0.20 at the text price for that model (sound may be charged at another rate; not checked). $21.28 spent of $50.
+
+What it heard: 40 of 49 a general American accent. Not American: Marlene, Mariah and Ella (English), Paula (British), Kylie (Australian), Lisa (French), Arjun (Indian). Character voices: Rusty and Ragnar.
+
+Where it is not to be trusted, as the session reads it: it called 43 of 49 a "young adult", so its ages carry nothing; it heard Kirk, Elliot, Kendrick and Grungle as women; and it called Xylar an ordinary voice, though the session's own measure put that sample far below every other in pitch. So four more are set aside on the name and that doubt, not on anything heard: Xylar, Grungle, Monster, Pip. Kirk, Elliot and Kendrick are left out of the picks, not set aside.
+
+Put forward, three a player, from what was heard: literalist Miriam, Kiana, Wanda; aggrieved Billy, Mark, Noah; proceduralist Myrna, Katie, Leslie; authority Elias, Bernard, Jack; plain one Maya, Maggie, Claudia; booster Clint, Brodie, Vincent; professional voice Eleanor, Sandra, Serene; convert Frank, Malachi, James. Kylie and Rusty, in the first proposal, are out: one heard as Australian, one as a character voice. Not ruled on.
+
