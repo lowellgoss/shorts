@@ -37,17 +37,26 @@ function makeRunway({ cfg, store, fetchImpl = fetch, wait = (ms) => new Promise(
   const note = (e) => { store.append(LEDGER, e); return e; };
   // What the calls are counted as: what the account showed a call cost where that was seen, and what it was
   // expected to cost where it was not. A call Runway turned away at the door cost nothing.
-  // The account's figure for one call is right only if no other call ran at any moment of it: a call that started
-  // first and ended last would otherwise be charged with its neighbor's cost as well (seen Dec 14, 2026). So the
-  // times of every call are compared, and a call that shared any moment is counted at what was expected.
-  const span = (e) => { const t0 = Date.parse(e.at); return [t0, t0 + ((e.seconds || 0) + 15) * 1000]; };
+  // What the calls are counted as. Calls that shared any moment are taken together: the account's balance before
+  // the first of them and after the last says what the group cost, however they overlapped. (Counting each call by
+  // its own before and after charged one call with its neighbor's cost, seen Dec 14, 2026.) A group whose two
+  // balances were not both read is counted at what its calls were expected to cost.
   const spent = (e) => e.status !== "refused" && e.status !== "turned away";
-  function measured(e, all) {
-    if (!Number.isFinite(e.credits) || !e.measured_alone) return false;
-    const [a0, a1] = span(e);
-    return !all.some((o) => o.id !== e.id && spent(o) && (() => { const [b0, b1] = span(o); return b0 < a1 && a0 < b1; })());
+  const span = (e) => { const t0 = Date.parse(e.at); return [t0, t0 + ((e.seconds || 0) + 15) * 1000]; };
+  function counted() {
+    const all = entries().filter(spent).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+    let total = 0, group = [], end = -Infinity;
+    const close = () => {
+      if (!group.length) return;
+      const first = group[0], last = group.reduce((a, b) => (span(b)[1] >= span(a)[1] ? b : a));
+      const known = Number.isFinite(first.balance_before) && Number.isFinite(last.balance_after) && group.every((e) => e.status !== "started");
+      total += known ? Math.max(0, first.balance_before - last.balance_after) : group.reduce((n, e) => n + (e.estimate || 0), 0);
+      group = [];
+    };
+    for (const e of all) { const [a0, a1] = span(e); if (a0 > end) { close(); end = a1; } else end = Math.max(end, a1); group.push(e); }
+    close();
+    return total;
   }
-  const counted = () => { const all = entries(); return all.reduce((n, e) => n + (!spent(e) ? 0 : measured(e, all) ? e.credits : e.estimate || 0), 0); };
 
   async function raw(method, p, body) {
     if (!cfg.runway) throw new Error("RUNWAY_API_KEY is not set.");
