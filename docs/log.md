@@ -531,3 +531,20 @@ Ruled, his: the eight plates stand as the company's faces. Each is named in `web
 
 Not seen: any of the eight in a shot other than the two test players' earlier plates; a plate used as a reference from the volume (Runway's own address for each stops working within a day or two, so a later call will need the file sent again).
 
+## Dec 14, 2026, 3:40 pm: the face across two shots, the costume as a reference, her voice on a take
+
+Lowell at 3:24 pm, to the three tests proposed: "Yes. Go".
+
+Built: a kept file can be sent up to Runway to be used as a reference (`upload` in `web/runway.js`, `/admin/bench/upload/<entry>/<file>`), since Runway's own address for a still stops working in a day or two. It costs nothing; the file goes to the address Runway hands back, without the key.
+
+Made, 4 calls, 180 credits; 705 gone of the 1,000:
+- A costume still on `gpt_image_2`, 20 credits: a letter carrier's winter uniform on a dress form, a blue-gray zip jacket, a light blue shirt, navy trousers with a stripe, nothing on it.
+- Two Kling 4 takes of the plain one, 5 seconds each, 79 credits each, 124 and 93 seconds, her approved plate (sent up from the volume) and the costume still as the two references: a medium shot on the porch in gray afternoon light with the line "Okay. I'll pay for it.", and a close-up at dusk under a porch light with "Sign here." Both were asked to play small and flat.
+- The first take with Claudia laid over it (`speech_to_speech`), 2 credits, 21 seconds.
+
+Seen by the session in frames from the two takes: it is the same woman in both, and the woman of the plate, in two kinds of light and two framings. The uniform is the one in the costume still in both takes, with no badge and no patch, where words alone gave a police uniform twice. Her hair is tied back in both, where the plate has a loose knot. In the first take she is in profile looking down at the mug, where three-quarters to the camera was asked. Not seen or heard by the session: the lines, whether the playing is smaller than before, how Claudia sits in her mouth. His to judge on the Bench.
+
+Found and mended: the credit ledger charged a call with its neighbor's cost when two ran at once and the first to start was the last to end, so it read 821 where the account showed 705. The account's own figure was right throughout and nothing was refused by it. A call that shared any moment with another is now counted at what was expected. One case added to the Runway test; 17 pass.
+
+Not tested, and left for the build: a take longer than 5 seconds, 1080p, two players each with a costume, a second voice in a two-player take.
+

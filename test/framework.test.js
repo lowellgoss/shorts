@@ -393,6 +393,13 @@ test("Runway: a call that can spend is counted, refused at the cap, followed to 
   assert.ok(seen.some((c) => c.url === "https://upload.example/put" && !c.auth), "the file goes to the address handed back, without the key");
   await assert.rejects(() => rw.run({ label: "too much", path: "text_to_video", body: { model: "kling_4" }, estimate: 13 }), /cap of 20/);
   assert.ok(seen.every((c) => c.url.startsWith("https://files.example/") || c.url.startsWith("https://upload.example/") || c.auth === "Bearer the-runway-key"));
+  // Two calls that shared a moment: the account's figure for either is not trusted, and each is counted as expected.
+  const st2 = makeStore(tmp("runway2"));
+  const t = Date.parse("2026-12-14T20:00:00Z");
+  st2.append("runway/ledger.jsonl", { id: "a", at: new Date(t).toISOString(), status: "succeeded", estimate: 80, seconds: 120, credits: 158, measured_alone: true });
+  st2.append("runway/ledger.jsonl", { id: "b", at: new Date(t + 1000).toISOString(), status: "succeeded", estimate: 80, seconds: 90 });
+  st2.append("runway/ledger.jsonl", { id: "c", at: new Date(t + 600000).toISOString(), status: "succeeded", estimate: 25, seconds: 20, credits: 20, measured_alone: true });
+  assert.equal(makeRunway({ cfg: { runway: "k", capCredits: 500 }, store: st2, fetchImpl }).counted(), 180);
   const none = makeRunway({ cfg: { runway: "k", capCredits: 0 }, store: makeStore(tmp("runway0")), fetchImpl });
   await assert.rejects(() => none.run({ label: "x", path: "text_to_image", body: {}, estimate: 1 }), /No cap/);
 });

@@ -37,7 +37,17 @@ function makeRunway({ cfg, store, fetchImpl = fetch, wait = (ms) => new Promise(
   const note = (e) => { store.append(LEDGER, e); return e; };
   // What the calls are counted as: what the account showed a call cost where that was seen, and what it was
   // expected to cost where it was not. A call Runway turned away at the door cost nothing.
-  const counted = () => entries().reduce((n, e) => n + (e.status === "refused" || e.status === "turned away" ? 0 : (Number.isFinite(e.credits) ? e.credits : e.estimate || 0)), 0);
+  // The account's figure for one call is right only if no other call ran at any moment of it: a call that started
+  // first and ended last would otherwise be charged with its neighbor's cost as well (seen Dec 14, 2026). So the
+  // times of every call are compared, and a call that shared any moment is counted at what was expected.
+  const span = (e) => { const t0 = Date.parse(e.at); return [t0, t0 + ((e.seconds || 0) + 15) * 1000]; };
+  const spent = (e) => e.status !== "refused" && e.status !== "turned away";
+  function measured(e, all) {
+    if (!Number.isFinite(e.credits) || !e.measured_alone) return false;
+    const [a0, a1] = span(e);
+    return !all.some((o) => o.id !== e.id && spent(o) && (() => { const [b0, b1] = span(o); return b0 < a1 && a0 < b1; })());
+  }
+  const counted = () => { const all = entries(); return all.reduce((n, e) => n + (!spent(e) ? 0 : measured(e, all) ? e.credits : e.estimate || 0), 0); };
 
   async function raw(method, p, body) {
     if (!cfg.runway) throw new Error("RUNWAY_API_KEY is not set.");
