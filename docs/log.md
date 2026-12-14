@@ -577,3 +577,9 @@ He is right on the picture: in the single a door frame stands behind her and the
 
 Ruled, his: the script is to carry the action, the placement and the setting, well enough that an exchange makes sense. How, and in which texts and forms, is not ruled on; the session put a proposal to him. Nothing was changed or run.
 
+## Dec 14, 2026, 4:30 pm: drafts for the script to carry the place
+
+Lowell at 4:24 pm, asked whether the session should draft the changes to the texts and the form: "Yes".
+
+Drafted, in `prompts/drafts/staging/`, read by no code: the script step with three paragraphs added (set the scene so it could be walked into, with what is on each side and where each person is, faces and holds; a move says from where and to where; where the camera stands is not the writer's to say); the script revision with one paragraph added (where the reader put someone wrong or filled it in, the place is not on the page); the cold read with one question added, Placed. Proposed with them, not built: two fields at the head of the script's form, the place and the opening, and one field on the cold read, placed. Put to him in chat. Nothing in `prompts/` or in the forms was changed. Nothing was run.
+
