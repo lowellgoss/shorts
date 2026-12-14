@@ -618,3 +618,17 @@ Seen by the session in frames (four a take):
 Runway: 317 credits for this entry (4 stills, 3 takes); 1,180 counted of 1,500 at the status address, 101 calls, none running.
 
 Not seen or heard by the session: any sound, so whether the lines were said as written, by whom, and how the voices are; the motion between the four frames of each take. Not done: the named voices put over these takes; Aleph 2 on the master.
+
+## Dec 14, 2026, 5:10 pm: the review page, by production
+
+Lowell: "The review page is hard to use. Let's have a left nav for each production (ie the name of the short). Once you click on a production then you have a quick top summary of the story at the top. Under that let's have tabs for the different content types. Videos | Cast | Voices | Costumes | Plates | Sets. Please remove all the voices we didn't select."
+
+Built (`web/productions.js`, wired in `web/admin.js` and `web/server.js`; one new test, 18 pass):
+- `/admin/bench` is now that page, named Productions in Admin's nav. The left nav lists every story ruled to shoot by the name of its piece (seven today), then The company and Tests of the tools, and the credits gone.
+- A production opens with the story's headline, the pitch, who plays whom, the length, the ruling and the head writer's reaction, the place from the script, and a link to the story's whole page. Under it the six tabs, each with a count. Cast shows each role with the player's plate, voice and sample; Voices the voice alone with what the listening model said; Plates the plate large; Sets holds props too.
+- Filing: `runway.run` takes `production` and `kind` and keeps them in the ledger; earlier entries are filed by hand in `runway/filed.json` through `POST /admin/bench/filed`. No label is read to decide what a thing is.
+- The voices not picked: the 41 samples, the side-by-side picks and the set-aside list are gone from every page. Nothing was deleted from the volume or the ledger; removing the files themselves waits on his word.
+
+Filed by the session after the deploy, 15 entries: 11 videos, 2 set stills and the mug under The Tip Screen; the postal uniform under The Tip Screen and Twenty Dollars of Scarf. The set still made from words, which came back a different porch, was left in Tests of the tools with the 9 other strays (early plates, the made-voice speech).
+
+Seen in the pane: The Tip Screen's Videos and Cast tabs; Tests of the tools shows 10 and no voice sample; The company shows eight players with a sample each; Sets shows 3 stills. Not seen: the page on a phone. The other six productions have nothing filed yet, so their Videos, Costumes and Sets are empty. Times on the tiles are UTC.

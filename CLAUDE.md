@@ -25,6 +25,7 @@ The framework [Dec 10]. It can read News Shirt, keep state, count spending again
 | Kept answers | Where a stage makes several calls, each answer is saved as it comes back, so a failed call is asked again alone | `web/page.js` |
 | The page | Eleven stages: pitch, the writers' wishes, the head writer's pick, treatment, casting, notes on the treatment, treatment revised, script, the read, script revised, the ruling. A stage whose texts are not all there does not run and says which are missing | `web/page.js` |
 | Admin | By stage, at `/admin`, opened with `ADMIN_KEY`. Read News Shirt, take one step on a story, see everything a story has made, see which texts exist, take every kept record as one file (`/admin/records.json`), and take the ledger of counted calls (`/admin/ledger.json`). Triage is a page that says nothing can reach it yet | `web/admin.js` |
+| The review page | `/admin/bench`, named Productions in the nav [his, Dec 14]. A left nav of productions (every story ruled to shoot, by the name of its piece), then The company and Tests of the tools. A production opens with a summary of the story and tabs: Videos, Cast, Voices, Costumes, Plates, Sets (props sit under Sets). A thing is under a production because it was filed there: a Runway call can say `production` and `kind`, and what was made earlier is filed by hand in `runway/filed.json` (`POST /admin/bench/filed`). No label is read to decide what a thing is. Samples of the voices he did not pick are not shown anywhere; they stay on the volume and in the ledger | `web/productions.js` |
 | The feed | `/`: finished shorts, one to a screen. Empty | `web/feed.js` |
 | The bucket | The way in and a check that it answers. Nothing is written to it | `web/bucket.js` |
 | Runway | The way in to the pictures, video and voices [Dec 14]. A call that can spend says what it should cost and is refused at the credit cap, by the ledger or by what the account says has gone. A task is followed to its end and what it made is copied to the volume. `RUNWAY_CAP_CREDITS`, 1,000 unless set | `web/runway.js` |
@@ -81,7 +82,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 ## How to work on it
 
-- One Node server. One dependency, the S3 client for the bucket. `npm test` runs the tests (17, about a second; run in the workspace on Node 22); they use stand-ins for News Shirt and the model, in `testkit/`.
+- One Node server. One dependency, the S3 client for the bucket. `npm test` runs the tests (18, about a second; run in the workspace on Node 22); they use stand-ins for News Shirt and the model, in `testkit/`.
 - Every push to `main` redeploys the service. So does changing a variable.
 - A "Deploy Crashed" notice on a deploy is most likely the old deployment being stopped, not the new one failing (News Shirt, Nov 22). Three things stop it: the server leaves with code 0 when told to stop (in `web/server.js`, Dec 10); a Custom Start Command of `node web/server.js` in Railway; `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` set to 10. To tell which deployment is serving, read `built` in `/api/status`.
 - Status, no sign-in, counts only: `/api/status`.
@@ -91,7 +92,7 @@ The agreed flow, roles, company and the director's approach, and every role inte
 
 - The bench's ear [Dec 14]: `web/bench.js` and `/admin/bench/listen`, `/admin/bench/heard.json`, `/admin/bench/picks`. A model that takes sound describes each voice sample. The `audio` field of the model call stays if the screen's judges are to listen.
 
-- The bench [Dec 14]: `/admin/bench`, `/admin/bench.json`, `/admin/bench/run`, `/admin/bench/ask`, `/admin/bench/follow/<id>` and `/admin/bench/file/...` in `web/admin.js`. Sends a Runway call as written, for the tests of the tools. Remove when the screen's stages make their own calls; `web/runway.js` stays.
+- The bench [Dec 14]: `/admin/bench.json`, `/admin/bench/run`, `/admin/bench/ask`, `/admin/bench/follow/<id>` and `/admin/bench/file/...` in `web/admin.js`. Sends a Runway call as written, for the tests of the tools. Remove when the screen's stages make their own calls; `web/runway.js` stays.
 
 - `restage` in `web/page.js` and `/admin/restage/<story>` [Dec 14]: one pass for a script written before the form carried the place, then one cold read. Used on the two kept scripts.
 
