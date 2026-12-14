@@ -569,3 +569,11 @@ Not done: the same master seen from a second camera. Runway's Aleph 2 takes a cl
 
 Mended before the run: the credit ledger now counts calls that shared a moment as a group, by the account's balance before the first and after the last. It reads 863, the same as the account.
 
+## Dec 14, 2026, 4:21 pm: the blocking is wrong, and the script has to carry it
+
+Lowell, on the directed single: "I think we have blocking issues. She appears to be looking out of an interior, but I think she is the mail carrier. So she would be outside looking in. He would be inside looking out or standing on porch or just outside the door? Right. I think we are going to need to be much better about the script containing the action and placement and setting for these exchanges to make sense."
+
+He is right on the picture: in the single a door frame stands behind her and the street beyond it, so she reads as someone inside looking out. The session had not caught it. Read that day: the kept script and the test's words say "a front porch" and nothing about where the door is, where each of them stands, which way each faces or what is behind either. The script step's text asks for what is seen and heard and asks nothing about the place or where people are in it. The script's form has lines and a running time and no place for either.
+
+Ruled, his: the script is to carry the action, the placement and the setting, well enough that an exchange makes sense. How, and in which texts and forms, is not ruled on; the session put a proposal to him. Nothing was changed or run.
+
