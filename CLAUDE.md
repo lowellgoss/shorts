@@ -4,7 +4,7 @@
 
 ## Set aside, Dec 15, 2026
 
-Lowell set the project aside on Dec 15, 2026 at 10:35 am: "The generation is expensive. Our pipeline isn't working very well. The actors are disappointing." No short was finished. Nothing runs by itself, and nothing can spend on Runway because the cap is passed. The post-mortem is his doc "Shirt to Short: post-mortem" (https://claude.ai/artifact/5W8Zs7oHjh3JCY19VTx6cU): what was built, what it cost ($30.72 in model calls and 3,659 Runway credits), what worked, what did not, the session's own mistakes, and what would have to change before it is picked up again. Everything below is the state as it was left. Do not run or spend anything here without his word.
+Lowell set the project aside on Dec 15, 2026 at 10:35 am: "The generation is expensive. Our pipeline isn't working very well. The actors are disappointing." No short was finished. Nothing runs by itself, and nothing can spend on Runway because the cap is passed. The post-mortem is his doc "Shirt to Short: post-mortem" (https://claude.ai/artifact/5W8Zs7oHjh3JCY19VTx6cU): what was built, what the service's two ledgers counted ($30.72 in model calls and 3,659 Runway credits; the build session's own usage, on his Claude account, is in neither ledger and was not measured), what worked, what did not, the session's own mistakes, and what would have to change before it is picked up again. Everything below is the state as it was left. Do not run or spend anything here without his word.
 
 ## What it is
 

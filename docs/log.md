@@ -754,3 +754,13 @@ Lowell, 10:35 am: "I think we should put this project aside for now. The generat
 Written: his doc "Shirt to Short: post-mortem" (https://claude.ai/artifact/5W8Zs7oHjh3JCY19VTx6cU), from the two ledgers read that morning and this log. Its figures: $30.72 in model calls (the page $17.21, the pitch tests $3.85, the rolled-back script pass $0.71, the voice listener $0.20, the screen $8.74) and 3,659 Runway credits (the company 209, the hand tests 971, The Tip Screen to triage 528, its shoot 1,322, its reshoots 629). One take of eleven held. 124 seconds of film were made for a 20.7-second cut. No short was finished, and the stages after the director's pick never ran for real.
 
 Left as it stands: the service online with nothing running, The Tip Screen at the sound stage, the Runway cap at 3,500 against 3,659 counted, $30.72 of $50. Nothing was run or spent in writing the post-mortem.
+
+## Dec 15, 2026, 10:55 am: the post-mortem's cost corrected
+
+Lowell, 10:50 am: "Your cost calculation does not include all the Anthropic development and API costs." He is right. The post-mortem gave the service's two ledgers as the cost.
+
+Changed in the doc: the lead, the verdict's cost line and the cost section now say the figures are the service's ledgers only, and a list under the table says what is not counted: the build session (one Claude session, Dec 9 to 15, billed to his Claude account and in neither ledger), the director's plan call that was dropped before the ledger, that the ledger's dollars were never checked against an invoice from any maker, that a cent a credit is an assumption, Railway hosting, and his own six days.
+
+Not measured: the build session's usage. The session asked for its own usage record and none was on record after the conversation was summarized. The real number is on his Claude account's usage page. The session's guess that it is larger than everything in the ledgers is a guess.
+
+Nothing was run or spent on the service.
