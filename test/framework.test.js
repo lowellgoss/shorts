@@ -578,3 +578,21 @@ test("the model call: a long answer asked for as a stream is gathered whole, wit
   assert.equal(got.note, "a long one"); assert.equal(sent[0].stream, true);
   assert.equal(recorded[0].usage.input, 120); assert.equal(recorded[0].usage.output, 40);
 });
+
+test("Runway: calls sent at the same moment are counted against each other, so together they cannot pass the cap", async () => {
+  const { makeRunway } = require("../web/runway.js");
+  const { makeStore } = require("../web/store.js");
+  const text = (code, body) => ({ status: code, ok: code < 300, text: async () => JSON.stringify(body), headers: { get: () => "application/json" } });
+  let sent = 0;
+  const fetchImpl = async (url) => {
+    await new Promise((r) => setTimeout(r, 5));
+    if (url.endsWith("/v1/organization")) return text(200, { creditBalance: 8000 });
+    if (url.endsWith("/v1/image_to_video")) { sent++; return text(200, { id: `task-${sent}` }); }
+    return text(200, { id: "t", status: "RUNNING" });
+  };
+  const rw = makeRunway({ cfg: { runway: "k", capCredits: 100 }, store: makeStore(tmp("runwayrace")), fetchImpl, wait: () => new Promise(() => {}) });
+  const one = () => rw.run({ label: "a take", path: "image_to_video", body: { model: "kling_4" }, estimate: 40 }).then((r) => r.ok, (e) => String(e.message));
+  const got = await Promise.all([one(), one(), one()]);
+  assert.equal(got.filter((x) => x === true).length, 2, "two fit under a cap of 100 at 40 each; the third does not");
+  assert.match(got.find((x) => x !== true), /cap of 100/); assert.equal(sent, 2);
+});

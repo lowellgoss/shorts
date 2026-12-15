@@ -717,3 +717,19 @@ What came back:
 Seen by the session: the eight first frames side by side. The same sweater, uniform, mug and porch in all of them; in the two over-the-shoulders she is frame right looking left and he is frame left looking right. Not seen or heard: the animatic played, any voice.
 
 Measured: 528 Runway credits (4 looks, 2 costumes, 4 props, 12 first frames, 6 lines), 1,708 of 3,500 counted. $5.47 of model calls in 29 counted calls (the plan $1.33, the looks 84 cents, the pick 32 cents, costume 8 cents, the first frames and continuity $2.85, music 5 cents), $27.46 of $50. The session had said "a few dollars"; it was more, and nearly a third of it was the three calls that failed. The shoot as planned: 84 seconds of film, about 1,328 credits.
+
+## Dec 14, 2026, 9:45 pm: The Tip Screen shot; the cap passed by 159 credits; stopped
+
+Lowell, 9:23 pm: "Shoot it". The session set his triage to shoot and pressed the steps.
+
+The take's shape. Runway turned all eight away at no cost: `text_to_video` has no key for a frame. By sending bodies meant to be refused (no cost), the session read from Runway's own answers that a take begins from a frame on `image_to_video` as `promptImage`, with `auto_720p` and 3 to 30 seconds; that a sound effect runs up to 30 seconds; that a new voice takes an uploaded clip; and that music exists as `text_to_music` on `eleven_music_v2_5`. The take and music were rewired, tested and pushed.
+
+The shoot, 9:26 to 9:36 pm: eight takes, 84 seconds of film, 1,322 credits.
+
+The picture check, 9:36 to 9:38 pm: continuity held one take of eight (the street view). Its findings on the rest are of one kind. The takes of 17, 19 and 30 seconds do not stay in their shot: the video model cut each into several setups of its own (the profile wide goes to a close view of the reader, then to her back from the street, then follows her off the porch), and things change between them (a black reader for the white one, a lidless mug, a sweater without its reindeer band, a tip screen with the wrong buttons). Four of the short details open on a wider frame than their first frame and move in, or change setup inside three seconds. The listener found lines in the three long takes and none in the details.
+
+Then the fault. As built, a shot whose take does not hold is shot once more without his word. The session's loop pressed that step. Seven reshoots were due. Three were sent at the same moment (17, 19 and 4 seconds), each checked against the same 3,030 credits, and all three were taken: 634 credits, to 3,659. The fourth, 474, was refused by the cap. So his cap of 3,500 was passed by 159 credits, and 634 credits went on reshoots that were not in the 1,328 he was shown at triage. Mended and pushed: a call's estimate is held against the cap from before its first wait until it is written down or refused, and a test sends three at once under a cap that fits two.
+
+Seen by the session in frames: the first takes cut between setups as continuity says. The two long reshoots, sent with continuity's note asking for one unbroken take, stay in their over-the-shoulder shot in all eight frames each. They have not been through the picture check.
+
+Where it stands: at the shoot, stopped, nothing running. Four shots are still marked to shoot again (the profile wide 474, the reader tap, the two screens, the tip tap; about 650). Runway: 3,659 counted of 3,500. Model calls: $29.01 of $50 ($1.55 for the check). Not heard: any take.

@@ -84,6 +84,7 @@ function makeRunway({ cfg, store, fetchImpl = fetch, wait = (ms) => new Promise(
   }
 
   // A call that can spend. It is refused before it leaves if it would pass the cap by either count.
+  const holding = new Map();
   async function run({ label, path: p, body, estimate, method = "POST", production, kind }) {
     p = clean(p); method = String(method).toUpperCase();
     const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
@@ -91,11 +92,21 @@ function makeRunway({ cfg, store, fetchImpl = fetch, wait = (ms) => new Promise(
     if (!allowed(p)) throw new Error(`Not a call this line makes: ${p}`);
     if (!Number.isFinite(base.estimate) || base.estimate < 0) throw new Error("Say what the call is expected to cost, in credits.");
     if (!cap()) { note({ ...base, status: "refused", why: "No cap is set." }); throw new Error("No cap is set for Runway, so nothing may be spent."); }
-    const before = await gone();
-    const over = counted() + base.estimate > cap() || (before.gone !== null && before.gone + base.estimate > cap());
-    if (over) { note({ ...base, status: "refused", why: "The cap." }); throw new Error(`The Runway cap of ${cap()} credits would be passed: ${counted()} counted, ${before.gone === null ? "an unread amount" : before.gone} gone from the account, ${base.estimate} asked.`); }
-    const r = await raw(method, p, body);
-    if (!r.ok) { note({ ...base, status: "turned away", http: r.status, answer: r.body }); return { id, ok: false, status: r.status, answer: r.body }; }
+    // Calls sent at the same moment are counted against each other. On Dec 14, 2026 three reshoots were each checked
+    // against the same 3,030 before any of them was written down, and together they passed his cap by 159 credits.
+    // So a call's estimate is held from before its first wait until it is in the ledger or refused.
+    const others = [...holding.values()].reduce((n, x) => n + x, 0);
+    holding.set(id, base.estimate);
+    let r, before;
+    try {
+      before = await gone();
+      const over = counted() + others + base.estimate > cap() || (before.gone !== null && before.gone + others + base.estimate > cap());
+      if (over) { note({ ...base, status: "refused", why: "The cap." }); throw new Error(`The Runway cap of ${cap()} credits would be passed: ${counted()} counted, ${before.gone === null ? "an unread amount" : before.gone} gone from the account, ${others} being sent beside it, ${base.estimate} asked.`); }
+      r = await raw(method, p, body);
+      if (!r.ok) { note({ ...base, status: "turned away", http: r.status, answer: r.body }); return { id, ok: false, status: r.status, answer: r.body }; }
+      return taken(r, before);
+    } finally { holding.delete(id); }
+    function taken(r, before) {
     // A generation answers with a task to follow. A voice or a saved player answers with the thing itself.
     const isTask = !/^(voices|avatars)(\/|$)/.test(p) && r.body && typeof r.body.id === "string";
     // Runway says what it expects a call to cost when it takes one. That figure is kept in place of the caller's.
@@ -104,6 +115,7 @@ function makeRunway({ cfg, store, fetchImpl = fetch, wait = (ms) => new Promise(
     if (isTask) follow(e).catch((err) => note({ id, status: "lost", why: String(err.message || err).slice(0, 300) }));
     else settle(id, before.now).catch(() => {});
     return { id, ok: true, task: e.task, answer: r.body };
+    }
   }
 
   // What the account says a call cost, read after it finished. Right only when nothing else ran beside it, which
