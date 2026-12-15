@@ -489,8 +489,8 @@ test("the screen: a script ruled to shoot goes stage by stage to a finished shor
   const asked = []; let boardChecks = 0, pictureChecks = 0;
   const model = { ask: async (o) => {
     const P = o.schema.properties, has = (k) => k in P; asked.push({ label: o.label, by: o.model, images: (o.images || []).length, audio: !!o.audio, user: o.user, system: o.system });
-    if (has("shots")) return { scene: "A sale on a porch.", floor: "A porch, the door behind him, the street behind her.", line: "From the walk side.", people: [{ role: "The carrier", called: ["CARRIER"], where: "top of the steps", side: "left" }, { role: "The homeowner", called: ["homeowner"], where: "the doorway", side: "right" }],
-      props: [{ name: "mug", what: "A travel mug." }], shots: [{ id: "A", shows: "both", size: "wide", who: ["The carrier", "The homeowner"], camera: "the walk", direction: "They face each other.", covers: [1, 2, 3, 99], listening: false }, { id: "B", shows: "her face", size: "close", who: ["The carrier"], camera: "his shoulder", direction: "She listens.", covers: [2, 3], listening: true }, { id: "A", shows: "twice", size: "wide", who: [], camera: "", direction: "", covers: [1], listening: false }],
+    if (has("floor")) return { scene: "A sale on a porch.", floor: "A porch, the door behind him, the street behind her.", line: "From the walk side.", people: [{ role: "The carrier", called: ["CARRIER"], where: "top of the steps", side: "left" }, { role: "The homeowner", called: ["homeowner"], where: "the doorway", side: "right" }], props: [{ name: "mug", what: "A travel mug." }] };
+    if (has("shots")) return { shots: [{ id: "A", shows: "both", size: "wide", who: ["The carrier", "The homeowner"], camera: "the walk", direction: "They face each other.", covers: [1, 2, 3, 99], listening: false }, { id: "B", shows: "her face", size: "close", who: ["The carrier"], camera: "his shoulder", direction: "She listens.", covers: [2, 3], listening: true }, { id: "A", shows: "twice", size: "wide", who: [], camera: "", direction: "", covers: [1], listening: false }],
       sequence: [{ shot: "A", lines: [1, 2] }, { shot: "B", lines: [3] }, { shot: "Z", lines: [1] }], note: "" };
     if (has("playing_at")) return { playing_at: "ordinary life", light: "gray day", camera: "still", colors: "brick and blue", edge: "none", why: "plain" };
     if (has("place")) return { place: "A porch.", details: ["a planter"], colors: "brick", photograph: "A brick porch in winter." };
@@ -559,4 +559,22 @@ test("the screen: a script ruled to shoot goes stage by stage to a finished shor
   await screen.publish("s1");
   assert.equal(jobs.s1.state, "published"); assert.deepEqual(put, ["shorts/s1.mp4"]); assert.equal(fed[0].video, "/v/s1.mp4"); assert.equal(fed[0].title, "The Piece");
   assert.ok(ran.every((r) => r.production === "s1" && r.kind && Number.isFinite(r.estimate)), "every call says its production, its kind and what it should cost");
+});
+
+test("the model call: a long answer asked for as a stream is gathered whole, with its tokens counted", async () => {
+  const { makeModel } = require("../web/model.js");
+  const events = [
+    { type: "message_start", message: { usage: { input_tokens: 120, cache_read_input_tokens: 0 } } },
+    { type: "content_block_delta", delta: { type: "thinking_delta", thinking: "hm" } },
+    { type: "content_block_delta", delta: { type: "text_delta", text: '{"note":"a lo' } },
+    { type: "content_block_delta", delta: { type: "text_delta", text: 'ng one"}' } },
+    { type: "message_delta", delta: { stop_reason: "end_turn" }, usage: { output_tokens: 40 } },
+  ];
+  const wire = events.map((e) => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join("");
+  const sent = [], recorded = [];
+  const fetchImpl = async (url, o) => { sent.push(JSON.parse(o.body)); const half = Math.floor(wire.length / 2); return { ok: true, status: 200, headers: { get: () => "text/event-stream" }, body: (async function* () { yield Buffer.from(wire.slice(0, half)); yield Buffer.from(wire.slice(half)); })() }; };
+  const model = makeModel({ cfg: { anthropic: "k" }, cost: { allow: () => ({ ok: true }), record: (r) => recorded.push(r) }, fetchImpl });
+  const got = await model.ask({ model: "claude-fable-5-2", system: "s", user: "u", schema: { type: "object", properties: { note: { type: "string" } } }, stream: true });
+  assert.equal(got.note, "a long one"); assert.equal(sent[0].stream, true);
+  assert.equal(recorded[0].usage.input, 120); assert.equal(recorded[0].usage.output, 40);
 });

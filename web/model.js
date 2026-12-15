@@ -5,6 +5,22 @@
 // everything after that is the same.
 const makerOf = (model) => (/^(gpt-|o\d)/.test(model) ? "openai" : /^gemini-/.test(model) ? "google" : "anthropic");
 
+// An answer that arrives as a stream of events, gathered into the same shape as one that arrives whole.
+async function readStream(res, label) {
+  const dec = new TextDecoder(); let buf = "", text = "", usage = {}, stop = "";
+  const take = (ev) => {
+    const line = ev.split("\n").find((l) => l.startsWith("data:")); if (!line) return;
+    let d; try { d = JSON.parse(line.slice(5)); } catch (e) { return; }
+    if (d.type === "message_start") usage = { ...((d.message || {}).usage || {}) };
+    else if (d.type === "content_block_delta" && d.delta && d.delta.type === "text_delta") text += d.delta.text;
+    else if (d.type === "message_delta") { if (d.usage) usage = { ...usage, ...d.usage }; if (d.delta && d.delta.stop_reason) stop = d.delta.stop_reason; }
+    else if (d.type === "error") throw new Error(`${label}: the model service stopped the answer: ${JSON.stringify(d.error || d).slice(0, 300)}`);
+  };
+  for await (const chunk of res.body) { buf += dec.decode(chunk, { stream: true }).replace(/\r\n/g, "\n"); let i; while ((i = buf.indexOf("\n\n")) >= 0) { take(buf.slice(0, i)); buf = buf.slice(i + 2); } }
+  if (buf.trim()) take(buf);
+  return { content: [{ type: "text", text }], stop_reason: stop, usage };
+}
+
 function makeModel({ cfg, cost, fetchImpl = fetch }) {
   const WAYS = {
     anthropic: {
@@ -56,7 +72,7 @@ function makeModel({ cfg, cost, fetchImpl = fetch }) {
   // `audio` is a recording to listen to ({ mime, data in base64 }). Only Google's models are sent sound here.
   // `images` are pictures to look at ([{ mime, data in base64, label }]), for the screen's judges. Anthropic's and
   // Google's models are sent them.
-  async function ask({ model, system, user, same = "", schema, maxTokens = 2000, label = "call", job = null, timeoutMs = 180000, audio = null, images = null }) {
+  async function ask({ model, system, user, same = "", schema, maxTokens = 2000, label = "call", job = null, timeoutMs = 180000, audio = null, images = null, stream = false }) {
     if (!schema) throw new Error(`${label}: every model answer is typed; no schema was given`);
     const way = WAYS[makerOf(model)];
     if (audio && makerOf(model) !== "google") throw new Error(`${label}: sound can only be sent to one of Google's models here`);
@@ -69,9 +85,12 @@ function makeModel({ cfg, cost, fetchImpl = fetch }) {
     let data;
     try {
       const r = way.request({ model, system, same, user, schema, maxTokens, audio, images });
-      const res = await fetchImpl(r.url, { method: "POST", signal: ctl.signal, headers: { "content-type": "application/json", ...r.headers }, body: JSON.stringify(r.body) });
+      // A long answer is asked for as a stream (Anthropic's models only): a call that sends nothing back for five
+      // minutes is dropped by the connection, and a long plan can take longer than that to write.
+      const streamed = stream && makerOf(model) === "anthropic";
+      const res = await fetchImpl(r.url, { method: "POST", signal: ctl.signal, headers: { "content-type": "application/json", ...r.headers }, body: JSON.stringify(streamed ? { ...r.body, stream: true } : r.body) });
       if (!res.ok) throw new Error(`${label}: the model service answered ${res.status}: ${(await res.text()).slice(0, 300)}`);
-      data = await res.json();
+      data = streamed && /event-stream/.test(String(res.headers && res.headers.get && res.headers.get("content-type"))) ? await readStream(res, label) : await res.json();
     } finally { clearTimeout(timer); }
     const got = way.read(data);
     cost.record({ label, model, job, ms: Date.now() - t0, usage: got.usage });
@@ -82,4 +101,4 @@ function makeModel({ cfg, cost, fetchImpl = fetch }) {
   return { ask };
 }
 
-module.exports = { makeModel, makerOf };
+module.exports = { makeModel, makerOf, readStream };

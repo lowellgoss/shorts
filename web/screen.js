@@ -54,10 +54,14 @@ const TOOLS = {
 };
 
 const FORMS = {
-  plan: (roles) => obj({
+  // The plan is asked for in two parts, the scene and then the shots: asked for whole, the first real plan ran
+  // past 8,000 and then past five minutes (Dec 14, 2026).
+  scene: (roles) => obj({
     scene: str, floor: str, line: str,
     people: arr(obj({ role: oneOf(roles), called: arr(str), where: str, side: oneOf(["left", "right", "center"]) })),
     props: arr(obj({ name: str, what: str })),
+  }),
+  shots: (roles) => obj({
     shots: arr(obj({ id: str, shows: str, size: oneOf(["wide", "medium", "close", "detail"]), who: arr(oneOf(roles)), camera: str, direction: str, covers: arr(int), listening: bool })),
     sequence: arr(obj({ shot: str, lines: arr(int) })),
     note: str,
@@ -113,7 +117,7 @@ function makeScreen({ cfg, store, prompts, model, records, runway, media, bucket
   // first real plan was cut off at 8,000 (Dec 14, 2026), and room not used costs nothing.
   const ask = (job, label, { texts, user, schema, by = maker, images = null, audio = null, room = 16000 }) => model.ask({
     model: by, system: prompts.join(texts) + textFor(job.settings, label), user: [block("The sheet of facts about this piece", FORMAT), user].filter(Boolean).join("\n\n"),
-    schema, maxTokens: room, images, audio, label: `screen:${job.screen.stage}:${label}`, job: job.id, timeoutMs: 420000,
+    schema, maxTokens: room, images, audio, label: `screen:${job.screen.stage}:${label}`, job: job.id, timeoutMs: 600000, stream: true,
   });
   // One call to Runway, kept under a name on the production so that taking the step again does not pay twice.
   async function call(job, key, kind, label, spec) {
@@ -180,14 +184,16 @@ function makeScreen({ cfg, store, prompts, model, records, runway, media, bucket
       needs: () => ["house", "director", "screen/eye", "screen/step_plan"],
       run: async (job) => {
         const s = job.screen, script = scriptOf(job), cast = castOf(job), roles = cast.map((c) => c.role), a = latest(job);
-        const g = await ask(job, "director", { by: judge, room: 32000, texts: STAGES.plan.needs(), schema: FORMS.plan(roles),
-          user: material(["The treatment", a.treatment_2 || a.treatment], ["The script, its lines numbered", numbered(script)], ["The cast", cast.map(({ role, player, person }) => ({ role, player, person }))], ["Your note from triage", s.notes.length ? s.notes[s.notes.length - 1].note : ""]) });
+        const given = [["The treatment", a.treatment_2 || a.treatment], ["The script, its lines numbered", numbered(script)], ["The cast", cast.map(({ role, player, person }) => ({ role, player, person }))], ["Your note from triage", s.notes.length ? s.notes[s.notes.length - 1].note : ""]];
+        if (!s.plan_scene) { s.plan_scene = await ask(job, "director", { by: judge, texts: STAGES.plan.needs(), schema: FORMS.scene(roles), user: material(...given, ["What is asked now", "The scene as a place: what happens, where everyone and everything is, the line, which side of the frame each person is on with the names the script uses for them, and the things. The shots come next."]) }); save(job); }
+        const g = { ...s.plan_scene, ...(await ask(job, "director", { by: judge, room: 24000, texts: STAGES.plan.needs(), schema: FORMS.shots(roles), user: material(...given, ["The scene as you have set it", s.plan_scene], ["What is asked now", "The shots, and an order for the animatic."]) })) };
         const n = script.lines.length, ids = new Set(), okLines = (ls) => [...new Set((ls || []).filter((x) => Number.isInteger(x) && x >= 1 && x <= n))];
         g.shots = (g.shots || []).filter((sh) => sh.id && !ids.has(sh.id) && ids.add(sh.id)).slice(0, SCREEN.shots).map((sh) => ({ ...sh, covers: okLines(sh.covers).sort((x, y) => x - y) })).filter((sh) => sh.covers.length);
         g.sequence = (g.sequence || []).map((q) => ({ shot: q.shot, lines: okLines(q.lines) })).filter((q) => ids.has(q.shot) && g.shots.some((sh) => sh.id === q.shot) && q.lines.length);
         g.props = (g.props || []).slice(0, SCREEN.props);
         if (!g.shots.length || !g.sequence.length) throw new Error("The plan came back with no shots or no order.");
         const planned = new Set(g.sequence.flatMap((q) => q.lines));
+        delete s.plan_scene;
         s.plan = { ...g, lines_not_in_the_order: script.lines.map((l, i) => i + 1).filter((x) => !planned.has(x)) };
         s.stage = "looks";
       },
@@ -486,7 +492,7 @@ function makeScreen({ cfg, store, prompts, model, records, runway, media, bucket
     s.triage = [...(s.triage || []), { at: new Date().toISOString(), verdict, note }];
     if (verdict === "shoot") s.stage = "shoot";
     else if (verdict === "boards") { s.notes.push({ at: new Date().toISOString(), note }); for (const k of ["boards", "boards_together", "animatic"]) delete s[k]; for (const k of Object.keys(s.calls)) if (k.startsWith("board:")) delete s.calls[k]; s.stage = "boards"; }
-    else if (verdict === "plan") { s.notes.push({ at: new Date().toISOString(), note }); for (const k of ["plan", "looks", "look", "costumes", "props", "boards", "boards_together", "music_brief", "voices", "animatic"]) delete s[k]; s.calls = {}; s.stage = "plan"; }
+    else if (verdict === "plan") { s.notes.push({ at: new Date().toISOString(), note }); for (const k of ["plan", "plan_scene", "looks", "look", "costumes", "props", "boards", "boards_together", "music_brief", "voices", "animatic"]) delete s[k]; s.calls = {}; s.stage = "plan"; }
     else if (verdict === "kill") { job.state = "closed"; job.closed_why = `Stopped at triage${note ? `: ${note}` : "."}`; }
     else throw new Error("Shoot, back to the first frames, back to the plan, or stop.");
     s.blocked = ""; save(job);
