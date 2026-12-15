@@ -218,7 +218,7 @@ function makeScreen({ cfg, store, prompts, model, records, runway, media, bucket
       run: async (job) => {
         const s = job.screen, images = [];
         for (const f of SCREEN.cinematographers) images.push(await shown(job, fileOf(s.looks[f].still), `The offer of the cinematographer called ${f}`));
-        const g = await ask(job, "director", { by: judge, texts: STAGES.look_pick.needs(), schema: FORMS.look_pick, images,
+        const g = await ask(job, "director", { by: judge, room: 32000, texts: STAGES.look_pick.needs(), schema: FORMS.look_pick, images,
           user: material(["The script", numbered(scriptOf(job))], ["Your plan", planFor(s)], ["The offers", SCREEN.cinematographers.map((f) => ({ cinematographer: f, look: s.looks[f].look, place: s.looks[f].place }))]) });
         s.look = { by: g.pick, why: g.why };
         s.stage = "dress";
@@ -268,7 +268,7 @@ function makeScreen({ cfg, store, prompts, model, records, runway, media, bucket
         await each(s.plan.shots, SCREEN.at_once, (sh) => make(sh));
         for (let round = 0; ; round++) {
           const images = []; for (const sh of s.plan.shots) images.push(await shown(job, fileOf(s.boards[sh.id].still), `The first frame of shot ${sh.id}`));
-          const g = await ask(job, "continuity", { by: judge, texts: ["screen/continuity", "screen/step_board_check"], schema: FORMS.board_check, images, user: material(["The director's plan", planFor(s)], ["The shots", s.plan.shots], ["The costumes", s.costumes.map(({ role, wears }) => ({ role, wears }))]) });
+          const g = await ask(job, "continuity", { by: judge, room: 32000, texts: ["screen/continuity", "screen/step_board_check"], schema: FORMS.board_check, images, user: material(["The director's plan", planFor(s)], ["The shots", s.plan.shots], ["The costumes", s.costumes.map(({ role, wears }) => ({ role, wears }))]) });
           for (const sh of s.plan.shots) s.boards[sh.id].check = (g.boards || []).find((b) => b.shot === sh.id) || { shot: sh.id, holds: true, fault: "" };
           s.boards_together = g.together; save(job);
           const again = s.plan.shots.filter((sh) => !s.boards[sh.id].check.holds && s.boards[sh.id].tries < SCREEN.board_retries);
@@ -388,7 +388,7 @@ function makeScreen({ cfg, store, prompts, model, records, runway, media, bucket
       run: async (job) => {
         const s = job.screen, images = [];
         for (const m of SCREEN.editors) images.push(...(await shownAcross(job, local(job, s.edits[m].name), SCREEN.frames, `The cut of the editor called ${m}`)));
-        const g = await ask(job, "director", { by: judge, texts: STAGES.cut_pick.needs(), schema: FORMS.cut_pick, images,
+        const g = await ask(job, "director", { by: judge, room: 32000, texts: STAGES.cut_pick.needs(), schema: FORMS.cut_pick, images,
           user: material(["The script", numbered(scriptOf(job))], ["Your plan", planFor(s)], ["The cuts", SCREEN.editors.map((m) => ({ editor: m, seconds: s.edits[m].seconds, whose: s.edits[m].edit.whose, parts: s.edits[m].parts.map(({ take, from, to, sound_take }) => ({ take, from, to, sound_take })), left_out: s.edits[m].edit.left_out, sound_wanted: s.edits[m].edit.sound_wanted, missing: s.edits[m].edit.missing }))]) });
         s.cut = { by: g.pick, why: g.why, note: g.note };
         s.stage = "sound";
@@ -456,7 +456,7 @@ function makeScreen({ cfg, store, prompts, model, records, runway, media, bucket
         const s = job.screen, script = scriptOf(job), file = local(job, s.final.name);
         const heard = await listen(job, file, material(["The script, its lines numbered", numbered(script)], ["How long the recording runs, in seconds", s.final.seconds]), ["screen/step_take_log"], "listener");
         const rec = records.getRecord(job.run, job.story) || {};
-        s.last_look = await ask(job, "director", { by: judge, texts: ["house", "director", "stance", "screen/step_last_look"], schema: FORMS.last_look, images: await shownAcross(job, file, 8, "The finished short"),
+        s.last_look = await ask(job, "director", { by: judge, room: 32000, texts: ["house", "director", "stance", "screen/step_last_look"], schema: FORMS.last_look, images: await shownAcross(job, file, 8, "The finished short"),
           user: material(["The story", rec.post || job.headline], ["The script as written", numbered(script)], ["What is said in the finished short, and when", heard.heard], ["How long it runs, in seconds", s.final.seconds], ["What could not be made", s.sound.music_not_made || ""]) });
         s.stage = "publish";
       },
