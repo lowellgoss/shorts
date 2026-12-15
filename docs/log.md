@@ -733,3 +733,16 @@ Then the fault. As built, a shot whose take does not hold is shot once more with
 Seen by the session in frames: the first takes cut between setups as continuity says. The two long reshoots, sent with continuity's note asking for one unbroken take, stay in their over-the-shoulder shot in all eight frames each. They have not been through the picture check.
 
 Where it stands: at the shoot, stopped, nothing running. Four shots are still marked to shoot again (the profile wide 474, the reader tap, the two screens, the tip tap; about 650). Runway: 3,659 counted of 3,500. Model calls: $29.01 of $50 ($1.55 for the check). Not heard: any take.
+
+## Dec 15, 2026, 9:30 am: on with what was shot; three cuts; stopped at sound by the cap
+
+Lowell, 9:17 am, to the three questions of last night: "1. Finish with what we have. 2. Yes. 3. Yes."
+
+Built and pushed before anything ran: a shot none of whose takes holds no longer shoots again by itself. The picture check stops at a stage of his, with each shot's faults and what shooting it again would cost, and two answers: shoot them again, or go on with what was shot. Going on is also his way out of a shoot that has stopped. Every take now opens with "This is one unbroken shot from one camera position. The camera does not cut and does not leave where it stands." 21 tests pass.
+
+Run, 9:19 to 9:27 am, pressed by the session on his word: go on; the picture check of the three reshoots; the edits; the director's pick. No Runway call.
+- Continuity did not hold any of the three reshoots. Of 11 takes, 1 holds.
+- Three cuts, each joined on the service: the witness 20.7 seconds in 12 parts, the withheld 21.3 in 12, the detail 21.7 in 14. All three editors said it is Denise's piece. All three used the two long reshoots most, and each laid another take's sound under a face at least once. Each named what was missing: a clean pull of the reader from his pocket and the card tap, the swivel with both screens facing in the wide, a held tip screen, and her exit.
+- The director chose the witness's cut: it opens in the wide, gives her five unbroken seconds, puts the stand-off after the tip screen, and ends on the mug in her glove under "Merry Christmas!". Its cost, in the director's words, is "Oh, perfect!". Its note to sound: no music, one bed of street air under every part, the beep on the No Tip insert, the chirp on the first frame of the tip screen.
+
+Stopped at the sound stage without starting it: 3,659 credits are counted against a cap of 3,500, so every call there would be refused. $30.72 of $50 in model calls ($1.71 this morning). Not seen or heard by the session: any of the three cuts played.
