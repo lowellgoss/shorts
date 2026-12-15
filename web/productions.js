@@ -54,7 +54,7 @@ function makeProductions({ records, runway, bench, prompts, store }) {
       who: t.who || "", where: script.place || t.where || "", seconds: script.seconds || null,
       ruling: (a.ruling || {}).ruling || "", reaction: (a.ruling || {}).reaction || null,
       cast, finals: mine2("final"), cuts: mine2("cut"), animatics: mine2("animatic"), videos: of("video"), costumes: of("costume"), sets: of("set"), props: of("prop"), looks: of("look"), boards: of("board"), sounds: of("sound"), lines: of("voice"),
-      screen: sc ? { stage: sc.stage, blocked: sc.blocked || "", look: sc.look || null, cut: sc.cut || null, last_look: sc.last_look || null, shoot: (sc.animatic || {}).shoot || null, music_not_made: (sc.sound || {}).music_not_made || "" } : null,
+      screen: sc ? { retake: sc.retake || null, go_on: !!sc.go_on, stage: sc.stage, blocked: sc.blocked || "", look: sc.look || null, cut: sc.cut || null, last_look: sc.last_look || null, shoot: (sc.animatic || {}).shoot || null, music_not_made: (sc.sound || {}).music_not_made || "" } : null,
     };
   }
   // What belongs to no production: the tests of the tools. The samples of voices he did not pick are left out
@@ -89,9 +89,10 @@ function makeProductions({ records, runway, bench, prompts, store }) {
     let act = "";
     if (working) act = `<span class="ok">Working on: ${esc(names[working] || working)}. Reload to see it finish.</span>`;
     else if (stage === "triage") act = `<a href="/admin/triage">Waiting for your triage</a>`;
+    else if (stage === "retake") act = `<span class="warn">${sc.retake.shots.length} shot${sc.retake.shots.length === 1 ? "" : "s"} did not hold: ${esc(sc.retake.shots.map((x) => x.shot).join(", "))}.</span> ${post("retake", `Shoot them again, about ${sc.retake.credits} credits`, `<input type="hidden" name="verdict" value="again">`)} ${post("retake", "Go on with what was shot", `<input type="hidden" name="verdict" value="go_on">`)}`;
     else if (stage === "publish") act = `${sc.last_look ? `<span class="${sc.last_look.publish ? "ok" : "warn"}">The director says ${sc.last_look.publish ? "publish" : "do not publish"}: ${esc(sc.last_look.why)}</span> ` : ""}${post("publish", "Publish")}`;
     else if (stage === "published") act = `<span class="ok">Published.</span>`;
-    else act = post("step", `Take the next step: ${names[stage] || stage}`);
+    else act = `${post("step", `Take the next step: ${names[stage] || stage}`)}${stage === "shoot" && sc.blocked ? ` ${post("retake", "Go on with what was shot", `<input type="hidden" name="verdict" value="go_on">`)}` : ""}`;
     return `<p style="margin:10px 0 0"><span class="dim">The screen:</span> ${sc ? `at ${esc(names[stage] || stage)}` : "not begun"} &nbsp; ${act} &nbsp; ${sc ? `<a class="dim" href="/admin/screen/${esc(v.id)}.json">the screen's record</a>` : ""}</p>${sc && sc.blocked ? `<p class="warn" style="margin:6px 0 0">${esc(sc.blocked)}</p>` : ""}${sc && sc.music_not_made ? `<p class="warn" style="margin:6px 0 0">${esc(sc.music_not_made)}</p>` : ""}`;
   }
 

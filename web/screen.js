@@ -36,7 +36,7 @@ const SCREEN = {
 const STAGE_NAMES = {
   plan: "The director's plan", looks: "The looks, as stills", look_pick: "The director picks the look", dress: "Costume and props",
   boards: "The first frame of every shot", music: "Music chosen", voices: "Voices read", animatic: "The animatic", triage: "Your triage",
-  shoot: "The shoot", check: "The picture check", edits: "The edits", cut_pick: "The director picks the cut", sound: "Voices, sound and music to the cut",
+  shoot: "The shoot", check: "The picture check", retake: "Your word on the shots that did not hold", edits: "The edits", cut_pick: "The director picks the cut", sound: "Voices, sound and music to the cut",
   finish: "The finish", last_look: "The last look", publish: "Publish", published: "Published",
 };
 
@@ -326,13 +326,13 @@ function makeScreen({ cfg, store, prompts, model, records, runway, media, bucket
       needs: () => [],
       run: async (job) => {
         const s = job.screen, script = scriptOf(job), L = s.looks[s.look.by]; s.takes = s.takes || {};
-        const wanted = s.plan.shots.flatMap((sh) => Array.from({ length: SCREEN.takes + ((s.reshoot || {})[sh.id] ? 1 : 0) }, (_, k) => ({ sh, k }))).filter(({ sh, k }) => !(s.takes[sh.id] || [])[k]);
+        const wanted = s.plan.shots.flatMap((sh) => Array.from({ length: SCREEN.takes + ((s.reshoot || {})[sh.id] && !s.go_on ? 1 : 0) }, (_, k) => ({ sh, k }))).filter(({ sh, k }) => !(s.takes[sh.id] || [])[k]);
         await each(wanted, SCREEN.at_once, async ({ sh, k }) => {
           const B = s.boards[sh.id], inIt = s.costumes.filter((c) => sh.who.includes(c.role)), seconds = takeSeconds(job, sh);
           const lines = sh.covers.map((n) => script.lines[n - 1]).map((l) => (l.kind === "speech" ? `${roleOfLine(s, l) || l.who} says: "${l.text}"` : l.text));
           const refs = []; for (const c of inIt) refs.push(await uri(job, c.still));
           const again = k >= SCREEN.takes ? `\n\nThe first take had this fault, which this take must not have: ${s.reshoot[sh.id]}` : "";
-          const prompt = [`The shot opens on the first frame given and stays in that place, in that light, with those people dressed as they are.`, `What the shot is for: ${sh.shows}`, `What happens and how it is played: ${sh.direction}`, sh.listening ? "The person in the frame is listening to someone outside the frame, and it is their face we are here for." : "", `In order:\n${lines.join("\n")}`, `The camera: ${L.look.camera}`, "Everyone believes what they are doing. Nothing is played for a laugh. No music. No words on the screen."].filter(Boolean).join("\n\n") + again;
+          const prompt = [`This is one unbroken shot from one camera position. The camera does not cut and does not leave where it stands.`, `The shot opens on the first frame given and stays in that place, in that light, with those people dressed as they are.`, `What the shot is for: ${sh.shows}`, `What happens and how it is played: ${sh.direction}`, sh.listening ? "The person in the frame is listening to someone outside the frame, and it is their face we are here for." : "", `In order:\n${lines.join("\n")}`, `The camera: ${L.look.camera}`, "Everyone believes what they are doing. Nothing is played for a laugh. No music. No words on the screen."].filter(Boolean).join("\n\n") + again;
           const made = await call(job, `take:${sh.id}:${k}`, "video", `shot ${sh.id}, take ${k + 1}`, TOOLS.take({ prompt, first: await uri(job, B.still), refs, seconds }));
           (s.takes[sh.id] = s.takes[sh.id] || [])[k] = { take: `${sh.id}.${k + 1}`, shot: sh.id, ...made, asked_seconds: seconds, seconds: await media.duration(fileOf(made)) }; save(job);
         });
@@ -351,9 +351,15 @@ function makeScreen({ cfg, store, prompts, model, records, runway, media, bucket
             t.check = await ask(job, "continuity", { by: judge, texts: ["screen/continuity", "screen/step_picture_check"], schema: FORMS.picture_check, images, user: material(["The director's plan", planFor(s)], ["The shot", sh], ["The costumes", s.costumes.map(({ role, wears }) => ({ role, wears }))], ["How long the take runs, in seconds", t.seconds]) }); save(job); }
           if (!t.log) { t.log = await listen(job, file, material(["The script, its lines numbered", numbered(script)], ["The lines this shot was to cover", sh.covers], ["How long the recording runs, in seconds", t.seconds]), ["screen/step_take_log"], "listener"); save(job); }
         });
+        // A shot none of whose takes holds is not shot again by itself. It waits for his word, with what it would
+        // cost (his, Dec 15, 2026, after three reshoots were sent that were not in the price he was shown).
         s.reshoot = s.reshoot || {};
-        const again = s.plan.shots.filter((sh) => { const ts = (s.takes[sh.id] || []).filter(Boolean); return ts.length && ts.every((t) => !t.check.holds) && !s.reshoot[sh.id] && SCREEN.reshoots > 0; });
-        if (again.length) { for (const sh of again) s.reshoot[sh.id] = s.takes[sh.id].map((t) => t.check.faults).join(" "); s.stage = "shoot"; return; }
+        const failed = s.go_on ? [] : s.plan.shots.filter((sh) => { const ts = (s.takes[sh.id] || []).filter(Boolean); return ts.length && ts.every((t) => !t.check.holds) && !s.reshoot[sh.id] && SCREEN.reshoots > 0; });
+        if (failed.length) {
+          const shots = failed.map((sh) => { const seconds = takeSeconds(job, sh); return { shot: sh.id, faults: s.takes[sh.id].filter(Boolean).map((t) => t.check.faults).join(" "), seconds, credits: Math.ceil(15.8 * seconds) }; });
+          s.retake = { shots, credits: shots.reduce((n, x) => n + x.credits, 0) }; s.stage = "retake"; return;
+        }
+        delete s.retake;
         s.stage = "edits";
       },
     },
@@ -477,7 +483,7 @@ function makeScreen({ cfg, store, prompts, model, records, runway, media, bucket
     const s = begin(job), done = (why) => { s.blocked = why; save(job); return job; };
     if (job.held) return done(job.held);
     const stage = STAGES[s.stage];
-    if (!stage) return done(s.stage === "triage" ? "Waiting for your triage." : s.stage === "publish" ? "Waiting for your word to publish." : `The stage "${s.stage}" is not built.`);
+    if (!stage) return done(s.stage === "triage" ? "Waiting for your triage." : s.stage === "retake" ? "Waiting for your word on the shots that did not hold." : s.stage === "publish" ? "Waiting for your word to publish." : `The stage "${s.stage}" is not built.`);
     const miss = prompts.missing(stage.needs(job));
     if (miss.length) return done(`No text yet for: ${miss.join(", ")}`);
     if (stage.media && !(await media.available())) return done("ffmpeg does not answer on this machine, so nothing can be cut or joined.");
@@ -500,6 +506,18 @@ function makeScreen({ cfg, store, prompts, model, records, runway, media, bucket
     s.blocked = ""; save(job);
     return job;
   }
+  // His word on shots that did not hold: shoot them again, or go on with what was shot. Going on is also his way
+  // out of a shoot that has stopped.
+  function retake(id, verdict) {
+    const job = records.getJob(id), s = job && job.screen;
+    if (!s || !["retake", "shoot"].includes(s.stage)) throw new Error("That production has no shots waiting on your word.");
+    s.retakes = [...(s.retakes || []), { at: new Date().toISOString(), verdict, from: s.stage }];
+    if (verdict === "again" && s.stage === "retake") { for (const x of s.retake.shots) s.reshoot[x.shot] = x.faults; s.stage = "shoot"; }
+    else if (verdict === "go_on") { s.go_on = true; s.stage = "check"; }
+    else throw new Error("Shoot them again, or go on with what was shot.");
+    s.blocked = ""; save(job);
+    return job;
+  }
   // Publishing is his word. The short goes to the bucket if it answers, and onto the feed.
   async function publish(id) {
     const job = records.getJob(id), s = job && job.screen;
@@ -512,7 +530,7 @@ function makeScreen({ cfg, store, prompts, model, records, runway, media, bucket
   }
   const fileFor = (id, name) => { if (!/^[a-z0-9-]+$/.test(id) || !/^[a-z0-9_]+\.(mp4|mp3|jpg)$/.test(name)) return null; const f = path.join(store.dir, "screen", id, name); return fs.existsSync(f) ? f : null; };
 
-  return { advance, triage, publish, begin, allTexts, fileFor, shootEstimate, STAGES, STAGE_NAMES, SCREEN, FORMS, TOOLS };
+  return { advance, triage, retake, publish, begin, allTexts, fileFor, shootEstimate, STAGES, STAGE_NAMES, SCREEN, FORMS, TOOLS };
 }
 
 module.exports = { makeScreen, SCREEN, STAGE_NAMES, FORMS, TOOLS };

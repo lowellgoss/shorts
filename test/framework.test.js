@@ -543,8 +543,14 @@ test("the screen: a script ruled to shoot goes stage by stage to a finished shor
   assert.throws(() => screen.triage("s1", "maybe"), /Shoot/);
   screen.triage("s1", "shoot");
   s = await step(); assert.equal(s.stage, "check"); assert.equal(ran.filter((r) => r.path === "image_to_video").length, 2);
-  const take = ran.find((r) => r.path === "image_to_video"); assert.ok(take.body.promptImage.startsWith("runway://"), "a take begins from its first frame"); assert.ok(take.body.promptText.includes('The carrier says: "Next."'));
-  s = await step(); assert.equal(s.stage, "shoot", "a shot whose only take does not hold is shot once more"); assert.equal(s.reshoot.B, "The mug is gone.");
+  const take = ran.find((r) => r.path === "image_to_video"); assert.ok(take.body.promptImage.startsWith("runway://"), "a take begins from its first frame"); assert.ok(take.body.promptText.startsWith("This is one unbroken shot"), "a take is told it is one shot"); assert.ok(take.body.promptText.includes('The carrier says: "Next."'));
+  s = await step(); assert.equal(s.stage, "retake", "a shot whose only take does not hold waits for his word"); assert.equal(s.retake.shots[0].shot, "B"); assert.ok(s.retake.credits > 0);
+  const waited = ran.length; s = await step(); assert.equal(ran.length, waited); assert.match(s.blocked, /your word/);
+  // He can go on with what was shot: nothing more is shot, and the edits come next.
+  jobs.s2 = JSON.parse(JSON.stringify({ ...jobs.s1, id: "s2" })); screen.retake("s2", "go_on");
+  let s2 = (await screen.advance("s2")).screen; assert.equal(s2.stage, "edits"); assert.equal(ran.length, waited, "going on shoots nothing");
+  delete jobs.s2;
+  screen.retake("s1", "again"); s = jobs.s1.screen; assert.equal(s.stage, "shoot"); assert.equal(s.reshoot.B, "The mug is gone.");
   s = await step(); assert.equal(s.stage, "check"); assert.equal(ran.filter((r) => r.path === "image_to_video").length, 3); assert.ok(ran[ran.length - 1].body.promptText.includes("The mug is gone."));
   s = await step(); assert.equal(s.stage, "edits"); assert.ok(asked.some((a) => a.audio && a.by === "gemini-3.5-flash"), "a listener is sent the sound");
   s = await step(); assert.equal(s.blocked, ""); assert.equal(s.stage, "cut_pick"); assert.equal(s.edits.witness.parts.length, 2, "a part from a take that does not exist is left out"); assert.equal(s.edits.witness.parts[1].sound_take, "A.1");

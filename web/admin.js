@@ -231,7 +231,7 @@ ${act("shoot", "Shoot it")}<details><summary>Send it back</summary>${act("boards
     // sent as it is written, counted against the credit cap, followed to its end, and what it made is kept on the
     // volume. Signed in only. See runway.js.
     // The screen: one step at a time on a production, his triage, and his word to publish (see screen.js).
-    const sx = /^\/admin\/screen\/([a-z0-9-]+)\/(step|triage|publish)$/.exec(path);
+    const sx = /^\/admin\/screen\/([a-z0-9-]+)\/(step|triage|retake|publish)$/.exec(path);
     if (sx && req.method === "POST") {
       const id = sx[1], key = `screen:${id}`, back = `/admin/bench?p=${encodeURIComponent(id)}`;
       if (sx[2] === "step") {
@@ -240,6 +240,7 @@ ${act("shoot", "Shoot it")}<details><summary>Send it back</summary>${act("boards
         return go(res, back);
       }
       if (sx[2] === "triage") { const b = await bodyOf(req); try { screen.triage(id, String(b.verdict || ""), String(b.note || "").slice(0, 4000)); } catch (e) { return send(res, 400, shell("Triage", `<p class="warn">${esc(String(e.message || e))}</p>`)); } return go(res, b.verdict === "shoot" || b.verdict === "kill" ? back : "/admin/triage"); }
+      if (sx[2] === "retake") { const b = await bodyOf(req); try { screen.retake(id, String(b.verdict || "")); } catch (e) { return send(res, 400, shell("The shots that did not hold", `<p class="warn">${esc(String(e.message || e))}</p>`)); } return go(res, back); }
       try { await screen.publish(id); } catch (e) { return send(res, 400, shell("Publish", `<p class="warn">${esc(String(e.message || e))}</p>`)); }
       return go(res, back);
     }
