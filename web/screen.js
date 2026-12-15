@@ -109,10 +109,11 @@ function makeScreen({ cfg, store, prompts, model, records, runway, media, bucket
     s.made.push({ name, label, kind, type, at: new Date().toISOString() });
     return local(job, name);
   }
-  // One role asked one thing. Every screen role is handed the sheet of facts whole.
-  const ask = (job, label, { texts, user, schema, by = maker, images = null, audio = null }) => model.ask({
+  // One role asked one thing. Every screen role is handed the sheet of facts whole. Room for an answer is wide: the
+  // first real plan was cut off at 8,000 (Dec 14, 2026), and room not used costs nothing.
+  const ask = (job, label, { texts, user, schema, by = maker, images = null, audio = null, room = 16000 }) => model.ask({
     model: by, system: prompts.join(texts) + textFor(job.settings, label), user: [block("The sheet of facts about this piece", FORMAT), user].filter(Boolean).join("\n\n"),
-    schema, maxTokens: 8000, images, audio, label: `screen:${job.screen.stage}:${label}`, job: job.id,
+    schema, maxTokens: room, images, audio, label: `screen:${job.screen.stage}:${label}`, job: job.id, timeoutMs: 420000,
   });
   // One call to Runway, kept under a name on the production so that taking the step again does not pay twice.
   async function call(job, key, kind, label, spec) {
@@ -179,7 +180,7 @@ function makeScreen({ cfg, store, prompts, model, records, runway, media, bucket
       needs: () => ["house", "director", "screen/eye", "screen/step_plan"],
       run: async (job) => {
         const s = job.screen, script = scriptOf(job), cast = castOf(job), roles = cast.map((c) => c.role), a = latest(job);
-        const g = await ask(job, "director", { by: judge, texts: STAGES.plan.needs(), schema: FORMS.plan(roles),
+        const g = await ask(job, "director", { by: judge, room: 32000, texts: STAGES.plan.needs(), schema: FORMS.plan(roles),
           user: material(["The treatment", a.treatment_2 || a.treatment], ["The script, its lines numbered", numbered(script)], ["The cast", cast.map(({ role, player, person }) => ({ role, player, person }))], ["Your note from triage", s.notes.length ? s.notes[s.notes.length - 1].note : ""]) });
         const n = script.lines.length, ids = new Set(), okLines = (ls) => [...new Set((ls || []).filter((x) => Number.isInteger(x) && x >= 1 && x <= n))];
         g.shots = (g.shots || []).filter((sh) => sh.id && !ids.has(sh.id) && ids.add(sh.id)).slice(0, SCREEN.shots).map((sh) => ({ ...sh, covers: okLines(sh.covers).sort((x, y) => x - y) })).filter((sh) => sh.covers.length);
