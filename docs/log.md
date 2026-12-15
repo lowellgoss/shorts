@@ -697,3 +697,23 @@ Moved: all 30 from `prompts/drafts/screen/` to `prompts/screen/`, each note for 
 Lowell, 7:00 pm: "Please update set designers text. Good catch. And then lets take Tip Screen through to Triage."
 
 Changed, in the file and in his doc: the set designer's text says "who they are and where they stand before anyone speaks". Pushed before any step was taken, since a deploy stops whatever is running.
+
+## Dec 14, 2026, 7:57 pm: The Tip Screen taken to his triage, the line's first run on the screen
+
+On his word of 7:00 pm. Pressed by the session through the pane, one stage at a time, from 7:02 pm to 7:53 pm.
+
+What stopped it on the way, each mended and pushed before going on:
+- The director's plan was cut off at 8,000 tokens (37 cents, nothing kept). Given 32,000, it ran past five minutes and the connection dropped it ("fetch failed"; not in the ledger, so what it cost is not known). Mended: long answers are asked for as a stream, and the plan is asked for in two parts, the scene and then the shots.
+- Continuity's second look at the eight first frames was cut off at 16,000 tokens (74 cents, nothing kept). Mended: the judges who are shown many pictures are given 32,000.
+
+What came back:
+- The plan. The scene set as a place seen from above, the line from the door to the top of the steps with the camera on the west side, the homeowner frame left and the carrier frame right in every shot. Six things named; code kept four (the mug, the card reader, the scanner, the package) and dropped the badge and card and the red gift bag, because the count was four. Eight shots: a profile wide covering all 18 lines, an over-the-shoulder on each of them, four details, and her view down the street. An order of 14 parts; lines 16 and 18 are in no part. The director kept the name Carol for the homeowner, who is now a man, and put a man with a gift bag two houses down in the street view, who is not in the cast.
+- The looks. Four offers, four stills. The director chose the drama cinematographer's, saying it was the only one that read as a phone held up on a real porch.
+- Costume and props: both players photographed in costume from their plates, four things by themselves.
+- The first frames: eight made, continuity turned down four (the package under the wrong arm, a mug with no lid, blue trousers that should be brown, a bare hand that should be gloved), those four made once more. On its second look six hold and two do not: the mug detail has the street behind the homeowner, and the reader comes out of the wrong pocket in the wrong hand. It also noted the scanner's screen shows a signature before he signs.
+- Music chosen: none. The composer argued for a phone's sound only.
+- Six lines read in Claudia's and Vincent's voices. The animatic: 26.6 seconds, joined on the service.
+
+Seen by the session: the eight first frames side by side. The same sweater, uniform, mug and porch in all of them; in the two over-the-shoulders she is frame right looking left and he is frame left looking right. Not seen or heard: the animatic played, any voice.
+
+Measured: 528 Runway credits (4 looks, 2 costumes, 4 props, 12 first frames, 6 lines), 1,708 of 3,500 counted. $5.47 of model calls in 29 counted calls (the plan $1.33, the looks 84 cents, the pick 32 cents, costume 8 cents, the first frames and continuity $2.85, music 5 cents), $27.46 of $50. The session had said "a few dollars"; it was more, and nearly a third of it was the three calls that failed. The shoot as planned: 84 seconds of film, about 1,328 credits.
