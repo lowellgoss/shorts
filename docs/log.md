@@ -746,3 +746,11 @@ Run, 9:19 to 9:27 am, pressed by the session on his word: go on; the picture che
 - The director chose the witness's cut: it opens in the wide, gives her five unbroken seconds, puts the stand-off after the tip screen, and ends on the mug in her glove under "Merry Christmas!". Its cost, in the director's words, is "Oh, perfect!". Its note to sound: no music, one bed of street air under every part, the beep on the No Tip insert, the chirp on the first frame of the tip screen.
 
 Stopped at the sound stage without starting it: 3,659 credits are counted against a cap of 3,500, so every call there would be refused. $30.72 of $50 in model calls ($1.71 this morning). Not seen or heard by the session: any of the three cuts played.
+
+## Dec 15, 2026, 10:50 am: set aside; the post-mortem written
+
+Lowell, 10:35 am: "I think we should put this project aside for now. The generation is expensive. Our pipeline isn't working very well. The actors are disappointing. Can you write a thorough post-mortem?"
+
+Written: his doc "Shirt to Short: post-mortem" (https://claude.ai/artifact/5W8Zs7oHjh3JCY19VTx6cU), from the two ledgers read that morning and this log. Its figures: $30.72 in model calls (the page $17.21, the pitch tests $3.85, the rolled-back script pass $0.71, the voice listener $0.20, the screen $8.74) and 3,659 Runway credits (the company 209, the hand tests 971, The Tip Screen to triage 528, its shoot 1,322, its reshoots 629). One take of eleven held. 124 seconds of film were made for a 20.7-second cut. No short was finished, and the stages after the director's pick never ran for real.
+
+Left as it stands: the service online with nothing running, The Tip Screen at the sound stage, the Runway cap at 3,500 against 3,659 counted, $30.72 of $50. Nothing was run or spent in writing the post-mortem.

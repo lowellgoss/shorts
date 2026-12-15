@@ -2,6 +2,10 @@
 
 *The current state, kept short on purpose. Every line here should be true today; a date in brackets is the ruling a line rests on. The full record is `docs/log.md`: every ruling, measurement and run, oldest first. Keep both: when something is decided or built, add a dated entry at the end of `docs/log.md` (who said what, what was built, what was measured, what was not seen), and change the lines here that it makes untrue.*
 
+## Set aside, Dec 15, 2026
+
+Lowell set the project aside on Dec 15, 2026 at 10:35 am: "The generation is expensive. Our pipeline isn't working very well. The actors are disappointing." No short was finished. Nothing runs by itself, and nothing can spend on Runway because the cap is passed. The post-mortem is his doc "Shirt to Short: post-mortem" (https://claude.ai/artifact/5W8Zs7oHjh3JCY19VTx6cU): what was built, what it cost ($30.72 in model calls and 3,659 Runway credits), what worked, what did not, the session's own mistakes, and what would have to change before it is picked up again. Everything below is the state as it was left. Do not run or spend anything here without his word.
+
 ## What it is
 
 A production line that takes the story records News Shirt writes and makes short videos from them. It is freestanding: its own repo, its own Railway service ("shorts"), its own Admin, its own feed at shorts.smalltalk.pics. It reads News Shirt and shares no code or server with it. A business of Lowell Goss with Jonah Staw.
