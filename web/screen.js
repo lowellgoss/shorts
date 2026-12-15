@@ -44,13 +44,15 @@ const STAGE_NAMES = {
 // in the ledger when it takes a call.
 const TOOLS = {
   still: ({ prompt, refs = [] }) => ({ path: "text_to_image", estimate: 20, body: { model: "gpt_image_2", ratio: "1088:1920", promptText: prompt, ...(refs.length ? { referenceImages: refs.map((uri) => ({ uri })) } : {}) } }),
-  take: ({ prompt, first, refs = [], seconds }) => ({ path: "text_to_video", estimate: Math.ceil(15.8 * seconds), body: { model: "kling_4", ratio: "720:1280", duration: seconds, promptText: prompt, ...(first ? { frames: [{ uri: first, position: "first" }] } : {}), ...(refs.length ? { references: refs.map((uri) => ({ uri })) } : {}) } }),
+  // A take begins from its first frame: Runway takes that on image_to_video as promptImage, with the frame's own
+  // shape kept (auto_720p). Learned from Runway's own refusals, Dec 14, 2026: text_to_video has no key for a frame.
+  take: ({ prompt, first, refs = [], seconds }) => ({ path: "image_to_video", estimate: Math.ceil(15.8 * seconds), body: { model: "kling_4", ratio: "auto_720p", duration: seconds, promptText: prompt, promptImage: first, ...(refs.length ? { references: refs.map((uri) => ({ uri })) } : {}) } }),
   speech: ({ text, voice }) => ({ path: "text_to_speech", estimate: Math.max(1, Math.ceil(text.length / 50)), body: { model: "eleven_v4", promptText: text, voice: { type: "runway-preset", presetId: voice } } }),
   revoice: ({ uri, voice }) => ({ path: "speech_to_speech", estimate: 2, body: { model: "eleven_multilingual_sts_v2", media: { type: "video", uri }, voice: { type: "runway-preset", presetId: voice } } }),
   effect: ({ prompt, seconds }) => ({ path: "sound_effect", estimate: 2, body: { model: "eleven_text_to_sound_v2", promptText: prompt, duration: seconds } }),
-  // No way to make music through Runway's API has been confirmed. Until one is, the composer is asked and the
-  // short is finished without music, and says so.
-  music: null,
+  // Music: Runway's text_to_music, found by its own refusals on Dec 14, 2026 (model, duration up to 600, instrumental).
+  // Not yet run for real: the first piece's composer asked for none.
+  music: ({ prompt, seconds }) => ({ path: "text_to_music", estimate: Math.ceil(seconds / 3) + 1, body: { model: "eleven_music_v2_5", promptText: prompt, duration: seconds, instrumental: true } }),
 };
 
 const FORMS = {

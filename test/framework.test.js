@@ -479,7 +479,7 @@ test("the screen: a script ruled to shoot goes stage by stage to a finished shor
     done: async (id) => entries.find((e) => e.id === id),
     run: async (spec) => {
       const id = `e${entries.length + 1}`, p = spec.path; ran.push(spec);
-      const [src, name, type] = p === "text_to_image" ? [path.join(fx, "still.png"), "0.png", "image/png"] : p === "text_to_video" ? [clip(spec.body.duration), "0.mp4", "video/mp4"] : p === "speech_to_speech" ? [clip(1), "0.mp4", "video/mp4"] : [path.join(fx, "said.mp3"), "0.mp3", "audio/mpeg"];
+      const [src, name, type] = p === "text_to_image" ? [path.join(fx, "still.png"), "0.png", "image/png"] : p === "image_to_video" ? [clip(spec.body.duration), "0.mp4", "video/mp4"] : p === "speech_to_speech" ? [clip(1), "0.mp4", "video/mp4"] : [path.join(fx, "said.mp3"), "0.mp3", "audio/mpeg"];
       fs.mkdirSync(path.join(dir, "runway/files", id), { recursive: true }); fs.copyFileSync(src, path.join(dir, "runway/files", id, name));
       entries.push({ id, status: "succeeded", label: spec.label, production: [spec.production], kind: spec.kind, files: [{ name, type }] });
       return { id, ok: true };
@@ -542,15 +542,15 @@ test("the screen: a script ruled to shoot goes stage by stage to a finished shor
   const before = ran.length; s = await step(); assert.equal(s.stage, "triage"); assert.match(s.blocked, /triage/); assert.equal(ran.length, before);
   assert.throws(() => screen.triage("s1", "maybe"), /Shoot/);
   screen.triage("s1", "shoot");
-  s = await step(); assert.equal(s.stage, "check"); assert.equal(ran.filter((r) => r.path === "text_to_video").length, 2);
-  const take = ran.find((r) => r.path === "text_to_video"); assert.equal(take.body.frames[0].position, "first"); assert.ok(take.body.promptText.includes('The carrier says: "Next."'));
+  s = await step(); assert.equal(s.stage, "check"); assert.equal(ran.filter((r) => r.path === "image_to_video").length, 2);
+  const take = ran.find((r) => r.path === "image_to_video"); assert.ok(take.body.promptImage.startsWith("runway://"), "a take begins from its first frame"); assert.ok(take.body.promptText.includes('The carrier says: "Next."'));
   s = await step(); assert.equal(s.stage, "shoot", "a shot whose only take does not hold is shot once more"); assert.equal(s.reshoot.B, "The mug is gone.");
-  s = await step(); assert.equal(s.stage, "check"); assert.equal(ran.filter((r) => r.path === "text_to_video").length, 3); assert.ok(ran[ran.length - 1].body.promptText.includes("The mug is gone."));
+  s = await step(); assert.equal(s.stage, "check"); assert.equal(ran.filter((r) => r.path === "image_to_video").length, 3); assert.ok(ran[ran.length - 1].body.promptText.includes("The mug is gone."));
   s = await step(); assert.equal(s.stage, "edits"); assert.ok(asked.some((a) => a.audio && a.by === "gemini-3.5-flash"), "a listener is sent the sound");
   s = await step(); assert.equal(s.blocked, ""); assert.equal(s.stage, "cut_pick"); assert.equal(s.edits.witness.parts.length, 2, "a part from a take that does not exist is left out"); assert.equal(s.edits.witness.parts[1].sound_take, "A.1");
   assert.ok(s.edits.witness.parts[1].to <= s.takes.B[1].seconds, "a part cannot run past the end of its take");
   s = await step(); assert.equal(s.stage, "sound"); assert.equal(s.cut.by, "withheld");
-  s = await step(); assert.equal(s.stage, "finish"); assert.match(s.sound.music_not_made, /without it/);
+  s = await step(); assert.equal(s.stage, "finish"); assert.ok(ran.some((r) => r.path === "text_to_music" && r.body.instrumental === true), "the music the composer asked for is made to the cut");
   assert.ok(ran.some((r) => r.path === "speech_to_speech" && r.body.voice.presetId === "Claudia"), "a heard line is said again in its player's voice");
   assert.equal(ran.filter((r) => r.path === "sound_effect").length, 2, "the room and the one sound that falls inside the cut");
   s = await step(); assert.equal(s.stage, "last_look"); assert.ok(screen.fileFor("s1", "final.mp4")); assert.ok(s.final.seconds > 1);
