@@ -691,3 +691,9 @@ Lowell, 6:53 pm: "Ok. I think these are pretty good. Let's move forward with the
 Read from his doc before the move: he had changed the eye himself, to "tells us who they are and where they stand, before they speak" (the first of the three wordings offered). That is in the file as he wrote it. He did not change the set designer's "what they are up against", and it was left.
 
 Moved: all 30 from `prompts/drafts/screen/` to `prompts/screen/`, each note for people saying when and on what word. With the real texts, no text the screen asks for is missing. 19 tests pass. Nothing was run: no production has been taken onto the screen.
+
+## Dec 14, 2026, 7:02 pm: the set designer's line matched to the eye; The Tip Screen to go to triage
+
+Lowell, 7:00 pm: "Please update set designers text. Good catch. And then lets take Tip Screen through to Triage."
+
+Changed, in the file and in his doc: the set designer's text says "who they are and where they stand before anyone speaks". Pushed before any step was taken, since a deploy stops whatever is running.
